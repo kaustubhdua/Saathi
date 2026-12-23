@@ -19,3 +19,10 @@ test-results/
 
 # Downloaded local speech models must never be committed.
 /models/
+
+# Local ciphertext store for journey sync.
+/backend/data/
+/data/
+
+# Copied from npm packages at build time.
+/frontend/public/ocr/

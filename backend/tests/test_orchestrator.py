@@ -239,3 +239,37 @@ def test_model_cannot_invent_missing_mandi_entities():
 
     assert outcome.result is None
     assert "फसल" in outcome.reply
+
+
+def test_demo_price_never_claims_an_official_source():
+    for question in ("सोनीपत मंडी में गेहूं का आज का भाव", "सोनीपत मंडी में गेहूं का भाव"):
+        outcome = asyncio.run(Orchestrator().handle(question, AgentContext(household_id="h1")))
+        assert "नमूना" in outcome.reply, question
+        assert "सत्यापित" not in outcome.reply and "सरकारी" not in outcome.reply, question
+        assert outcome.result.source.url is None
+        assert outcome.result.source.freshness_status == "demo"
+
+
+def test_weather_is_answered_for_a_named_district_without_phone_location():
+    outcome = asyncio.run(Orchestrator().handle("कल हिसार में बारिश होगी क्या", AgentContext(household_id="h1")))
+    assert outcome.tool_name == "get_weather" and outcome.result.ok
+    assert "हिसार" in outcome.reply and "नमूना" in outcome.reply
+    assert round(outcome.result.data["latitude"], 2) == 29.15
+
+
+def test_hinglish_weather_question_is_not_answered_with_a_price():
+    outcome = asyncio.run(Orchestrator().handle("kal hisar mein barish hogi kya", AgentContext(household_id="h1")))
+    assert outcome.tool_name == "get_weather"
+
+
+def test_farming_advice_is_declined_instead_of_guessed():
+    outcome = asyncio.run(Orchestrator().handle("मेरी फसल में कीड़े लग गए", AgentContext(household_id="h1")))
+    assert outcome.result is None and "सिर्फ़" in outcome.reply
+
+
+def test_english_questions_get_english_answers_and_hinglish_gets_hindi():
+    ask = lambda text: asyncio.run(Orchestrator().handle(text, AgentContext(household_id="h1"))).reply  # noqa: E731
+    for text in ("What is the wheat price in Karnal mandi today?", "Will it rain in Hisar tomorrow?", "I want to talk to a human", "price of wheat"):
+        assert not any("\u0900" <= c <= "\u097f" for c in ask(text)), (text, ask(text))
+    assert "example" in ask("Will it rain in Hisar tomorrow?") and "Hisar" in ask("Will it rain in Hisar tomorrow?")
+    assert "नमूना" in ask("kal hisar mein barish hogi kya")

@@ -9,3 +9,5 @@ starlette==1.7.0
 
 websockets==15.0.1
 vosk==0.3.45
+# Windows has no system time zone database.
+tzdata==2025.2; sys_platform == "win32"

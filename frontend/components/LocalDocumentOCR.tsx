@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { FileText, ShieldCheck, Upload } from "lucide-react";
+import { FileText, Upload } from "lucide-react";
 
 type OCRResult = {
   text: string;
@@ -85,15 +85,12 @@ export default function LocalDocumentOCR({ available = false }: { available?: bo
   };
 
   return (
-    <section className="consent-card local-ocr-card" aria-labelledby="local-ocr-title">
-      <div className="context-title">
-        <div><span className="panel-kicker">LOCAL DOCUMENT HELPER</span><h3 id="local-ocr-title">Read a document with Saathi.</h3></div>
-        <FileText size={19} aria-hidden="true" />
-      </div>
-      <p className="consent-intro">Extract text from a photo of a form or card using local OCR. The image is processed in memory and is not saved by this endpoint. This tool reads text; it does not verify eligibility or confirm that a document is genuine.</p>
-      <form className="local-ocr-form" onSubmit={submit}>
-        <div className="local-ocr-fields">
-          <div>
+    <section className="card" aria-labelledby="local-ocr-title">
+      <h2 id="local-ocr-title">Read a paper</h2>
+      <p>Saathi reads the words in a photo on its server and does not save the image. It cannot tell whether a paper is genuine.</p>
+      <form className="form" onSubmit={submit}>
+        <div className="split">
+          <div className="field">
             <label htmlFor="local-ocr-file">Choose an image (max 8 MB)</label>
             <input
               id="local-ocr-file"
@@ -103,9 +100,9 @@ export default function LocalDocumentOCR({ available = false }: { available?: bo
               disabled={busy}
               required
             />
-            {file && <span className="local-ocr-file-name">{file.name} · {(file.size / 1024).toFixed(0)} KB</span>}
+            {file && <span className="muted">{file.name}, {(file.size / 1024).toFixed(0)} KB</span>}
           </div>
-          <div>
+          <div className="field">
             <label htmlFor="local-ocr-language">Text language</label>
             <select id="local-ocr-language" value={language} onChange={(event) => setLanguage(event.target.value)} disabled={busy}>
               <option value="hin+eng">Hindi + English</option>
@@ -114,26 +111,26 @@ export default function LocalDocumentOCR({ available = false }: { available?: bo
             </select>
           </div>
         </div>
-        <button type="submit" className="run-button local-ocr-submit" disabled={busy || !file || !available}>
-          <Upload size={16} aria-hidden="true" /> {busy ? "Reading image…" : "Extract text locally"}
+        <button type="submit" className="btn" disabled={busy || !file || !available}>
+          <Upload size={16} aria-hidden="true" /> {busy ? "Reading image…" : "Read the text"}
         </button>
       </form>
-      {!available && <p className="consent-note" role="status">Local OCR is unavailable on this server. Install Tesseract with Hindi/English language data and enable local OCR to use this feature.</p>}
-      {busy && <p className="local-ocr-status" role="status" aria-live="polite">Processing on the Saathi server. Keep this page open.</p>}
-      {error && <p className="voice-error" role="alert" aria-live="assertive">{error}</p>}
+      {!available && <p className="note" role="status">Paper reading is not available on this server.</p>}
+      {busy && <p className="muted" role="status" aria-live="polite">Processing on the Saathi server. Keep this page open.</p>}
+      {error && <p className="warn" role="alert" aria-live="assertive">{error}</p>}
       {result && (
-        <div className="local-ocr-result" aria-labelledby="local-ocr-result-title">
-          <div className="local-ocr-result-head">
+        <div className="answer" aria-labelledby="local-ocr-result-title">
+          <div className="row">
             <strong id="local-ocr-result-title"><FileText size={15} aria-hidden="true" /> Extracted text</strong>
             <span>{result.average_confidence === null ? "Confidence unavailable" : String(Math.round(result.average_confidence)) + "% average confidence"}</span>
           </div>
-          {result.text ? <pre>{result.text}</pre> : <p>No text was detected. Try a clearer, well-lit photo.</p>}
-          {result.needs_human_review && <p className="local-ocr-review"><ShieldCheck size={15} aria-hidden="true" /> Please review every word against the original document before using this text.</p>}
-          <small>Engine: {result.engine} · Language: {result.language} · Network used: {result.network_used ? "yes" : "no"}</small>
-          <button type="button" className="voice-button" onClick={() => { void navigator.clipboard?.writeText(result.text).catch(() => setError("Clipboard access was denied. Select and copy the text manually.")); }}>Copy extracted text</button>
+          {result.text ? <pre className="read-out" tabIndex={0}>{result.text}</pre> : <p>No text was detected. Try a clearer, well-lit photo.</p>}
+          {result.needs_human_review && <p className="note">Please review every word against the original document before using this text.</p>}
+          <small>Engine: {result.engine}, language: {result.language}, Network used: {result.network_used ? "yes" : "no"}</small>
+          <button type="button" className="btn is-quiet" onClick={() => { void navigator.clipboard?.writeText(result.text).catch(() => setError("Clipboard access was denied. Select and copy the text manually.")); }}>Copy extracted text</button>
         </div>
       )}
-      <p className="local-ocr-privacy"><ShieldCheck size={14} aria-hidden="true" /> Do not upload a document unless you have permission. Review extracted text yourself; OCR can make mistakes.</p>
+      <p className="muted">Do not upload a document unless you have permission. Review extracted text yourself; OCR can make mistakes.</p>
     </section>
   );
 }

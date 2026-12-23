@@ -1,0 +1,659 @@
+{
+ "about": "Sentences written by qwen2.5-coder:7b, not by the engine's author. 180 generated, 109 kept after hand review. The model's Hindi was mostly unreadable, so Hindi is under-represented.",
+ "items": [
+  [
+   "en",
+   "My dad applied for the pension months back, but I haven't heard from them yet.",
+   "old_age_pension",
+   "no_response"
+  ],
+  [
+   "en",
+   "I asked for my grandpa's pension, but they haven't given me any response.",
+   "old_age_pension",
+   "no_response"
+  ],
+  [
+   "en",
+   "I've been waiting for the pension since last year, and they still haven't contacted me.",
+   "old_age_pension",
+   "no_response"
+  ],
+  [
+   "en",
+   "I applied for the pension a few months ago, but they haven't replied at all.",
+   "old_age_pension",
+   "no_response"
+  ],
+  [
+   "hinglish",
+   "Abi, jaldi bata dijiye, tere bhaag ke pension kya ho gayi?",
+   "old_age_pension",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Amma, main baat kar raha hoon, tere baap ka pension kya ho gaya?",
+   "old_age_pension",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Baba, aapke pension kya hua hai, main tao baat kar raha hoon?",
+   "old_age_pension",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Dadi, main aapke pension ke baare mein baat kar raha hoon, kya abhi hua hai?",
+   "old_age_pension",
+   "*"
+  ],
+  [
+   "en",
+   "We used to get money from the government, but now they stopped.",
+   "unknown",
+   "stopped"
+  ],
+  [
+   "en",
+   "Dad used to get a pension, but it has been discontinued.",
+   "old_age_pension",
+   "stopped"
+  ],
+  [
+   "en",
+   "My relative used to receive his pension, but it's been stopped recently.",
+   "old_age_pension",
+   "stopped"
+  ],
+  [
+   "hinglish",
+   "Bro, old man needs pension, can u guide?",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Mama, grandpa's age is up, how do we start pension?",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Dad, how do I apply for pension for grandma?",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Brother, I want to know how to apply for pension for grandpa",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "en",
+   "Sir, I don't know how to apply for the old age pension. Can someone help me?",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "en",
+   "Dadi, I am not sure about the process for old age pension. What should I do?",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "en",
+   "Ma, I can't seem to figure out how to sign up for the old age pension. Do you know how?",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "en",
+   "Sir, I'm trying to start the old age pension for my grandpa, but I don't know where to start. Can anyone assist me?",
+   "old_age_pension",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Mujhe bhi 80-si ban gayi, lekin pension nahi milega hoga kya?",
+   "old_age_pension",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Kya main 80-si ban gayi hoon, lekin pension nahi milega?",
+   "old_age_pension",
+   "*"
+  ],
+  [
+   "en",
+   "Nope, rejected. I don't get why.",
+   "unknown",
+   "rejected"
+  ],
+  [
+   "en",
+   "Old pension? Rejected. What's the use?",
+   "old_age_pension",
+   "rejected"
+  ],
+  [
+   "en",
+   "I applied, but no luck. What now?",
+   "unknown",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Parivar Pehchan Patra ki tarah, tumhe birthday shudh karne hain.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "hinglish",
+   "Aapka Parivar Pehchan Patra mein birthday mistake kar diya gaya hain.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "hinglish",
+   "Birthday update karna ho raha hain, Parivar Pehchan Patra ke liye.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "hinglish",
+   "Kya aap Parivar Pehchan Patra mein birthday update karna chahte hain?",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Brother, check the date of birth in the family ID. It seems to be wrong.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Mother, the date of birth in our family ID is incorrect. Please verify.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Dad, can you please check the date of birth in our family ID? It's not matching.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Sister, the date of birth in our family ID appears to be wrong. Let's fix it.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "hinglish",
+   "Raju, wohi family id de diya gaya hoga, isme income galat hui hai.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "hinglish",
+   "Mohan, main family id ke income ko dhyan se check karta hoon, isme koi mistake hui.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "hinglish",
+   "Sandeep, main family id ke data ko dekhta hoon, isme income ki value galat hui hai.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Family ID says wrong income. It shows less than what we earn.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Income in Family ID is not matching. We earn more than what it shows.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Family ID is not updated. Income shown is outdated.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "en",
+   "Incorrect income in Family ID. We need it to be corrected.",
+   "family_id_correction",
+   "wrong_data"
+  ],
+  [
+   "hinglish",
+   "Bro, where's our Family ID? Can we get a new one now?",
+   "family_id_new",
+   "*"
+  ],
+  [
+   "en",
+   "Mohan: We need a Family ID, but we forgot to bring my Aadhar card.",
+   "family_id_new",
+   "*"
+  ],
+  [
+   "en",
+   "Raj: Our old Family ID was lost, and now we need a new one.",
+   "family_id_new",
+   "*"
+  ],
+  [
+   "en",
+   "Preeti: We can't get our Family ID because we don't have all the required forms.",
+   "family_id_new",
+   "*"
+  ],
+  [
+   "hi",
+   "मैं खाता की जांच करना चाहता हूँ।",
+   "unknown",
+   "*"
+  ],
+  [
+   "hi",
+   "मुझे काम करना चाहिए।",
+   "unknown",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Bilkul, kya main ek income certificate chahiye?",
+   "income_certificate",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Main ek job hoon, aap mujhe salary slip de sakte hain?",
+   "unknown",
+   "*"
+  ],
+  [
+   "en",
+   "Maan, I need an income certificate for my son. He's doing well in school.",
+   "income_certificate",
+   "not_started"
+  ],
+  [
+   "en",
+   "Baba, can you get me a copy of my income certificate? I'm applying for a loan.",
+   "income_certificate",
+   "not_started"
+  ],
+  [
+   "en",
+   "Aap, I want an income certificate as soon as possible. I'm starting a new business.",
+   "income_certificate",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Apna income certificate pending hain. Kya karein toh aapke liye?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "hinglish",
+   "Income certificate mujhse pending hai. Kya dekho ki aap kya karenge?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "hinglish",
+   "Maine aapki income certificate keliye puch liya, lekin pending hai. Kya aap kya karenge?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "hinglish",
+   "Pending hai income certificate. Kya aapke liye kuch kar sakte hain?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "en",
+   "Hey, my income certificate is still not here. What's up with that?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "en",
+   "I've been waiting for my income certificate, but it's still pending. No news?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "en",
+   "I applied for my income certificate, but it's still not ready. Any idea what's going on?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "en",
+   "My income certificate is still not issued. Have they forgotten about it?",
+   "income_certificate",
+   "no_response"
+  ],
+  [
+   "hinglish",
+   "Aapke kya bhi karne hain? Caste certificate ke liye kya karna hai?",
+   "caste_certificate",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Chalo, kya main koi help kar sakte hoon? Caste certificate ke liye aapke kis jagah ho?",
+   "caste_certificate",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Caste certificate ke liye aap kya karna chahiye? Aapne kis jagah ho?",
+   "caste_certificate",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Main kuch help kar sakta hoon. Caste certificate ke liye kya karna hai?",
+   "caste_certificate",
+   "not_started"
+  ],
+  [
+   "en",
+   "Mera naam, [child's name], hai. Mere wapsi, [villager's name], khushi ke liye. Caste certificate ko kaise mile?",
+   "caste_certificate",
+   "not_started"
+  ],
+  [
+   "en",
+   "Main kya kar sakta hoon? Caste certificate ki tarah kitna kuchh hoga?",
+   "caste_certificate",
+   "*"
+  ],
+  [
+   "hi",
+   "पैसा ना आया है, जी।",
+   "unknown",
+   "payment_missing"
+  ],
+  [
+   "hinglish",
+   "Mujhe PM Kisan kaise aya hai, bank mein dekho nahi aaya!",
+   "pm_kisan",
+   "payment_missing"
+  ],
+  [
+   "hinglish",
+   "Kisan paise kaha hain, kya main jana hoon bank se?",
+   "pm_kisan",
+   "payment_missing"
+  ],
+  [
+   "hinglish",
+   "PM Kisan kitni baali hai, main khali bank mein nahi mile!",
+   "pm_kisan",
+   "payment_missing"
+  ],
+  [
+   "hinglish",
+   "Main bank jana hoon, PM Kisan kaha hain kya?",
+   "pm_kisan",
+   "*"
+  ],
+  [
+   "en",
+   "Why the Kisan instalment not came yet? I'm worried now.",
+   "pm_kisan",
+   "payment_missing"
+  ],
+  [
+   "en",
+   "Where is my Kisan payment? I can't find it in my bank account.",
+   "pm_kisan",
+   "payment_missing"
+  ],
+  [
+   "en",
+   "Haven't received the Kisan money yet. It's missing!",
+   "pm_kisan",
+   "payment_missing"
+  ],
+  [
+   "en",
+   "Kisan instalment not in my bank? What's happening?!",
+   "pm_kisan",
+   "payment_missing"
+  ],
+  [
+   "hinglish",
+   "Maan kijiye, main jaldi se ration card karna chahta hoon.",
+   "ration_card",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Main aaj ration card karna chahiye, kya karenge?",
+   "ration_card",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Kya main aaj ration card karna maana sakta hoon?",
+   "ration_card",
+   "not_started"
+  ],
+  [
+   "en",
+   "Can someone help me with a new ration card, please?",
+   "ration_card",
+   "not_started"
+  ],
+  [
+   "en",
+   "Where can I get a new ration card from?",
+   "ration_card",
+   "not_started"
+  ],
+  [
+   "en",
+   "Do I need to bring any documents for a new ration card?",
+   "ration_card",
+   "not_started"
+  ],
+  [
+   "en",
+   "How long does it take to get a new ration card?",
+   "ration_card",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Jaldi karo, aapne Ayushman health card kisleya hoga?",
+   "ayushman_card",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Aagey kya dekho, main Ayushman health card ke form par ja raha hoon.",
+   "ayushman_card",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Kya main aapke liye Ayushman health card bana sakti hoon?",
+   "ayushman_card",
+   "*"
+  ],
+  [
+   "en",
+   "Need Ayushman card, please.",
+   "ayushman_card",
+   "not_started"
+  ],
+  [
+   "en",
+   "Where can I get Ayushman health card?",
+   "ayushman_card",
+   "not_started"
+  ],
+  [
+   "en",
+   "Ayushman health card, where is it?",
+   "ayushman_card",
+   "*"
+  ],
+  [
+   "en",
+   "I want an Ayushman health card, fast.",
+   "ayushman_card",
+   "not_started"
+  ],
+  [
+   "hi",
+   "बाँदे, माँ अपना Aadhaar बँक खाते में जोड़नाचा जानते है।",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "hi",
+   "मुझे अपने Aadhaar द्वारा बँक खाते में जोड़ना हो जाता है।",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "hi",
+   "बाँदे, अपना Aadhaar बँक काउंटेंस में जोड़ना चाहता हूँ।",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "hi",
+   "मुझे अपने Aadhaar से बँक खाते में जोड़ना हो।",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Main Aadhaar dekho, bank account link karna chahiye.",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Aadhaar to dekha hai, bank account kisi tarah link karna janna.",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "hinglish",
+   "Main aadhar ka number batana chahta hoon, bank account ke sath.",
+   "bank_seeding",
+   "*"
+  ],
+  [
+   "hinglish",
+   "Aadhaar link karne ke liye, bank account ke sath kya karna hoga?",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "en",
+   "Bro, can I please link my Aadhaar with my bank account?",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "en",
+   "I need to connect my Aadhaar to my bank. Can you help me with that?",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "en",
+   "Man, I want to link my Aadhaar with my bank account. What should I do?",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "en",
+   "Hey, I am trying to link my Aadhaar with my bank account. Can anyone guide me?",
+   "bank_seeding",
+   "not_started"
+  ],
+  [
+   "hi",
+   "ताजा ताजा कैसे खाये।",
+   "unknown",
+   null
+  ],
+  [
+   "hi",
+   "मेरा आपका डर है।",
+   "unknown",
+   null
+  ],
+  [
+   "hi",
+   "गाड़ी कितनी बजाई।",
+   "unknown",
+   null
+  ],
+  [
+   "hinglish",
+   "Bilkul, kis time train aayega?",
+   "unknown",
+   null
+  ],
+  [
+   "hinglish",
+   "Aankh dekho, main kya karta hoon?",
+   "unknown",
+   null
+  ],
+  [
+   "hinglish",
+   "Aap kis tarah ka khana karenge? Kya aap dal kar kuch add karenge?",
+   "unknown",
+   null
+  ],
+  [
+   "en",
+   "Sun's up, so we're ready to work in the fields.",
+   "unknown",
+   null
+  ],
+  [
+   "en",
+   "Train leaves at 10 PM, don't forget to catch it.",
+   "unknown",
+   null
+  ],
+  [
+   "en",
+   "We've got electricity all day, no worries.",
+   "unknown",
+   null
+  ],
+  [
+   "en",
+   "Recipe for curd: boil water, add milk and spices.",
+   "unknown",
+   null
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "people": 26,
+ "completedSwitchingLanguage": 26,
+ "completedOneLanguage": 26,
+ "questionsMean": 2.730769230769231,
+ "questionsIfAFormAskedAll": 4.6923076923076925,
+ "instructionsShown": 31,
+ "instructionsWithoutSource": [],
+ "steps": 18,
+ "failures": []
+}

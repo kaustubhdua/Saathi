@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -11,7 +11,7 @@ from .config import get_settings
 from .escalation import EscalationPolicy, EscalationReason
 from .http_tools import DataGovMandiTool, OpenMeteoWeatherTool
 from .provider_adapters import GeminiToolRouter, OllamaToolRouter
-from .intent import classify_intent, extract_farming_entities
+from .intent import DISTRICTS, classify_intent, extract_farming_entities, hindi_name, is_english
 from .provenance import SourceRecord, ToolResult
 from .schemas import Intent, LocationContext
 from .tools import DemoMandiTool, DemoWeatherTool, PMKisanSchemeTool
@@ -38,22 +38,59 @@ class AgentOutcome:
     results: tuple[ToolResult, ...] = ()
 
 
-def _weather_reply(data: dict[str, object], message: str) -> str:
+def _is_demo(result: ToolResult) -> bool:
+    return result.source is not None and result.source.freshness_status == "demo"
+
+
+def _demo_note(result: ToolResult, english: bool = False) -> str:
+    if not _is_demo(result):
+        return ""
+    return "This is only an example, not the real weather. " if english else "यह सिर्फ़ नमूना है, असली मौसम नहीं: "
+
+
+def _mandi_reply(d: dict, market: str, date: str, wants_today: bool, demo: bool, english: bool = False) -> str:
+    old = wants_today and date != datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    if english:
+        price = f"{d['commodity']} in {market}: modal price ₹{d['modal_price']} per quintal"
+        if demo:
+            return f"This is only an example, not a real price. {price}. Ask the mandi for the real price."
+        if old:
+            return f"The government source has no record for today. The latest one is {price} (data dated {date})."
+        return f"From government market data, {price} (data dated {date})."
+    place, crop = hindi_name(market), hindi_name(d["commodity"])
+    if demo:
+        return f"यह सिर्फ़ नमूना है, असली भाव नहीं: {place} में {crop} का मॉडल भाव ₹{d['modal_price']} प्रति क्विंटल। असली भाव के लिए मंडी से पूछें।"
+    if old:
+        return f"सरकारी स्रोत में आज का रिकॉर्ड उपलब्ध नहीं मिला। सबसे हाल का सत्यापित {place} भाव {crop} के लिए ₹{d['modal_price']} प्रति क्विंटल है (डेटा दिनांक {date})।"
+    return f"सरकारी बाजार डेटा के अनुसार {place} में {crop} का मॉडल भाव ₹{d['modal_price']} प्रति क्विंटल है (डेटा दिनांक {date})।"
+
+
+def _weather_reply(data: dict[str, object], message: str, location: LocationContext | None = None, english: bool = False) -> str:
+    place = ""
+    if location is not None and location.label:
+        place = next((name for name, value in DISTRICTS.items() if value[0] == location.label), location.label) if english else location.label
+        place += ": "
+    return place + _weather_text(data, message, english)
+
+
+def _weather_text(data: dict[str, object], message: str, english: bool = False) -> str:
     lowered = message.casefold()
-    if any(term in lowered for term in ("कल", "tomorrow", "tomorrow's")) and data.get("tomorrow_rain_probability_pct") is not None:
+    if (any(term in lowered for term in ("कल", "tomorrow")) or re.search(r"\bkal\b", lowered)) and data.get("tomorrow_rain_probability_pct") is not None:
         probability = data["tomorrow_rain_probability_pct"]
-        date = data.get("tomorrow_date") or "कल"
         rainfall = data.get("tomorrow_precipitation_mm")
+        if english:
+            extra = f", about {rainfall} mm" if rainfall is not None else ""
+            return f"the forecast for {data.get('tomorrow_date') or 'tomorrow'} gives up to a {probability}% chance of rain{extra}."
         extra = f" और अनुमानित वर्षा {rainfall} mm" if rainfall is not None else ""
-        return f"उपलब्ध मौसम forecast के अनुसार {date} को बारिश की अधिकतम संभावना {probability}% है{extra}।"
+        return f"उपलब्ध मौसम अनुमान के अनुसार {data.get('tomorrow_date') or 'कल'} को बारिश की अधिकतम संभावना {probability}% है{extra}।"
     probability = data.get("rain_probability_pct", data.get("next_24h_rain_probability_max", 0))
+    if english:
+        return f"it is {data.get('temperature_c', 'an unknown temperature')}°C now, with up to a {probability}% chance of rain in the next 24 hours."
     temperature = data.get("temperature_c", "उपलब्ध नहीं")
-    if any(term in lowered for term in ("आज", "today", "aaj")):
-        return f"उपलब्ध मौसम जानकारी के अनुसार वर्तमान तापमान {temperature}°C है और अगले 24 घंटे में बारिश की अधिकतम संभावना {probability}% है।"
-    return f"उपलब्ध मौसम जानकारी के अनुसार तापमान {temperature}°C है और अगले 24 घंटे में बारिश की अधिकतम संभावना {probability}% है。"
+    return f"उपलब्ध मौसम जानकारी के अनुसार तापमान {temperature}°C है और अगले 24 घंटे में बारिश की अधिकतम संभावना {probability}% है।"
 
 
-def _catalogue_scheme_response(scheme) -> tuple[str, ToolResult]:
+def _catalogue_scheme_response(scheme, english: bool = False) -> tuple[str, ToolResult]:
     freshness = assess_scheme_freshness(scheme.source_checked_on)
     eligibility = " ".join(scheme.eligibility_notes)
     documents = ", ".join(scheme.required_documents)
@@ -65,6 +102,12 @@ def _catalogue_scheme_response(scheme) -> tuple[str, ToolResult]:
         f"अंतिम पात्रता, राज्य/सीजन की शर्तें और समय-सीमा आधिकारिक पोर्टल पर जाँचें: "
         f"{scheme.application_url}"
     )
+    if english:
+        reply = (
+            f"{scheme.name}: {scheme.summary} Eligibility: {eligibility} Documents that may be asked for: {documents}. "
+            f"This was last reviewed on {scheme.source_checked_on} ({freshness.status}) and is not a live government check. "
+            f"Confirm eligibility, conditions and deadlines on the official portal: {scheme.application_url}"
+        )
     result = ToolResult(
         ok=True,
         data={
@@ -176,7 +219,13 @@ class Orchestrator:
         )
 
     async def handle(self, message: str, context: AgentContext) -> AgentOutcome:
+        named = extract_farming_entities(message).district
+        if named is not None:
+            # A district the person names beats wherever the phone happens to be.
+            label, latitude, longitude, _ = DISTRICTS[named]
+            context = replace(context, location=LocationContext(latitude=latitude, longitude=longitude, label=label))
         intent = classify_intent(message)
+        english = is_english(message)
 
         # Optional reasoning-provider assist. The provider may select only a declared
         # capability; deterministic adapters still own factual execution and validation.
@@ -186,7 +235,7 @@ class Orchestrator:
                 if selected and selected.name == "request_human" and intent == "human":
                     return self._outcome(
                         intent="human",
-                        reply="ठीक है। मैं आपकी बात volunteer सहायता के लिए भेजने की तैयारी कर रहा हूँ।",
+                        reply=("No helper team is connected to Saathi yet, so please go to the nearest CSC or SARAL Kendra. Saathi can make a summary of your problem to show there." if english else "ठीक है। अभी साथी से कोई सहायक टीम जुड़ी नहीं है, इसलिए नज़दीकी CSC या सरल केंद्र पर जाएँ। साथी आपकी बात का एक सारांश बना सकता है जो आप वहाँ दिखा सकें।"),
                         confidence=0.95,
                         explicit_human_request=True,
                         tool_name=self._tool_name("human", "request_human"),
@@ -203,7 +252,7 @@ class Orchestrator:
                         data = result.data
                         return self._outcome(
                             intent="farming",
-                            reply=_weather_reply(data, message),
+                            reply=_demo_note(result, english) + _weather_reply(data, message, context.location, english),
                             result=result,
                             confidence=0.9,
                             tool_name="get_weather",
@@ -223,7 +272,7 @@ class Orchestrator:
                             date = data.get("arrival_date") or "latest returned date"
                             return self._outcome(
                                 intent="farming",
-                                reply=f"सरकारी बाजार डेटा के अनुसार {market} में {data['commodity']} का मॉडल भाव ₹{data['modal_price']} प्रति क्विंटल है (डेटा दिनांक {date})।",
+                                reply=_mandi_reply(data, market, date, any(x in message.casefold() for x in ("आज", "today", "aaj")), _is_demo(result), english),
                                 result=result,
                                 confidence=0.9,
                                 tool_name="get_mandi_price",
@@ -234,7 +283,7 @@ class Orchestrator:
         if intent == "human":
             return self._outcome(
                 intent=intent,
-                reply="ठीक है। मैं आपकी बात volunteer सहायता के लिए भेजने की तैयारी कर रहा हूँ।",
+                reply=("No helper team is connected to Saathi yet, so please go to the nearest CSC or SARAL Kendra. Saathi can make a summary of your problem to show there." if english else "ठीक है। अभी साथी से कोई सहायक टीम जुड़ी नहीं है, इसलिए नज़दीकी CSC या सरल केंद्र पर जाएँ। साथी आपकी बात का एक सारांश बना सकता है जो आप वहाँ दिखा सकें।"),
                 confidence=1.0,
                 explicit_human_request=True,
                 tool_name=self._tool_name(intent, "request_human"),
@@ -252,8 +301,8 @@ class Orchestrator:
 
             # Use term boundaries here. Plain substring matching makes words such
             # as "संभावना" accidentally match the mandi signal "भाव".
-            wants_weather = any(contains_term(x) for x in ("मौसम", "बारिश", "weather", "rain"))
-            wants_mandi = any(contains_term(x) for x in ("मंडी", "mandi", "भाव", "रेट", "price", "bhav"))
+            wants_weather = any(contains_term(x) for x in ("मौसम", "बारिश", "weather", "rain", "mausam", "barish", "baarish", "बरसात", "मींह"))
+            wants_mandi = any(contains_term(x) for x in ("मंडी", "mandi", "भाव", "रेट", "price", "bhav", "rate"))
             wants_tomorrow = any(x in lowered for x in ("कल", "tomorrow", "tomorrow's"))
             wants_today = any(x in lowered for x in ("आज", "today", "aaj"))
             if wants_weather and wants_mandi:
@@ -261,22 +310,22 @@ class Orchestrator:
                 if location is None:
                     return self._outcome(
                         intent=intent,
-                        reply="मंडी का भाव तो देखा जा सकता है, लेकिन मौसम के लिए आपका शहर या स्थान चाहिए। कृपया अपना जिला या स्थान बताइए।",
+                        reply=("I can look up the mandi price, but for the weather I need your place. Please tell me your district." if english else "मंडी का भाव तो देखा जा सकता है, लेकिन मौसम के लिए आपका शहर या स्थान चाहिए। कृपया अपना जिला या स्थान बताइए।"),
                         confidence=0.72,
                         tool_name=self._tool_name(intent, "get_weather"),
                     )
                 entities = extract_farming_entities(message)
                 missing = []
                 if not entities.commodity:
-                    missing.append("फसल")
+                    missing.append("crop" if english else "फसल")
                 if not entities.state:
-                    missing.append("राज्य")
+                    missing.append("state" if english else "राज्य")
                 if not entities.district and not entities.market:
-                    missing.append("जिला या मंडी")
+                    missing.append("district or mandi" if english else "जिला या मंडी")
                 if missing:
                     return self._outcome(
                         intent=intent,
-                        reply="मंडी और मौसम दोनों सही बताने के लिए " + " और ".join(missing) + " बताइए।",
+                        reply="For both the mandi price and the weather, please also tell me the " + " and ".join(missing) + "." if english else "मंडी और मौसम दोनों सही बताने के लिए " + " और ".join(missing) + " बताइए।",
                         confidence=0.78,
                         tool_name=self._tool_name(intent, "get_mandi_price"),
                     )
@@ -301,18 +350,14 @@ class Orchestrator:
                     d = mandi_result.data
                     market = d.get("market") or entities.market or entities.district or entities.state
                     date = d.get("arrival_date") or "latest returned date"
-                    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
-                    if wants_today and date != today:
-                        parts.append(f"सरकारी स्रोत में आज का रिकॉर्ड उपलब्ध नहीं मिला। सबसे हाल का सत्यापित {market} भाव {d['commodity']} के लिए ₹{d['modal_price']} प्रति क्विंटल है (डेटा दिनांक {date})।")
-                    else:
-                        parts.append(f"सरकारी बाजार डेटा के अनुसार {market} में {d['commodity']} का मॉडल भाव ₹{d['modal_price']} प्रति क्विंटल है (डेटा दिनांक {date})।")
+                    parts.append(_mandi_reply(d, market, date, wants_today, _is_demo(mandi_result), english))
                 else:
-                    parts.append("सरकारी मंडी स्रोत से इस अनुरोध के लिए विश्वसनीय भाव नहीं मिला, इसलिए मैं भाव का अनुमान नहीं दूँगा।")
+                    parts.append(("The government mandi source gave no reliable price for this, so I will not guess one." if english else "सरकारी मंडी स्रोत से इस अनुरोध के लिए विश्वसनीय भाव नहीं मिला, इसलिए मैं भाव का अनुमान नहीं दूँगा।"))
                 if weather_result.ok:
                     d = weather_result.data
-                    parts.append(_weather_reply(d, message))
+                    parts.append(_demo_note(weather_result, english) + _weather_reply(d, message, context.location, english))
                 else:
-                    parts.append("मौसम की जानकारी अभी उपलब्ध नहीं है, इसलिए मैं बारिश की संभावना का अनुमान नहीं दूँगा।")
+                    parts.append(("Weather information is not available right now, so I will not guess the chance of rain." if english else "मौसम की जानकारी अभी उपलब्ध नहीं है, इसलिए मैं बारिश की संभावना का अनुमान नहीं दूँगा।"))
                 return self._outcome(
                     intent=intent,
                     reply=" ".join(parts),
@@ -327,7 +372,7 @@ class Orchestrator:
                 if location is None:
                     return self._outcome(
                         intent=intent,
-                        reply="मौसम बताने के लिए आपका शहर या स्थान चाहिए। कृपया अपना जिला या स्थान बताइए।",
+                        reply=("To tell you the weather I need your place. Please tell me your district." if english else "मौसम बताने के लिए आपका शहर या स्थान चाहिए। कृपया अपना जिला या स्थान बताइए।"),
                         confidence=0.72,
                         tool_name="get_weather",
                     )
@@ -336,22 +381,29 @@ class Orchestrator:
                     d = result.data
                     return self._outcome(
                         intent=intent,
-                        reply=_weather_reply(d, message),
+                        reply=_demo_note(result, english) + _weather_reply(d, message, context.location, english),
                         result=result,
                         tool_name="get_weather",
                     )
                 return self._outcome(
                     intent=intent,
-                    reply="अभी मौसम की जानकारी उपलब्ध नहीं है। मैं गलत जानकारी नहीं देना चाहता।",
+                    reply=("Weather information is not available right now, and I will not guess." if english else "अभी मौसम की जानकारी उपलब्ध नहीं है। मैं गलत जानकारी नहीं देना चाहता।"),
                     result=result,
                     confidence=0.55,
                     tool_name="get_weather",
                 )
 
+            if not wants_mandi and not extract_farming_entities(message).commodity:
+                return self._outcome(
+                    intent=intent,
+                    reply=("For farming, Saathi can only tell mandi prices and weather. Name the crop and district, for example: What is the mustard price in Hisar?" if english else "खेती में साथी अभी सिर्फ़ मंडी का भाव और मौसम बता सकता है। फसल और जिला बताकर पूछिए, जैसे: हिसार में सरसों का भाव क्या है?"),
+                    confidence=0.72,
+                )
+
             if self.mandi is None:
                 return self._outcome(
                     intent=intent,
-                    reply="मंडी का लाइव सरकारी स्रोत अभी configured नहीं है। मैं डेमो भाव को live भाव बताकर नहीं दिखाऊँगा।",
+                    reply=("The government price source is not connected to Saathi yet, so it will not give a price." if english else "मंडी के सरकारी भाव का स्रोत अभी साथी से जुड़ा नहीं है, इसलिए वह भाव नहीं बताएगा।"),
                     confidence=0.55,
                     tool_name="get_mandi_price",
                 )
@@ -359,16 +411,16 @@ class Orchestrator:
             entities = extract_farming_entities(message)
             missing = []
             if not entities.commodity:
-                missing.append("फसल")
+                missing.append("crop" if english else "फसल")
             if not entities.state:
-                missing.append("राज्य")
+                missing.append("state" if english else "राज्य")
             if not entities.district and not entities.market:
-                missing.append("जिला या मंडी")
+                missing.append("district or mandi" if english else "जिला या मंडी")
 
             if missing:
                 return self._outcome(
                     intent=intent,
-                    reply="मंडी का सही सरकारी भाव बताने के लिए " + " और ".join(missing) + " बताइए।",
+                    reply="For the right government price, please also tell me the " + " and ".join(missing) + "." if english else "मंडी का सही सरकारी भाव बताने के लिए " + " और ".join(missing) + " बताइए।",
                     confidence=0.78,
                     tool_name="get_mandi_price",
                 )
@@ -383,11 +435,7 @@ class Orchestrator:
                 d = result.data
                 market = d.get("market") or entities.market or entities.district or entities.state
                 date = d.get("arrival_date") or "latest returned date"
-                today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
-                if wants_today and date != today:
-                    reply = f"सरकारी स्रोत में आज का रिकॉर्ड उपलब्ध नहीं मिला। सबसे हाल का सत्यापित {market} भाव {d['commodity']} के लिए ₹{d['modal_price']} प्रति क्विंटल है (डेटा दिनांक {date})।"
-                else:
-                    reply = f"सरकारी बाजार डेटा के अनुसार {market} में {d['commodity']} का मॉडल भाव ₹{d['modal_price']} प्रति क्विंटल है (डेटा दिनांक {date})।"
+                reply = _mandi_reply(d, market, date, wants_today, _is_demo(result), english)
                 return self._outcome(
                     intent=intent,
                     reply=reply,
@@ -396,7 +444,7 @@ class Orchestrator:
                 )
             return self._outcome(
                 intent=intent,
-                reply="अभी सरकारी मंडी स्रोत से विश्वसनीय भाव नहीं मिला। मैं अनुमान नहीं दूँगा।",
+                reply=("The government mandi source gave no reliable price right now. I will not guess." if english else "अभी सरकारी मंडी स्रोत से विश्वसनीय भाव नहीं मिला। मैं अनुमान नहीं दूँगा।"),
                 result=result,
                 confidence=0.55,
                 tool_name="get_mandi_price",
@@ -411,7 +459,7 @@ class Orchestrator:
                 scheme_id = "pm-kisan"
             scheme = get_scheme(scheme_id) if scheme_id else None
             if scheme is not None:
-                reply, result = _catalogue_scheme_response(scheme)
+                reply, result = _catalogue_scheme_response(scheme, english)
                 return self._outcome(
                     intent="scheme",
                     reply=reply,
@@ -431,9 +479,9 @@ class Orchestrator:
             )
 
         replies = {
-            "scheme": "मैं सरकारी योजनाओं की पात्रता और जरूरी दस्तावेज़ समझाने में मदद कर सकता हूँ।",
-            "document": "मैं दस्तावेज़ का पाठ समझाने और जरूरी अगला कदम निकालने में मदद कर सकता हूँ।",
-            "task": "मैं इसे आपके लिए follow-up task के रूप में रखने में मदद कर सकता हूँ।",
-            "general": "नमस्ते! मैं साथी हूँ। आप अपनी जरूरत हिंदी में बताइए।",
+            "scheme": ("On this page Saathi has official information on PM-KISAN and crop insurance. For another scheme, see myscheme.gov.in or ask at the nearest CSC." if english else "इस पेज पर साथी के पास पीएम-किसान और फसल बीमा की सरकारी जानकारी है। दूसरी योजना के लिए myscheme.gov.in देखें या नज़दीकी CSC पर पूछें।"),
+            "document": ("Tell me what the paper is for, such as a pension, Family ID or income certificate. Then Saathi can say which paper is needed." if english else "बताइए कागज किस काम का है, जैसे पेंशन, फैमिली आईडी या आय प्रमाण पत्र। तब साथी बता पाएगा कि कौन सा कागज चाहिए।"),
+            "task": ("This page is for questions and does not save reminders. For work stuck with an office, use the Get work done page." if english else "यह पेज सवालों के लिए है, यहाँ याद दिलाने वाला काम दर्ज नहीं होता। किसी दफ़्तर में अटका काम Get work done पेज पर दर्ज करें।"),
+            "general": ("Hello! Saathi helps with questions about pensions, Family ID, ration cards, certificates, PM-KISAN, mandi prices and weather. It does not guess answers about anything else." if english else "नमस्ते! साथी पेंशन, फैमिली आईडी, राशन कार्ड, प्रमाण पत्र, पीएम-किसान, मंडी के भाव और मौसम के सवालों में मदद करता है। इनके अलावा किसी बात का जवाब वह अंदाज़े से नहीं देता।"),
         }
         return self._outcome(intent=intent, reply=replies[intent])

@@ -1,19 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { answerQuestion } from "../../lib/engine/ask.mjs";
+import { reconstruct } from "../../lib/engine/intent.mjs";
+import { detectLanguage } from "../../lib/engine/text.mjs";
 import LocalDocumentOCR from "../../components/LocalDocumentOCR";
 
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
 import {
-  AlertTriangle, ArrowLeft, ArrowUpRight, Bot, CheckCircle2,
-  CloudRain, Languages, MapPin, Mic2, PhoneCall,
-  ShieldCheck, Sparkles, UserRound, Volume2, Wheat, Zap, type LucideIcon
+  AlertTriangle, CheckCircle2, Circle, CloudRain, FileQuestion, Mic2,
+  ShieldCheck, Square, UserRound, Volume2, Wheat,
 } from "lucide-react";
 
 
-type Source = { name: string; url: string; retrieved_at?: string | null; freshness_note?: string | null; freshness_status?: string | null };
-type Evidence = { name: string; url: string; retrieved_at?: string | null; freshness_note?: string | null; freshness_status?: string | null };
+type Source = { name: string; url?: string | null; retrieved_at?: string | null; freshness_note?: string | null; freshness_status?: string | null };
+type Evidence = { name: string; url?: string | null; retrieved_at?: string | null; freshness_note?: string | null; freshness_status?: string | null };
 type ReadyCapabilities = { core_agent?: boolean; telephony?: boolean; telephony_realtime?: boolean; reasoning?: boolean; mandi?: boolean; speech?: boolean; weather?: boolean; documents?: boolean; local_ocr?: boolean; reminders_configured?: boolean };
 type ConsentSnapshot = { memory: { granted: boolean; recorded_at: string | null }; outbound_calls: { granted: boolean; recorded_at: string | null } };
 type HouseholdTask = { task_id: string; title: string; status: "pending" | "completed" | "cancelled" | "escalated"; missing_items: string[]; scheduled_callback: string | null; timezone_name?: string };
@@ -38,7 +40,9 @@ type BrowserSpeechWindow = Window & {
   webkitSpeechRecognition?: BrowserSpeechRecognitionConstructor;
 };
 
+type Claim = { text: string; url: string; source: string; checkedOn: string; stale: boolean };
 type Result = {
+  offerWork?: "fact" | "stuck";
   reply: string;
   intent: string;
   demo: boolean;
@@ -55,23 +59,44 @@ type Result = {
 function toLocalDateTimeInput(date: Date) { const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000); return local.toISOString().slice(0, 16); }
 
 const scenarios = [
-  { id: "mandi", label: "Mandi bhav", text: "सोनीपत मंडी में गेहूं का आज क्या भाव है?", icon: Wheat },
-  { id: "weather", label: "Weather", text: "अगले 24 घंटे में बारिश की संभावना कितनी है?", icon: CloudRain },
-  { id: "scheme", label: "Yojana", text: "मेरे लिए किसान की सरकारी योजना बताओ", icon: ShieldCheck },
-  { id: "human", label: "Human help", text: "मुझे किसी इंसान से बात करनी है", icon: UserRound },
+  { id: "work", label: "Government work", text: "फैमिली आईडी ठीक करवाने की फीस लगती है क्या?", icon: FileQuestion },
+  { id: "mandi", label: "Mandi price", text: "सोनीपत मंडी में गेहूं का आज क्या भाव है?", icon: Wheat },
+  { id: "weather", label: "Weather", text: "कल सोनीपत में बारिश होगी क्या?", icon: CloudRain },
+  { id: "scheme", label: "Farm schemes", text: "मेरे लिए किसान की सरकारी योजना बताओ", icon: ShieldCheck },
+  { id: "human", label: "Talk to a person", text: "मुझे किसी इंसान से बात करनी है", icon: UserRound },
 ] as const;
 
-const flowSteps: [string, string, string, LucideIcon][] = [
-  ["01", "Listen", "Voice / missed call", Mic2],
-  ["02", "Understand", "Language + intent", Languages],
-  ["03", "Act", "Specialist + tools", Bot],
-  ["04", "Protect", "Consent boundary", ShieldCheck],
-  ["05", "Escalate", "Human when needed", UserRound],
-];
+const say = (reply: string, english: boolean, done: () => void) => {
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(reply);
+  utterance.lang = english ? "en-IN" : "hi-IN";
+  utterance.onend = done;
+  window.speechSynthesis.speak(utterance);
+};
+
+/** Government-work questions are answered here from checked facts; nothing is sent. Null means the server should try. */
+function fromCheckedFacts(text: string): Result | null {
+  const english = detectLanguage(text) === "en";
+  const known = answerQuestion(text, null, english ? "en" : "hi") as { claims: Claim[]; fallback: Claim | null; conflict: string | null } | null;
+  const base = { intent: english ? "government work" : "सरकारी काम", demo: false, escalated: false } as Partial<Result>;
+  if (known) {
+    const claims = known.claims.length ? known.claims : known.fallback ? [known.fallback] : [];
+    const none = english ? "Saathi has no checked official answer to this, so it will not guess." : "इसका कोई जाँचा हुआ सरकारी जवाब साथी के पास नहीं है, इसलिए वह अंदाज़ा नहीं लगाएगा।";
+    const pages = [...new Map(claims.map((c) => [c.url, c])).values()];
+    return { ...base, tool_name: "checked facts on this device", offerWork: "fact", reply: [...(known.claims.length ? [] : [none]), ...claims.map((c) => c.text), ...(known.conflict ? [known.conflict] : [])].join(" "),
+      sources: pages.map((c) => ({ name: c.source, url: c.url, freshness_note: `Official page, read on ${c.checkedOn.split("-").reverse().join("/")}. Check it before you act.`, freshness_status: c.stale ? "stale" : "checked" })) } as Result;
+  }
+  const { goal, symptom } = reconstruct(text);
+  if (goal === "unknown" || !symptom) return null;
+  return { ...base, offerWork: "stuck", sources: [], reply: english ? "This sounds like work that is stuck with an office. Saathi can find what is holding it up." : "यह किसी दफ़्तर में अटका काम लगता है। साथी पता कर सकता है कि रुका कहाँ है।" } as Result;
+}
+
+const plain = (name: string) => name.replace(/[_.]/g, " ");
 
 export default function Dashboard() {
+  const router = useRouter();
   const [message, setMessage] = useState<string>(scenarios[0].text);
-  const [scenario, setScenario] = useState("mandi");
+  const [scenario, setScenario] = useState("work");
   const [result, setResult] = useState<Result | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -384,22 +409,19 @@ export default function Dashboard() {
   };
 
   const trace = useMemo(() => {
-    const tool = result?.tool_name || "pending";
-    const hasEvidence = !!result?.source || !!result?.sources?.length;
-    const providerState = hasEvidence ? "Evidence + provenance attached" : result ? "No live evidence attached" : "Waiting for request";
+    if (!result) return [];
+    const count = result.sources?.length || (result.source ? 1 : 0);
     return [
-      ["01", "Request received", true],
-      ["02", result ? `Intent · ${result.intent}` : "Language + intent", !!result],
-      ["03", result ? `Capability · ${tool}` : "Specialist capability", !!result],
-      ["04", result ? "Policy boundary checked" : "Policy boundary", !!result],
-      ["05", providerState, hasEvidence],
-      ["06", result?.escalated ? "Human escalation selected" : result ? "Grounded response selected" : "Response policy", !!result],
-      ["07", result ? `Sources · ${result.sources?.length || (result.source ? 1 : 0)}` : "Source count", hasEvidence],
-      ["08", typeof result?.latency_ms === "number" ? `Turn latency · ${result.latency_ms} ms` : "Turn latency", !!result],
-    ] as const;
+      [`Understood as: ${plain(result.intent)}`, true],
+      [result.tool_name ? `Looked it up with: ${plain(result.tool_name)}` : "No lookup was needed", true],
+      [count ? `${count} source${count > 1 ? "s" : ""} attached` : "No source attached", count > 0],
+      ...(result.escalated ? [["Marked for a person to help", true]] : []),
+      ...(typeof result.latency_ms === "number" && result.latency_ms >= 100 ? [[`Took ${(result.latency_ms / 1000).toFixed(1)} seconds`, true]] : []),
+    ] as [string, boolean][];
   }, [result]);
 
   const selectScenario = (id: string) => {
+    window.speechSynthesis?.cancel();
     const item = scenarios.find((entry) => entry.id === id) ?? scenarios[0];
     setScenario(id);
     setMessage(item.text);
@@ -407,6 +429,12 @@ export default function Dashboard() {
     setRequestError(null);
     setVoiceState("idle");
   };
+
+  // The front page links straight to a kind of question.
+  useEffect(() => {
+    const asked = scenarios.find((entry) => entry.id === new URLSearchParams(window.location.search).get("ask"));
+    if (asked) queueMicrotask(() => { setScenario(asked.id); setMessage(asked.text); });
+  }, []);
 
   const toggleVoice = async () => {
     setVoiceError(null);
@@ -420,7 +448,7 @@ export default function Dashboard() {
       }
       const SpeechRecognition = (window as BrowserSpeechWindow).SpeechRecognition || (window as BrowserSpeechWindow).webkitSpeechRecognition;
       if (!SpeechRecognition) {
-        setVoiceError("Live speech is not configured, and this browser does not provide local speech recognition.");
+        setVoiceError("This browser cannot turn speech into text. Type your question instead.");
         return;
       }
       const recognition = new SpeechRecognition();
@@ -513,6 +541,13 @@ export default function Dashboard() {
   };
 
   const runAgent = async (requestMessage = message) => {
+    const local = fromCheckedFacts(requestMessage);
+    if (local) {
+      setRequestError(null);
+      setResult(local);
+      if ("speechSynthesis" in window) { setVoiceState("speaking"); say(local.reply, detectLanguage(requestMessage) === "en", () => setVoiceState("idle")); }
+      return;
+    }
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20_000);
     setLoading(true);
@@ -536,11 +571,7 @@ export default function Dashboard() {
       setResult(resultBody);
       if (!capabilities.speech && typeof window !== "undefined" && "speechSynthesis" in window && resultBody.reply) {
         setVoiceState("speaking");
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(resultBody.reply);
-        utterance.lang = "hi-IN";
-        utterance.onend = () => setVoiceState("idle");
-        window.speechSynthesis.speak(utterance);
+        say(resultBody.reply, !/[\u0900-\u097F]/.test(resultBody.reply), () => setVoiceState("idle"));
       } else {
         setVoiceState("idle");
       }
@@ -558,53 +589,27 @@ export default function Dashboard() {
   };
 
   const run = () => runAgent();
+  const startWork = () => {
+    window.speechSynthesis?.cancel();
+    try { sessionStorage.setItem("saathi-start", JSON.stringify({ words: message, lang: detectLanguage(message) === "en" ? "en" : "hi" })); } catch { /* the next page starts empty */ }
+    router.push("/journey");
+  };
+
+  const sources = result ? (result.sources?.length ? result.sources : result.source ? [result.source] : []) : [];
+  const listening = voiceState === "listening";
 
   return (
-    <main className="command-shell">
-      <div className="command-wrap">
-        <header className="command-header">
-          <div>
-            <div className="eyebrow"><span className="eyebrow-line" /> SAATHI</div>
-            <h1>Ask Saathi. <em>Get grounded help.</em></h1>
-            <p>Use voice or text to ask a question. Saathi routes the request, shows available source evidence, and makes unavailable integrations explicit.</p>
-          </div>
-          <div className="header-badges">
-            <span role="status" aria-live="polite"><Zap size={13} /> {apiOnline ? (apiReady ? "API ready" : "API online") : "API offline"}</span>
-            <span><ShieldCheck size={13} /> {consentStatus?.memory.granted ? "Memory consent granted" : "Memory consent off"}</span>
-            <span><Languages size={13} /> Hindi-first</span>
-            {authStatus.phoneSuffix ? (authStatus.householdReady ? <button type="button" className="auth-status-link" onClick={signOut}>Household unlocked · ••••{authStatus.phoneSuffix} · Sign out</button> : <><Link href="/login" className="auth-status-link">Verify household PIN · ••••{authStatus.phoneSuffix}</Link><button type="button" className="auth-status-link" onClick={signOut}>Sign out</button></>) : <Link href="/login" className="auth-status-link">{authStatus.loading ? "Checking sign-in…" : authStatus.configured ? "Sign in with phone" : "Phone sign-in not configured"}</Link>}
-          </div>
-        </header>
+    <main className="wrap page">
+      <header className="page-head">
+        <h1>Ask a question</h1>
+        <p>Pensions, Family ID, certificates, mandi prices and weather, in Hindi, Haryanvi or English. Every checked answer shows where it came from.</p>
+        <p className="muted" role="status" aria-live="polite">{!apiOnline ? "Saathi's server is not connected, so questions cannot be answered right now." : demoMode ? "Practice mode: prices and weather here are examples, not today's figures." : apiReady ? "Connected to live sources." : "Connected. Some sources are not ready."}</p>
+      </header>
 
-        <section className="status-grid">
-          <article className="metric-card accent">
-            <div className="metric-icon"><PhoneCall size={18} /></div>
-            <div><small>VOICE CHANNEL</small><strong>Phone channel</strong><p>Exotel adapter present · live call not verified</p></div>
-          </article>
-          <article className="metric-card">
-            <div className="metric-icon"><Bot size={18} /></div>
-            <div><small>ORCHESTRATOR</small><strong>Specialist routing</strong><p>Deterministic intent + tool boundary</p></div>
-          </article>
-          <article className="metric-card">
-            <div className="metric-icon"><Sparkles size={18} /></div>
-            <div><small>VOICE STATE</small><strong>{voiceState === "idle" ? "Ready" : voiceState === "listening" ? "Listening" : voiceState === "thinking" ? "Thinking" : "Speaking"}</strong><p>Live browser voice state</p></div>
-          </article>
-        </section>
-
-        <section className="workspace">
-          <div className="caller-panel">
-            <div className="panel-head">
-              <div><span className="panel-kicker">ASK SAATHI</span><h2>What would you like to know?</h2></div>
-              <span className="demo-tag"><i /> BROWSER PROTOTYPE</span>
-            </div>
-
-            <div className="caller-context">
-              <div className={`caller-avatar ${voiceState !== "idle" ? "pulse" : ""}`}><Mic2 size={23} /></div>
-              <div><strong>Demo session</strong><span>Hindi · location not provided</span></div>
-              <span className={`call-state ${voiceState !== "idle" ? "busy" : ""}`} role="status" aria-live="polite">{voiceState.toUpperCase()}</span>
-            </div>
-
-            <div className="scenario-tabs" role="tablist" aria-label="Question types">
+      <div className="ask-grid">
+        <section className="card" aria-labelledby="ask-title">
+          <h2 id="ask-title">What would you like to know?</h2>
+          <div className="choices" role="tablist" aria-label="Question types">
               {scenarios.map(({ id, label, icon: Icon }) => (
                 <button
                   type="button"
@@ -613,7 +618,6 @@ export default function Dashboard() {
                   data-scenario-tab={id}
                   tabIndex={scenario === id ? 0 : -1}
                   aria-selected={scenario === id}
-                  className={scenario === id ? "selected" : ""}
                   onClick={() => selectScenario(id)}
                   onKeyDown={(event) => {
                     const current = scenarios.findIndex((item) => item.id === id);
@@ -629,132 +633,111 @@ export default function Dashboard() {
                     selectScenario(nextId);
                   }}
                 >
-                  <Icon size={14} />{label}
+                  <Icon size={18} aria-hidden="true" />{label}
                 </button>
               ))}
             </div>
-
-            <textarea value={message} onChange={(event) => setMessage(event.target.value)} aria-label="Caller request" />
-
-            <div className="voice-controls">
-              <button type="button" className={`voice-button ${voiceState === "listening" ? "active" : ""}`} onClick={toggleVoice} aria-label={voiceState === "listening" ? "Stop microphone recording" : "Start voice input"} aria-pressed={voiceState === "listening"} disabled={loading || voiceState === "speaking"}>
-                <Mic2 size={18} /> {voiceState === "listening" ? "Stop recording" : "Start voice"}
-              </button>
-              <span><Volume2 size={13} /> {capabilities.speech ? "Configured provider path · live round trip still requires verification" : "Browser voice preview · provider STT/TTS not configured"}</span>
-            </div>
-
-            {voiceError && <div className="voice-error" role="alert" aria-live="assertive">{voiceError}</div>}
-
-            <button type="button" className="run-button" onClick={run} aria-busy={loading} disabled={loading || !message.trim()}>
-              <Bot size={18} />{loading ? "Saathi is thinking…" : "Run this conversation"}<ArrowUpRight size={17} />
+          <label className="field"><span className="sr">Your question</span><textarea rows={3} lang="hi" value={message} onChange={(event) => setMessage(event.target.value)} /></label>
+          <div className="ask-actions">
+            <button type="button" className={`btn is-quiet ${listening ? "voice-on" : ""}`} onClick={toggleVoice} aria-pressed={voiceState === "listening"} disabled={loading || voiceState === "speaking"}>
+              {listening ? <Square size={18} aria-hidden="true" /> : <Mic2 size={20} aria-hidden="true" />}{listening ? "Stop" : "Speak"}
             </button>
-
-            {requestError && (
-              <div className="voice-error" role="alert" aria-live="assertive">
-                <strong>Request not completed.</strong> {requestError}
-                <button type="button" onClick={() => void runAgent(message)} disabled={loading || !message.trim()}>Retry</button>
-              </div>
-            )}
-
-            {result && (
-              <motion.div className="answer-card" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                <div className="answer-label"><span><Bot size={15} /> SAATHI RESPONSE</span><b>{result.intent}</b></div>
-                <p aria-live="polite" aria-atomic="true">{result.reply}</p>
-                {(result.sources?.length ? result.sources : result.source ? [result.source] : []).map((source, index) => (
-                  <div className="source-row" key={`${source.name}-${source.retrieved_at || source.freshness_status || index}-${index}`}>{source.freshness_status === "stale" || source.freshness_status === "unknown" || source.freshness_status === "future" ? <AlertTriangle size={15} /> : <CheckCircle2 size={15} />}<div><strong>{source.name}</strong><span>{source.freshness_note || "Provider result retrieved with timestamp."}</span><small>{source.retrieved_at ? `Retrieved · ${new Date(source.retrieved_at).toLocaleString()}` : `No live retrieval timestamp · catalogue review status: ${source.freshness_status || "unknown"}`}</small>{source.url && <a href={source.url} target="_blank" rel="noreferrer">View source ↗</a>}</div></div>
-                ))}
-                {!result.sources?.length && !result.source && (
-                  <div className="source-row warning"><ShieldCheck size={15} /><div><strong>No live source attached</strong><span>Saathi will not present an unverified answer as live fact.</span></div></div>
-                )}
-                {result.correlation_id && <div className="correlation-line">Correlation ID · <code>{result.correlation_id}</code>{result.tool_name && <> · Tool · <strong>{result.tool_name}</strong></>}{typeof result.latency_ms === "number" && <> · Turn · <strong>{result.latency_ms} ms</strong></>}</div>}
-              </motion.div>
-            )}
+            <button type="button" className="btn" onClick={run} aria-busy={loading} disabled={loading || !message.trim()}>{loading ? "Looking it up…" : "Ask Saathi"}</button>
           </div>
-
-          <aside className="trace-panel">
-            <div className="panel-head dark-head">
-              <div><span className="panel-kicker">AGENT TRACE</span><h2>Every step is inspectable.</h2></div>
-              <Sparkles size={19} />
+          <p className="muted">{capabilities.speech ? "Your recording is sent to the Saathi server to be turned into text." : "Your browser turns speech into text. Chrome sends the sound to Google to do this."}</p>
+          <p className="sr" role="status">{listening ? "Listening" : voiceState === "speaking" ? "Reading the answer aloud" : ""}</p>
+          {voiceError && <p className="warn" role="alert" aria-live="assertive">{voiceError}</p>}
+          {requestError && (
+            <div className="warn" role="alert" aria-live="assertive">
+              <p><strong>Request not completed.</strong> {requestError}</p>
+              <button type="button" className="btn is-quiet" onClick={() => void runAgent(message)} disabled={loading || !message.trim()}>Retry</button>
             </div>
-            <div className="trace-list">
-              {trace.map(([num, label, active]) => (
-                <div className={`trace-item ${active ? "active" : ""}`} key={num}>
-                  <span className="trace-num">{num}</span><span className="trace-line" /><span className="trace-label">{label}</span>
-                  {active ? <CheckCircle2 size={15} /> : <span className="pending-dot" />}
-                </div>
-              ))}
+          )}
+          {result && (
+            <div className="answer">
+              <p className="answer-text" lang={/[\u0900-\u097F]/.test(result.reply) ? "hi" : "en"} aria-live="polite" aria-atomic="true">{result.reply}</p>
+              {voiceState === "speaking" && <button type="button" className="btn is-quiet" onClick={() => { window.speechSynthesis?.cancel(); setVoiceState("idle"); }}><Volume2 size={20} aria-hidden="true" />Stop reading aloud</button>}
+              {sources.map((source, index) => {
+                const old = ["stale", "unknown", "future", "demo"].includes(source.freshness_status || "");
+                const Icon = old ? AlertTriangle : CheckCircle2;
+                return <div className={`source ${old ? "is-old" : ""}`} key={`${source.name}-${index}`}><Icon size={20} aria-hidden="true" /><div><strong>{source.name}</strong><span>{source.freshness_note || "Read from the source just now."}</span><small>{source.freshness_status === "checked" ? "Saved with Saathi, not read live" : source.freshness_status === "demo" ? "Made up for practice" : source.retrieved_at ? `Read on ${new Date(source.retrieved_at).toLocaleString("en-IN")}` : "Not read live"}</small>{source.url && <a href={source.url} target="_blank" rel="noreferrer">View source</a>}</div></div>;
+              })}
+              {result.offerWork && <button type="button" className="btn" onClick={startWork}>{result.offerWork === "fact" ? "Get this work done" : "Find what is holding it up"}</button>}
+              {!sources.length && !result.offerWork && <p className="note">No source is attached to this answer, so do not treat it as a checked fact.</p>}
+              {result.correlation_id && <details><summary>Details for support</summary><p className="muted">Reference: {result.correlation_id}</p></details>}
             </div>
-            <div className="privacy-box"><ShieldCheck size={17} /><div><strong>No invented facts.</strong><p>Tool-backed answers carry provenance. Demo data stays visibly marked.</p></div></div>
-          </aside>
+          )}
         </section>
 
-        <section className="context-grid">
-          <article className="context-card">
-            <div className="context-title"><div><span className="panel-kicker">FIELD CONTEXT</span><h3>Where should Saathi look?</h3></div><MapPin size={18} /></div>
-            <div className="location-row"><div className="map-placeholder"><MapPin size={23} /><span>FIELD CONTEXT</span></div><div><strong>Location not set</strong><p>Location-specific answers require a verified location context. Saathi does not infer your location.</p><span className="source-status"><i /> Location source · not provided</span></div></div>
-          </article>
+        <aside className="card" aria-labelledby="behind-title">
+          {trace.length > 0 ? <><h2 id="behind-title">How this was answered</h2>
+            <ul className="trace">{trace.map(([label, done]) => <li key={label} className={done ? "is-done" : ""}>{done ? <CheckCircle2 size={20} aria-hidden="true" /> : <Circle size={20} aria-hidden="true" />}<span>{label}</span></li>)}</ul></>
+            : <h2 id="behind-title">Where answers come from</h2>}
+          <ul className="facts">
+            <li><b>Mandi prices</b><span className="muted">{demoMode ? "Examples" : capabilities.mandi ? "Government market data" : "Not connected"}</span></li>
+            <li><b>Weather</b><span className="muted">{demoMode ? "Examples" : "Open-Meteo"}</span></li>
+            <li><b>Pensions, Family ID, certificates</b><span className="muted">Checked official pages</span></li>
+            <li><b>Farm schemes</b><span className="muted">Saved list, not live</span></li>
+          </ul>
+          <p className="muted">Asking for a person marks your request, but no volunteer team is connected yet.</p>
+          <p>Is something stuck with an office? <Link href="/journey">Get work done</Link> finds what is holding it up.</p>
+        </aside>
+      </div>
 
-          <article className="context-card">
-            <div className="context-title"><div><span className="panel-kicker">SOURCE HEALTH</span><h3>What can we trust?</h3></div><CheckCircle2 size={18} /></div>
-            <div className="health-list">
-              <div><span><Wheat size={14} /> Mandi tool</span><b className={capabilities.mandi ? "live-badge" : "demo-badge"}>{demoMode ? "DEMO MODE" : capabilities.mandi ? "LIVE OGD" : "NOT CONFIGURED"}</b></div>
-              <div><span><CloudRain size={14} /> Weather tool</span><b className={demoMode ? "demo-badge" : "live-badge"}>{demoMode ? "DEMO MODE" : "Open-Meteo configured"}</b></div>
-              <div><span><ShieldCheck size={14} /> Scheme rules</span><b className="demo-badge">STATIC CATALOGUE</b></div>
+      <div className="stack">
+        {capabilities.local_ocr === true ? <LocalDocumentOCR available={capabilities.local_ocr === true} /> : null}
+        <div className="card settings">
+          <div className="form">
+            <h2>Your household</h2>
+            <p className="muted">{consentStatus?.memory.granted ? "Memory consent granted" : "Memory consent off"}. Sign in to keep tasks, reminders and things Saathi should remember.</p>
+            <div className="row">
+              {authStatus.householdReady ? <><span>Unlocked for the phone ending {authStatus.phoneSuffix}</span><button type="button" className="btn is-quiet" onClick={signOut}>Sign out</button></>
+                : authStatus.phoneSuffix ? <><Link href="/login" className="btn">Enter household PIN</Link><button type="button" className="btn is-quiet" onClick={signOut}>Sign out</button></>
+                : authStatus.loading ? <span className="muted">Checking sign-in…</span>
+                : authStatus.configured ? <Link href="/login" className="btn">Sign in with phone</Link>
+                : <p className="note">Phone sign-in is not set up on this site yet. Everything above, and Get work done, works without it.</p>}
             </div>
-          </article>
-        </section>
-
-        <LocalDocumentOCR available={capabilities.local_ocr === true} />
-
-        <section className="consent-card" aria-labelledby="consent-title">
-          <div className="context-title"><div><span className="panel-kicker">HOUSEHOLD CONSENT</span><h3 id="consent-title">You stay in control.</h3></div><ShieldCheck size={18} /></div>
-          <p className="consent-intro">Consent is separate by purpose. Sign in with a verified phone number to view and change persisted permissions. No permission is enabled by default.</p>
-          {!authStatus.phoneSuffix ? (
-            <div className="consent-note"><ShieldCheck size={14} /> {authStatus.configured ? "Sign in with a verified phone to manage household consent." : "Phone sign-in is not configured in this deployment. Household consent and memory remain unavailable."} {authStatus.configured && <Link href="/login">Sign in with phone</Link>}</div>
-          ) : !authStatus.householdReady ? (
-            <div className="consent-note"><ShieldCheck size={14} /> Verify your separate household PIN before viewing or changing consent. <Link href="/login">Verify household PIN</Link></div>
-          ) : (
-            <div className="consent-actions">
-              <div className="consent-choice">
-                <div><strong>Household memory</strong><p>Grant permission for future household-memory storage. The conversation workflow does not yet write memories automatically; revoking this permission purges any stored memory through the database guard.</p><span className="consent-state" role="status">{consentStatus ? (consentStatus.memory.granted ? "Granted" : "Not granted") : "Loading status…"}</span></div>
-                <div className="consent-buttons"><button type="button" className="voice-button" onClick={() => void updateConsent("memory", true)} disabled={consentBusy || !consentStatus || consentStatus.memory.granted}>Enable memory</button><button type="button" className="voice-button" onClick={() => void updateConsent("memory", false)} disabled={consentBusy || !consentStatus || !consentStatus.memory.granted}>Revoke memory</button></div>
+          </div>
+          {authStatus.householdReady && <>
+        <section aria-labelledby="consent-title">
+          <h3 id="consent-title">Permissions</h3>
+          <p>Each permission is separate, and all of them start off.</p>
+          {authStatus.householdReady && (
+            <div className="facts">
+              <div className="facts-row">
+                <div><strong>Household memory</strong><p>Grant permission for future household-memory storage. The conversation workflow does not yet write memories automatically; revoking this permission purges any stored memory through the database guard.</p><span className="muted" role="status">{consentStatus ? (consentStatus.memory.granted ? "Granted" : "Not granted") : "Loading status…"}</span></div>
+                <div className="row"><button type="button" className="btn is-quiet" onClick={() => void updateConsent("memory", true)} disabled={consentBusy || !consentStatus || consentStatus.memory.granted}>Enable memory</button><button type="button" className="btn is-quiet" onClick={() => void updateConsent("memory", false)} disabled={consentBusy || !consentStatus || !consentStatus.memory.granted}>Revoke memory</button></div>
               </div>
-              <div className="consent-choice">
-                <div><strong>Outbound calls</strong><p>Allow explicitly requested follow-up calls. This permission is separate from memory and does not itself place a call.</p><span className="consent-state" role="status">{consentStatus ? (consentStatus.outbound_calls.granted ? "Granted" : "Not granted") : "Loading status…"}</span></div>
-                <div className="consent-buttons"><button type="button" className="voice-button" onClick={() => void updateConsent("outbound_calls", true)} disabled={consentBusy || !consentStatus || consentStatus.outbound_calls.granted}>Allow calls</button><button type="button" className="voice-button" onClick={() => void updateConsent("outbound_calls", false)} disabled={consentBusy || !consentStatus || !consentStatus.outbound_calls.granted}>Revoke calls</button></div>
+              <div className="facts-row">
+                <div><strong>Outbound calls</strong><p>Allow explicitly requested follow-up calls. This permission is separate from memory and does not itself place a call.</p><span className="muted" role="status">{consentStatus ? (consentStatus.outbound_calls.granted ? "Granted" : "Not granted") : "Loading status…"}</span></div>
+                <div className="row"><button type="button" className="btn is-quiet" onClick={() => void updateConsent("outbound_calls", true)} disabled={consentBusy || !consentStatus || consentStatus.outbound_calls.granted}>Allow calls</button><button type="button" className="btn is-quiet" onClick={() => void updateConsent("outbound_calls", false)} disabled={consentBusy || !consentStatus || !consentStatus.outbound_calls.granted}>Revoke calls</button></div>
               </div>
             </div>
           )}
           {consentMessage && <p role="status" aria-live="polite">{consentMessage}</p>}
-          {consentError && <p className="voice-error" role="alert" aria-live="assertive">{consentError}</p>}
+          {consentError && <p className="warn" role="alert" aria-live="assertive">{consentError}</p>}
         </section>
-
-        <section className="consent-card" aria-labelledby="memories-title">
-          <div className="context-title"><div><span className="panel-kicker">USER-CONTROLLED MEMORY</span><h3 id="memories-title">Choose what Saathi remembers.</h3></div><ShieldCheck size={18} /></div>
-          <p className="consent-intro">Nothing is extracted from conversations automatically. Add only information you explicitly choose to save. The database also checks current memory consent when writing and purges saved memory when consent is revoked.</p>
-          {!authStatus.phoneSuffix ? (
-            <div className="consent-note"><ShieldCheck size={14} /> Sign in with a verified phone and household PIN to manage saved memory. <Link href="/login">Sign in</Link></div>
-          ) : !authStatus.householdReady ? (
-            <div className="consent-note"><ShieldCheck size={14} /> Verify your household PIN before viewing saved memory. <Link href="/login">Verify household PIN</Link></div>
-          ) : consentStatus?.memory.granted !== true ? (
-            <div className="consent-note"><ShieldCheck size={14} /> Memory consent is off. Enable it in the Household Consent section above before saving anything.</div>
+        <section aria-labelledby="memories-title">
+          <h3 id="memories-title">What Saathi remembers</h3>
+          <p>Nothing is extracted from conversations automatically. Only what you write here is saved, and turning the permission off deletes it.</p>
+          {consentStatus?.memory.granted !== true ? (
+            <div className="note">Memory consent is off. Turn it on under Permissions above before saving anything.</div>
           ) : (
             <>
-              <form className="memory-form" onSubmit={saveHouseholdMemory}>
-                <div className="memory-form-grid">
-                  <div><label htmlFor="memory-type">Category</label><input id="memory-type" value={memoryType} onChange={(event) => setMemoryType(event.target.value)} maxLength={80} required /></div>
-                  <div><label htmlFor="memory-key">What should be remembered?</label><input id="memory-key" value={memoryKey} onChange={(event) => setMemoryKey(event.target.value)} maxLength={120} placeholder="e.g. preferred crop" required /></div>
+              <form className="form" onSubmit={saveHouseholdMemory}>
+                <div className="split">
+                  <div className="field"><label htmlFor="memory-type">Category</label><input id="memory-type" value={memoryType} onChange={(event) => setMemoryType(event.target.value)} maxLength={80} required /></div>
+                  <div className="field"><label htmlFor="memory-key">What should be remembered?</label><input id="memory-key" value={memoryKey} onChange={(event) => setMemoryKey(event.target.value)} maxLength={120} placeholder="e.g. preferred crop" required /></div>
                 </div>
-                <label htmlFor="memory-value">Value</label>
-                <textarea id="memory-value" value={memoryValue} onChange={(event) => setMemoryValue(event.target.value)} maxLength={2000} rows={3} placeholder="Write the exact information you want to save" required />
-                <button type="submit" className="run-button" disabled={memoryBusy || !memoryType.trim() || !memoryKey.trim() || !memoryValue.trim()}>{memoryBusy ? "Saving…" : "Save selected memory"}</button>
+                <div className="field"><label htmlFor="memory-value">Value</label><textarea id="memory-value" value={memoryValue} onChange={(event) => setMemoryValue(event.target.value)} maxLength={2000} rows={3} placeholder="Write the exact information you want to save" required /></div>
+                <button type="submit" className="btn" disabled={memoryBusy || !memoryType.trim() || !memoryKey.trim() || !memoryValue.trim()}>{memoryBusy ? "Saving…" : "Save selected memory"}</button>
               </form>
-              {householdMemories === null ? <p className="consent-intro">Loading saved memory…</p> : householdMemories.length === 0 ? <div className="consent-note">No saved memories yet. Only items you add here are stored.</div> : (
-                <ul className="memory-list">
+              {householdMemories === null ? <p className="muted">Loading saved memory…</p> : householdMemories.length === 0 ? <div className="note">No saved memories yet. Only items you add here are stored.</div> : (
+                <ul className="facts">
                   {householdMemories.map((memory) => (
-                    <li className="memory-row" key={memory.memory_id}>
-                      <div><span className="consent-state">{memory.memory_type}</span><strong>{memory.key_name}</strong><p>{memory.value_text}</p><small>Explicitly saved · {memory.updated_at ? new Date(memory.updated_at).toLocaleString() : "time unavailable"}</small></div>
-                      <button type="button" className="voice-button" disabled={memoryBusy} aria-label={`Delete saved memory ${memory.key_name}`} onClick={() => void deleteHouseholdMemory(memory.memory_id)}>Delete</button>
+                    <li key={memory.memory_id}>
+                      <div><span className="muted">{memory.memory_type}</span><strong>{memory.key_name}</strong><p>{memory.value_text}</p><small>Explicitly saved, {memory.updated_at ? new Date(memory.updated_at).toLocaleString() : "time unavailable"}</small></div>
+                      <button type="button" className="btn is-quiet" disabled={memoryBusy} aria-label={`Delete saved memory ${memory.key_name}`} onClick={() => void deleteHouseholdMemory(memory.memory_id)}>Delete</button>
                     </li>
                   ))}
                 </ul>
@@ -762,54 +745,48 @@ export default function Dashboard() {
             </>
           )}
           {memoryMessage && <p role="status" aria-live="polite">{memoryMessage}</p>}
-          {memoryError && <p className="voice-error" role="alert" aria-live="assertive">{memoryError}</p>}
+          {memoryError && <p className="warn" role="alert" aria-live="assertive">{memoryError}</p>}
         </section>
-
-        <section className="consent-card" aria-labelledby="tasks-title">
-          <div className="context-title"><div><span className="panel-kicker">HOUSEHOLD TASKS</span><h3 id="tasks-title">Keep track of the next step.</h3></div><CheckCircle2 size={18} /></div>
-          <p className="consent-intro">Tasks are saved to your verified household. If in-app reminders are enabled in this deployment, you can schedule a reminder; this never places a phone call.</p>
-          {!authStatus.phoneSuffix ? (
-            <div className="consent-note"><ShieldCheck size={14} /> {authStatus.configured ? "Sign in with a verified phone to manage household tasks." : "Phone sign-in is not configured in this deployment."} {authStatus.configured && <Link href="/login">Sign in with phone</Link>}</div>
-          ) : !authStatus.householdReady ? (
-            <div className="consent-note"><ShieldCheck size={14} /> Verify your household PIN before viewing or changing tasks. <Link href="/login">Verify household PIN</Link></div>
-          ) : (
+        <section aria-labelledby="tasks-title">
+          <h3 id="tasks-title">Tasks and reminders</h3>
+          <p>Tasks are kept with your household. Reminders appear here on this page, not as a phone call.</p>
+          {authStatus.householdReady && (
             <>
-              <form className="task-form" onSubmit={createHouseholdTask}>
-                <label htmlFor="household-task-title">New task</label>
-                <div className="task-form-row">
-                  <input id="household-task-title" value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} maxLength={300} placeholder="e.g. Call the agriculture office" required />
-                  <button type="submit" className="run-button" disabled={taskBusy || !taskTitle.trim()}>{taskBusy ? "Saving…" : "Save task"}</button>
+              <form className="form" onSubmit={createHouseholdTask}>
+                <div className="field"><label htmlFor="household-task-title">New task</label><input id="household-task-title" value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} maxLength={300} placeholder="e.g. Call the agriculture office" required /></div>
+                <div className="row">
+                  <button type="submit" className="btn" disabled={taskBusy || !taskTitle.trim()}>{taskBusy ? "Saving…" : "Save task"}</button>
                 </div>
                 {capabilities.reminders_configured === true ? (
-                  <div className="task-reminder-field">
+                  <div className="field">
                     <label htmlFor="household-task-reminder">Optional in-app reminder (your local time)</label>
                     <input id="household-task-reminder" type="datetime-local" min={taskReminderMin} value={taskReminderAt} onChange={(event) => setTaskReminderAt(event.target.value)} disabled={taskBusy} />
                     <small>No SMS, push notification, or phone call is sent.</small>
                   </div>
-                ) : <div className="consent-note">Automatic reminders are disabled until database migration and feature-flag acceptance is complete.</div>}
+                ) : <div className="note">Automatic reminders are disabled until database migration and feature-flag acceptance is complete.</div>}
               </form>
               {capabilities.reminders_configured === true && (
-                <div className="in-app-reminders" aria-labelledby="in-app-reminders-title">
-                  <div className="context-title"><div><span className="panel-kicker">HOUSEHOLD NOTIFICATIONS</span><h4 id="in-app-reminders-title">In-app reminders</h4></div><span className="consent-state">{(householdNotifications || []).filter((item) => !item.read_at).length} unread</span></div>
-                  {householdNotifications === null ? <p className="consent-intro">Loading reminders…</p> : householdNotifications.length === 0 ? <p className="consent-note">No reminders yet. Schedule one when you save a task.</p> : (
-                    <ul className="notification-list">
+                <div className="form" aria-labelledby="in-app-reminders-title">
+                  <div className="row"><h4 id="in-app-reminders-title">In-app reminders</h4><span className="muted">{(householdNotifications || []).filter((item) => !item.read_at).length} unread</span></div>
+                  {householdNotifications === null ? <p className="muted">Loading reminders…</p> : householdNotifications.length === 0 ? <p className="note">No reminders yet. Schedule one when you save a task.</p> : (
+                    <ul className="facts">
                       {householdNotifications.map((item) => (
-                        <li className={item.read_at ? "notification-row is-read" : "notification-row"} key={item.notification_id}>
+                        <li className={item.read_at ? "muted" : ""} key={item.notification_id}>
                           <div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>
-                          {!item.read_at && <button type="button" className="voice-button" disabled={notificationBusy} onClick={() => void markNotificationRead(item.notification_id)}>Mark read</button>}
+                          {!item.read_at && <button type="button" className="btn is-quiet" disabled={notificationBusy} onClick={() => void markNotificationRead(item.notification_id)}>Mark read</button>}
                         </li>
                       ))}
                     </ul>
                   )}
-                  {notificationError && <p className="voice-error" role="alert" aria-live="assertive">{notificationError}</p>}
+                  {notificationError && <p className="warn" role="alert" aria-live="assertive">{notificationError}</p>}
                 </div>
               )}
-              {householdTasks === null ? <p className="consent-intro">Loading saved tasks…</p> : householdTasks.length === 0 ? <div className="consent-note">No open tasks yet. Add a task above to keep it with this household.</div> : (
-                <ul className="task-list">
+              {householdTasks === null ? <p className="muted">Loading saved tasks…</p> : householdTasks.length === 0 ? <div className="note">No open tasks yet. Add a task above to keep it with this household.</div> : (
+                <ul className="facts">
                   {householdTasks.map((task) => (
-                    <li className="task-row" key={task.task_id}>
+                    <li key={task.task_id}>
                       <div><strong>{task.title}</strong>{task.missing_items.length > 0 && <p>Still needed: {task.missing_items.join(", ")}</p>}{task.scheduled_callback && <small>Reminder: {new Date(task.scheduled_callback).toLocaleString()}</small>}</div>
-                      <div className="task-row-actions"><button type="button" className="voice-button" disabled={taskBusy} onClick={() => void updateHouseholdTaskStatus(task.task_id, "completed")}>Mark complete</button><button type="button" className="voice-button" disabled={taskBusy} onClick={() => void updateHouseholdTaskStatus(task.task_id, "cancelled")}>Cancel task</button></div>
+                      <div className="row"><button type="button" className="btn is-quiet" disabled={taskBusy} onClick={() => void updateHouseholdTaskStatus(task.task_id, "completed")}>Mark complete</button><button type="button" className="btn is-quiet" disabled={taskBusy} onClick={() => void updateHouseholdTaskStatus(task.task_id, "cancelled")}>Cancel task</button></div>
                     </li>
                   ))}
                 </ul>
@@ -817,25 +794,11 @@ export default function Dashboard() {
             </>
           )}
           {taskMessage && <p role="status" aria-live="polite">{taskMessage}</p>}
-          {taskError && <p className="voice-error" role="alert" aria-live="assertive">{taskError}</p>}
+          {taskError && <p className="warn" role="alert" aria-live="assertive">{taskError}</p>}
         </section>
-
-        <section className="fallback-card" aria-labelledby="fallback-title">
-          <div className="fallback-icon"><UserRound size={22} /></div>
-          <div className="fallback-copy"><span className="panel-kicker">HUMAN FALLBACK</span><h3 id="fallback-title">Human escalation policy</h3><p>Explicit requests and low-confidence/provider failures can be flagged in the response. A persistent volunteer queue, assignment and delivery workflow is not connected in this prototype.</p></div>
-          <div className="fallback-status"><span><i /> Policy only</span><small>Volunteer queue · not connected</small></div>
-        </section>
-
-        <section className="flow-strip">
-          {flowSteps.map(([num, title, sub, Icon], i) => (
-            <div className="flow-step" key={num}><span>{num}</span><Icon size={17} /><div><strong>{title}</strong><small>{sub}</small></div>{i < 4 && <ArrowUpRight size={14} />}</div>
-          ))}
-        </section>
-
-        <footer className="command-footer" aria-label="Saathi footer">
-          <span>SAATHI · VOICE-FIRST ACCESS</span><span>Product prototype · 2026</span>
-          <Link href="/"><ArrowLeft size={14} /> Back to product</Link>
-        </footer>
+          </>}
+          {!authStatus.householdReady && consentError && <p className="warn" role="alert" aria-live="assertive">{consentError}</p>}
+        </div>
       </div>
     </main>
   );

@@ -1,0 +1,669 @@
+{
+ "overall": {
+  "papers": 56,
+  "typeCorrect": 42,
+  "fields": 120,
+  "fieldsCorrect": 51,
+  "fieldsLeftBlank": 68,
+  "fieldsWrong": 1
+ },
+ "byCondition": {
+  "clean": {
+   "papers": 14,
+   "typeCorrect": 14,
+   "fields": 30,
+   "fieldsCorrect": 16,
+   "fieldsLeftBlank": 14,
+   "fieldsWrong": 0
+  },
+  "tilted": {
+   "papers": 14,
+   "typeCorrect": 14,
+   "fields": 30,
+   "fieldsCorrect": 17,
+   "fieldsLeftBlank": 12,
+   "fieldsWrong": 1
+  },
+  "dim": {
+   "papers": 14,
+   "typeCorrect": 0,
+   "fields": 30,
+   "fieldsCorrect": 0,
+   "fieldsLeftBlank": 30,
+   "fieldsWrong": 0
+  },
+  "low_resolution": {
+   "papers": 14,
+   "typeCorrect": 14,
+   "fields": 30,
+   "fieldsCorrect": 18,
+   "fieldsLeftBlank": 12,
+   "fieldsWrong": 0
+  }
+ },
+ "problems": [
+  {
+   "id": "family_id_0",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "school_0",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "birth_0",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "income_0",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "bank_0",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "ack_0",
+   "condition": "clean",
+   "field": "reference",
+   "ok": false,
+   "missing": true,
+   "want": "FICT-2026-00417"
+  },
+  {
+   "id": "reject_0",
+   "condition": "clean",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  },
+  {
+   "id": "family_id_1",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "school_1",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "birth_1",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "income_1",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "bank_1",
+   "condition": "clean",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "ack_1",
+   "condition": "clean",
+   "field": "reference",
+   "ok": false,
+   "missing": true,
+   "want": "FICT-2026-00418"
+  },
+  {
+   "id": "reject_1",
+   "condition": "clean",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  },
+  {
+   "id": "family_id_0",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "school_0",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "birth_0",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "income_0",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "bank_0",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "reject_0",
+   "condition": "tilted",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  },
+  {
+   "id": "family_id_1",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "school_1",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "birth_1",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "income_1",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "income_1",
+   "condition": "tilted",
+   "field": "issued",
+   "ok": false,
+   "missing": false,
+   "want": "2026-05-11",
+   "got": "2026-05-01"
+  },
+  {
+   "id": "bank_1",
+   "condition": "tilted",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "reject_1",
+   "condition": "tilted",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  },
+  {
+   "id": "family_id_0",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "family_id_0",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "family_id_0",
+   "condition": "dim",
+   "field": "dob",
+   "ok": false,
+   "missing": true,
+   "want": "1969-08-14"
+  },
+  {
+   "id": "school_0",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "school_0",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "school_0",
+   "condition": "dim",
+   "field": "dob",
+   "ok": false,
+   "missing": true,
+   "want": "1961-08-14"
+  },
+  {
+   "id": "birth_0",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "birth_0",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "birth_0",
+   "condition": "dim",
+   "field": "dob",
+   "ok": false,
+   "missing": true,
+   "want": "1961-08-14"
+  },
+  {
+   "id": "income_0",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "income_0",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "income_0",
+   "condition": "dim",
+   "field": "income",
+   "ok": false,
+   "missing": true,
+   "want": "96000"
+  },
+  {
+   "id": "income_0",
+   "condition": "dim",
+   "field": "issued",
+   "ok": false,
+   "missing": true,
+   "want": "2026-05-11"
+  },
+  {
+   "id": "bank_0",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "bank_0",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "bank_0",
+   "condition": "dim",
+   "field": "account",
+   "ok": false,
+   "missing": true,
+   "want": "4321"
+  },
+  {
+   "id": "ack_0",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "ack_0",
+   "condition": "dim",
+   "field": "reference",
+   "ok": false,
+   "missing": true,
+   "want": "FICT-2026-00417"
+  },
+  {
+   "id": "ack_0",
+   "condition": "dim",
+   "field": "issued",
+   "ok": false,
+   "missing": true,
+   "want": "2026-12-22"
+  },
+  {
+   "id": "reject_0",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "reject_0",
+   "condition": "dim",
+   "field": "reference",
+   "ok": false,
+   "missing": true,
+   "want": "FICT-2026-00320"
+  },
+  {
+   "id": "reject_0",
+   "condition": "dim",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  },
+  {
+   "id": "family_id_1",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "family_id_1",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "family_id_1",
+   "condition": "dim",
+   "field": "dob",
+   "ok": false,
+   "missing": true,
+   "want": "1958-03-02"
+  },
+  {
+   "id": "school_1",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "school_1",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "school_1",
+   "condition": "dim",
+   "field": "dob",
+   "ok": false,
+   "missing": true,
+   "want": "1958-03-02"
+  },
+  {
+   "id": "birth_1",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "birth_1",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "birth_1",
+   "condition": "dim",
+   "field": "dob",
+   "ok": false,
+   "missing": true,
+   "want": "1958-03-02"
+  },
+  {
+   "id": "income_1",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "income_1",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "income_1",
+   "condition": "dim",
+   "field": "income",
+   "ok": false,
+   "missing": true,
+   "want": "140000"
+  },
+  {
+   "id": "income_1",
+   "condition": "dim",
+   "field": "issued",
+   "ok": false,
+   "missing": true,
+   "want": "2026-05-11"
+  },
+  {
+   "id": "bank_1",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "bank_1",
+   "condition": "dim",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "bank_1",
+   "condition": "dim",
+   "field": "account",
+   "ok": false,
+   "missing": true,
+   "want": "8765"
+  },
+  {
+   "id": "ack_1",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "ack_1",
+   "condition": "dim",
+   "field": "reference",
+   "ok": false,
+   "missing": true,
+   "want": "FICT-2026-00418"
+  },
+  {
+   "id": "ack_1",
+   "condition": "dim",
+   "field": "issued",
+   "ok": false,
+   "missing": true,
+   "want": "2026-12-22"
+  },
+  {
+   "id": "reject_1",
+   "condition": "dim",
+   "kind": "unknown"
+  },
+  {
+   "id": "reject_1",
+   "condition": "dim",
+   "field": "reference",
+   "ok": false,
+   "missing": true,
+   "want": "FICT-2026-00321"
+  },
+  {
+   "id": "reject_1",
+   "condition": "dim",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  },
+  {
+   "id": "family_id_0",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "school_0",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "birth_0",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "income_0",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "bank_0",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Dhanpat Singh"
+  },
+  {
+   "id": "reject_0",
+   "condition": "low_resolution",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  },
+  {
+   "id": "family_id_1",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "school_1",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "birth_1",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "income_1",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "bank_1",
+   "condition": "low_resolution",
+   "field": "name",
+   "ok": false,
+   "missing": true,
+   "want": "Santosh Devi"
+  },
+  {
+   "id": "reject_1",
+   "condition": "low_resolution",
+   "field": "reason",
+   "ok": false,
+   "missing": true,
+   "want": "/birth/i"
+  }
+ ]
+}

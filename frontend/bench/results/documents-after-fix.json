@@ -1,0 +1,55 @@
+{
+ "overall": {
+  "papers": 56,
+  "typeCorrect": 56,
+  "fields": 120,
+  "fieldsCorrect": 119,
+  "fieldsLeftBlank": 0,
+  "fieldsWrong": 1
+ },
+ "byCondition": {
+  "clean": {
+   "papers": 14,
+   "typeCorrect": 14,
+   "fields": 30,
+   "fieldsCorrect": 30,
+   "fieldsLeftBlank": 0,
+   "fieldsWrong": 0
+  },
+  "tilted": {
+   "papers": 14,
+   "typeCorrect": 14,
+   "fields": 30,
+   "fieldsCorrect": 29,
+   "fieldsLeftBlank": 0,
+   "fieldsWrong": 1
+  },
+  "dim": {
+   "papers": 14,
+   "typeCorrect": 14,
+   "fields": 30,
+   "fieldsCorrect": 30,
+   "fieldsLeftBlank": 0,
+   "fieldsWrong": 0
+  },
+  "low_resolution": {
+   "papers": 14,
+   "typeCorrect": 14,
+   "fields": 30,
+   "fieldsCorrect": 30,
+   "fieldsLeftBlank": 0,
+   "fieldsWrong": 0
+  }
+ },
+ "problems": [
+  {
+   "id": "income_1",
+   "condition": "tilted",
+   "field": "issued",
+   "ok": false,
+   "missing": false,
+   "want": "2026-05-11",
+   "got": "2026-05-01"
+  }
+ ]
+}

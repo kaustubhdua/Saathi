@@ -1,0 +1,1 @@
+{ "name": "Saathi", "short_name": "Saathi", "start_url": "/journey", "scope": "/journey", "display": "standalone", "lang": "hi", "background_color": "#e8f1e7", "theme_color": "#183d32", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

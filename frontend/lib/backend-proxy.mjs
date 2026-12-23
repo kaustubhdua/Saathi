@@ -12,7 +12,20 @@ const POLICIES = {
   "api/v1/household/notifications/read": { method: "POST", kind: "notification_read", maxBytes: 4096, timeoutMs: 8_000 },
   "api/v1/household/memories": { method: "POST", kind: "memory", maxBytes: 8192, timeoutMs: 8_000 },
   "api/v1/household/memories/delete": { method: "POST", kind: "memory_delete", maxBytes: 4096, timeoutMs: 8_000 },
+  "api/v1/journey/sync": { method: "POST", kind: "journey_sync", maxBytes: 1_500_000, timeoutMs: 20_000 },
+  "api/v1/journey/delete": { method: "POST", kind: "journey_delete", maxBytes: 1024, timeoutMs: 10_000 },
+  "api/v1/intent/assist": { method: "POST", kind: "intent_assist", maxBytes: 4096, timeoutMs: 45_000 },
 };
+const JSON_KINDS = ["json", "consent", "task", "task_status", "notification_read", "memory", "memory_delete", "journey_sync", "journey_delete", "intent_assist"];
+const EVENT_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
+/** Rebuilds the body from known fields only. Readable text has no field to travel in. */
+function sealedEvent(e) {
+  if (!e || typeof e !== "object" || !EVENT_ID.test(e.id) || typeof e.ciphertext !== "string" || e.ciphertext.length > 24_000 || !/^[A-Za-z0-9+/=]+\.[A-Za-z0-9+/=]+$/.test(e.ciphertext)) return null;
+  if (e.action_tag !== undefined && !/^[0-9a-f]{64}$/.test(e.action_tag)) return null;
+  if (e.erases !== undefined && !EVENT_ID.test(e.erases)) return null;
+  return { id: e.id, ciphertext: e.ciphertext, ...(e.action_tag ? { action_tag: e.action_tag } : {}), ...(e.erases ? { erases: e.erases } : {}) };
+}
 const READ_ROUTES = new Set(["health/ready", "health/live", "api/v1/household/consent", "api/v1/household/tasks", "api/v1/household/notifications", "api/v1/household/memories"]);
 const buckets = new Map();
 const WINDOW_MS = 60_000;
@@ -171,11 +184,11 @@ export async function proxyRequest(request, segments = [], options = {}) {
   let body;
   if (!readOnly) {
     const contentType = request.headers.get("content-type") || "";
-    if (["json", "consent", "task", "task_status", "notification_read", "memory", "memory_delete"].includes(policy.kind) && !contentType.toLowerCase().startsWith("application/json")) return errorResponse(415, "application_json_required");
+    if (JSON_KINDS.includes(policy.kind) && !contentType.toLowerCase().startsWith("application/json")) return errorResponse(415, "application_json_required");
     if (policy.kind === "multipart" && (!contentType.toLowerCase().startsWith("multipart/form-data;") || !contentType.toLowerCase().includes("boundary="))) return errorResponse(415, "multipart_form_data_required");
     try { body = await readBoundedBody(request, policy.maxBytes, policy.timeoutMs); }
     catch (error) { return errorResponse(error?.status || 400, error?.message || "invalid_request_body"); }
-    if (["json", "consent", "task", "task_status", "notification_read", "memory", "memory_delete"].includes(policy.kind)) {
+    if (JSON_KINDS.includes(policy.kind)) {
       let parsed;
       try { parsed = JSON.parse(body.toString("utf8")); } catch { return errorResponse(400, "invalid_json"); }
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return errorResponse(400, "json_object_required");
@@ -210,6 +223,21 @@ export async function proxyRequest(request, segments = [], options = {}) {
         if (typeof parsed.key_name !== "string" || !parsed.key_name.trim() || parsed.key_name.trim().length > 120) return errorResponse(422, "valid_memory_key_required");
         if (typeof parsed.value_text !== "string" || !parsed.value_text.trim() || parsed.value_text.trim().length > 2000) return errorResponse(422, "valid_memory_value_required");
         body = Buffer.from(JSON.stringify({ memory_type: parsed.memory_type.trim(), key_name: parsed.key_name.trim(), value_text: parsed.value_text.trim() }));
+      } else if (policy.kind === "journey_sync" || policy.kind === "journey_delete") {
+        const vaultToken = request.headers.get("x-saathi-vault-token") || "";
+        if (!/^[0-9a-f]{64}$/.test(vaultToken)) return errorResponse(401, "vault_token_required");
+        if (!/^[0-9a-f]{32}$/.test(parsed.vault_id)) return errorResponse(422, "valid_vault_id_required");
+        headers.set("X-Saathi-Vault-Token", vaultToken);
+        if (policy.kind === "journey_delete") body = Buffer.from(JSON.stringify({ vault_id: parsed.vault_id }));
+        else {
+          if (!Number.isSafeInteger(parsed.since) || parsed.since < 0 || !Array.isArray(parsed.events) || parsed.events.length > 50) return errorResponse(422, "valid_sync_batch_required");
+          const events = parsed.events.map(sealedEvent);
+          if (events.includes(null)) return errorResponse(422, "sealed_events_required");
+          body = Buffer.from(JSON.stringify({ vault_id: parsed.vault_id, since: parsed.since, events }));
+        }
+      } else if (policy.kind === "intent_assist") {
+        if (typeof parsed.text !== "string" || parsed.text.trim().length < 2 || parsed.text.length > 500) return errorResponse(422, "valid_text_required");
+        body = Buffer.from(JSON.stringify({ text: parsed.text }));
       } else {
         if (typeof parsed.memory_id !== "string" || !/^[0-9a-f-]{36}$/i.test(parsed.memory_id)) return errorResponse(422, "valid_memory_id_required");
         body = Buffer.from(JSON.stringify({ memory_id: parsed.memory_id }));

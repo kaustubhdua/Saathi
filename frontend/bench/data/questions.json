@@ -1,0 +1,1479 @@
+{
+ "note": "Written by a local model that had not seen Saathi's word lists. Sentences that were meaningless or did not ask the labelled thing were removed by hand, and three labels corrected, before anything was scored. 'author' rows were written by hand because the model's Hindi was mostly unusable; read those scores as weaker evidence.",
+ "model": "qwen2.5-coder:7b",
+ "generated": 264,
+ "removed": {
+  "questions": [
+   [
+    "hi",
+    "पहचान पत्र का शोध में कितना चाहिए?"
+   ],
+   [
+    "hinglish",
+    "Parivar Pehchan Patra ka update karna kitna koshish karna hota hai?"
+   ],
+   [
+    "hinglish",
+    "Aapne Family ID change kiya kya hai? Kitna paisa lagaya?"
+   ],
+   [
+    "hinglish",
+    "Parivar Pehchan Patra update karna kitna hai? Apko koi khidmat padta hai?"
+   ],
+   [
+    "hi",
+    "मुझे फैमिली आईडी को ठीक करने के लिए किस दिस्ताली जानी चाहिए?"
+   ],
+   [
+    "hinglish",
+    "Kya main jahaan jaoonga kahaan aapki family ID kaa tarah kar dunga?"
+   ],
+   [
+    "hinglish",
+    "Family ID aapka kahaan karna chahte hain?"
+   ],
+   [
+    "hi",
+    "मैं अपने परिवार का याचनी संख्या चाहता हूँ।"
+   ],
+   [
+    "hi",
+    "पारिवार का याचनी संख्या कैसे मिल सकती है?"
+   ],
+   [
+    "hi",
+    "मैं अपने परिवार की जांच के लिए याचनी संख्या चाहता हूँ।"
+   ],
+   [
+    "hi",
+    "पारिवार की जांच के लिए याचनी संख्या कैसे लेती है?"
+   ],
+   [
+    "hinglish",
+    "Family ID ke number ke bare mein kis jagah se aap mujhe bata sakte hain?"
+   ],
+   [
+    "hi",
+    "फामीली आईडी बनाने के लिए कौनसी जानकारी चाहिए?"
+   ],
+   [
+    "hi",
+    "नई फामीली आईडी के लिए कौनसे प्रकार की जानकारी चाहिए?"
+   ],
+   [
+    "hi",
+    "आपने कितना अपने वैजान देना रहते हैं?"
+   ],
+   [
+    "hi",
+    "मानो वैजान जानता है अपने पास कितना नहीं है?"
+   ],
+   [
+    "hi",
+    "वैजान अपने पास कितना देता है?"
+   ],
+   [
+    "hi",
+    "मेरी वैजान कितना है?"
+   ],
+   [
+    "hi",
+    "जब इस पेंशन शुरू होगा?"
+   ],
+   [
+    "hi",
+    "पुराने अपने कितने वर्षों से यह लामी लगाता है?"
+   ],
+   [
+    "hi",
+    "पेंशन से बारे में कितने वर्ष लगते हैं?"
+   ],
+   [
+    "hi",
+    "जब लाला भाजन आरंभ करता है?"
+   ],
+   [
+    "hinglish",
+    "Ji, aapne kitna jiski pension start hoti hai?"
+   ],
+   [
+    "hinglish",
+    "Pension kitna jiski aapne shuru hui hai?"
+   ],
+   [
+    "hinglish",
+    "Aapne kitna jiski old age pension start hoti hai?"
+   ],
+   [
+    "hinglish",
+    "Jiski aapne pension kitna aage se start hui hai?"
+   ],
+   [
+    "en",
+    "When does the old age pension start?"
+   ],
+   [
+    "en",
+    "When do we begin getting the old age benefits?"
+   ],
+   [
+    "hi",
+    "जीवन की खात्रि के लिए कौन से फाइलें चाहिए?"
+   ],
+   [
+    "hi",
+    "कैसे बताते हैं कि जीवन की कोशिश के लिए आवश्यक फाइलें कैसे पता चाहिए?"
+   ],
+   [
+    "hi",
+    "जीवन की इच्छा के लिए कौन से पत्थरों को खोजें?"
+   ],
+   [
+    "hi",
+    "कैसे जानते हैं कि जीवन की खात्रि के लिए कितने कागद का पता चाहिए?"
+   ],
+   [
+    "hi",
+    "आपने कितना समय लगा ताजा रहना जब नई धन्योगतन शुरू होगी?"
+   ],
+   [
+    "hi",
+    "मुझे बताएं कि कितना रुपया मेरे जीवन से लगा जब नई राशि आयेगी?"
+   ],
+   [
+    "hi",
+    "कोई बताएं कि कितना समय इस दंड में लगा जब नई अपनाई मिलेगी?"
+   ],
+   [
+    "hi",
+    "ये बताएं, कितना समय तो आयोग की बहुत अच्छी धन्योगतन की मेरे जीवन में शुरू होगी?"
+   ],
+   [
+    "hinglish",
+    "Jeevan ke vikas ke liye kitne din hain?"
+   ],
+   [
+    "hinglish",
+    "Aapke old age ki jeevan ki jankari kya hain?"
+   ],
+   [
+    "hinglish",
+    "Pension kitne din badh jayega?"
+   ],
+   [
+    "hi",
+    "आपके लिए जनसाथी बिहारी प्रेम की गर्म खानी बनाई जाएगी।"
+   ],
+   [
+    "hi",
+    "मैं तेरी शपथों को खूश करता हूँ।"
+   ],
+   [
+    "hi",
+    "तुमने आपकी विविधता को महसूस कर लिया है।"
+   ],
+   [
+    "hi",
+    "मैं तेरे अपने आपको अपनी वहाँ से देखा हूँ।"
+   ],
+   [
+    "en",
+    "Should I apply for old age benefits now?"
+   ],
+   [
+    "hi",
+    "मुझे इनकम से पाने के लिए कहाँ जानना हो।"
+   ],
+   [
+    "hi",
+    "जहाँ इनकम आवाज कर सकता है, बताओ।"
+   ],
+   [
+    "hi",
+    "इनकम का आवाज कहाँ होता है, दीजिए।"
+   ],
+   [
+    "hi",
+    "मुझे इनकम की तहत जानकारी कहाँ दी जा सकती है?"
+   ],
+   [
+    "hinglish",
+    "Kahaan, aap income certificate kahaan rakh sakte hain?"
+   ],
+   [
+    "hinglish",
+    "Aap income certificate kahaan karega?"
+   ],
+   [
+    "hi",
+    "कितना समय इनकम चार्ट बाकी रहेगा?"
+   ],
+   [
+    "hi",
+    "इनकम चार्ट कितने दिनों बाकी हैं?"
+   ],
+   [
+    "hi",
+    "चार्ट जीवित कितना समय रहेगा?"
+   ],
+   [
+    "hi",
+    "कितना अधिक समय इनकम चार्ट उपयोग में रहेगा?"
+   ],
+   [
+    "hinglish",
+    "Income certificate kitne saal tak chahiye?"
+   ],
+   [
+    "hi",
+    "कैसे एक क्षेत्र प्रमाण पत्र का कुछ अभी कहें?"
+   ],
+   [
+    "hi",
+    "क्षेत्र प्रमाण पत्र का कितना खरीदा जाएगा?"
+   ],
+   [
+    "hi",
+    "कैसे एक क्षेत्र प्रमाण पत्र का राजस्थान में मिलता है?"
+   ],
+   [
+    "hi",
+    "क्षेत्र प्रमाण पत्र के लिए कितना राशि चाहिए?"
+   ],
+   [
+    "hinglish",
+    "Main kya karna hoon, agar aap cast certificate ka fee de sakte hain?"
+   ],
+   [
+    "hi",
+    "यह युवा है, वह योग्य है।"
+   ],
+   [
+    "hi",
+    "यह परिवार का पुत्र है, वह अयushman के लिए आयोजित है।"
+   ],
+   [
+    "hi",
+    "मानिए यह भाई है, वह योग्य है।"
+   ],
+   [
+    "hi",
+    "यह भी उम्र में है, यह अयushman के लिए आयोजित है।"
+   ],
+   [
+    "hinglish",
+    "Aapke sath kya karna hai, main Ayushman card karna chahta hoon?"
+   ],
+   [
+    "hinglish",
+    "Main kya karna hoon, Ayushman card ke liye?"
+   ],
+   [
+    "hinglish",
+    "Kya aap mujhe Ayushman card de sakte hain?"
+   ],
+   [
+    "en",
+    "Can I get information on Ayushman card?"
+   ],
+   [
+    "hi",
+    "मैं प्यारी आर्थिक भविष्य में कैसे जान सकता हूँ कि मेरा प्यारी इलाके के कम्पनी में काम करना शुरू हो रहा है?"
+   ],
+   [
+    "hi",
+    "प्यारी राष्ट्रीय पौधा का मूलांक विजान जान सकता हूँ?"
+   ],
+   [
+    "hi",
+    "मैं प्यारी कम्पनी से आर्थिक अनुमति कैसे लगा सकता हूँ?"
+   ],
+   [
+    "hi",
+    "कैसे जान सकता हूँ कि मेरी प्यारी समाज की कम्पनी की बाजार पर आवासीय वास्तविक अनुमति हो रही है?"
+   ],
+   [
+    "hinglish",
+    "PM Kisan kitna jyada hoga, check karna padta hoon."
+   ],
+   [
+    "hinglish",
+    "Kisan PM ke aadhar se kaise check karoon?"
+   ],
+   [
+    "en",
+    "What's the process to know about my PM Kisan benefits?"
+   ],
+   [
+    "hi",
+    "किसान राजीनामा लाग गया, तो था खतरा जानना।"
+   ],
+   [
+    "hi",
+    "मुझे याद है, तब से नहीं मिला। लक्ष्य नहीं हो।"
+   ],
+   [
+    "hi",
+    "पहले भी था मुझे इसका साकारा तोड़ना पड़ा। अब फिर से।"
+   ],
+   [
+    "hi",
+    "किसान राजीनामा नहीं था। तब क्या करते थे।"
+   ],
+   [
+    "hinglish",
+    "Kisan ka maan kya hua hai? Bilkul aayega?"
+   ],
+   [
+    "hinglish",
+    "Kisan ka cheena kya kar raha hoon? Bilkul aayega?"
+   ],
+   [
+    "hinglish",
+    "Kisan ka manjeet kya hua hai? Bilkul aayega?"
+   ],
+   [
+    "hinglish",
+    "Kisan ka jeet kya kar raha hoon? Bilkul aayega?"
+   ],
+   [
+    "en",
+    "Where is the PM Kisan money? I didn't receive it."
+   ],
+   [
+    "en",
+    "Did someone forget to give us the PM Kisan money?"
+   ]
+  ],
+  "unnamed": [
+   [
+    "hi",
+    "आपका पिता जी, अपने पसंद की तुलना में भी बड़ा है, लेकिन वहाँ कोई महसूस नहीं आया।"
+   ],
+   [
+    "hi",
+    "मानो, आपका भाई जी, अपने पास कोई चीज नहीं है।"
+   ],
+   [
+    "hi",
+    "यह वह चीज है जिसे बाई जी खुशी से कहती है।"
+   ],
+   [
+    "hi",
+    "मेरा बाप, अपने पास कोई सुंदर दुआर है।"
+   ],
+   [
+    "hinglish",
+    "Bilkul aap batao, jo grandpa aapke saath hai, usse kya karna hoga jo monthly wali garam maalikat nahi aati hai?"
+   ],
+   [
+    "hinglish",
+    "Ji, batao kya kar sakte hain? Papa ji bilkul aur jaldi hi kuchh mila hoga ya nahi?"
+   ],
+   [
+    "hinglish",
+    "Bilkul, aap batao, kya karna hoga jo grandpa aapke saath hai, jo 60 se zyada ho gaya, usse kya karna hoga jo monthly wala aasaan nahi aa raha hai?"
+   ],
+   [
+    "hinglish",
+    "Aap batao, kya kar sakte hain? Papa ji bilkul kuchh aapke saath mila hoga ya nahi?"
+   ],
+   [
+    "hi",
+    "चाहता हूँ, आपने न हुई भी, यह न आया है।"
+   ],
+   [
+    "hi",
+    "किसी तो तो पहले आया होता, अब बार-बार नहीं।"
+   ],
+   [
+    "hi",
+    "मैं खुशी नहीं थी, तो इसीली तो जानता।"
+   ],
+   [
+    "hi",
+    "कहता हूँ, जिसका आया था, वह बात नहीं।"
+   ],
+   [
+    "hinglish",
+    "Aapni do thousand rupees, jiski jagah ho gayi, nahi aayi hai."
+   ],
+   [
+    "hinglish",
+    "Mujhe sabse hi pata hai, kis scheme mein do thousand rupees aati thi, lekin abhi nahi aayi hai."
+   ],
+   [
+    "hinglish",
+    "Do thousand rupees, jo apni har ek ladki ka hoti thi, nahi aayi hai. Kya karna hoga?"
+   ],
+   [
+    "hinglish",
+    "Jiska jagah do thousand rupees, abhi nahi aaya hai. Kya baat karna hoga?"
+   ],
+   [
+    "hi",
+    "मैंने दुस़रे तीन प्यारे मिले, बस बिना अपने कार्ड को मांगने में हमें धड़कना आया।"
+   ],
+   [
+    "hi",
+    "जी ने बात की, जब बात की कि वह गेज से काटे तो बस हमारे बिना चाहता।"
+   ],
+   [
+    "hi",
+    "बिना कार्ड को तो किसे बनाए, जो मांगता है वह घूमकार होना पड़ता।"
+   ],
+   [
+    "hi",
+    "मैंने सुना, जब कार्ड मिलती है तो गेज में गई है, बिना तो किसी पाया नहीं।"
+   ],
+   [
+    "hinglish",
+    "Wheat bhaag nahi denge hum kya, karte hain aapko karta hain? Kya karte hain aapko karta hain?"
+   ],
+   [
+    "hinglish",
+    "Aap kya hain, wheat khaane ke liye kya karna hain? Kya hain aapka card, aap jhule gaye hain?"
+   ],
+   [
+    "hinglish",
+    "Wheat bhaag nahi denge hum, kya karte hain aapko karta hain? Aap card nahi jaane, kya karte hain aapko karta hain?"
+   ],
+   [
+    "hinglish",
+    "Kya hain aap, wheat khaane ke liye kya karna hain? Aap card nahi jaane, kya hain aapko karta hain?"
+   ],
+   [
+    "en",
+    "The people at the wheat store are being silly. We just need a small amount for our home."
+   ],
+   [
+    "hi",
+    "हमने चार लाख रुपये नहीं चाहिए। गरीबी में होना है।"
+   ],
+   [
+    "hi",
+    "में हीना छुपा हुई नासिक को सालीना देना चाहता हूँ।"
+   ],
+   [
+    "hi",
+    "गरीबी में हैं, गरीबी में हैं। आपने आपकी सहायता किसी तरह से देना चाहता हूँ।"
+   ],
+   [
+    "hi",
+    "में नहीं मांगता हूँ। हमें चाहिए एक बेचा काम।"
+   ],
+   [
+    "hi",
+    "बैंक कहा, हमारा दस दो अंक अपने वैशिष्ट्य बुक से जोड़ा नहीं है।"
+   ],
+   [
+    "hi",
+    "वैशिष्ट्य बुक के साथ अपने दो अंक जोड़ा नहीं है।"
+   ],
+   [
+    "hi",
+    "हमारे वैशिष्ट्य बुक को दो अंक से जोड़ा नहीं किया गया है।"
+   ],
+   [
+    "hi",
+    "बैंक कहा, हमारे दस दो अंक अपने वैशिष्ट्य बुक से इंटर नहीं है।"
+   ],
+   [
+    "hi",
+    "माने, रास्ता खुराक है। इसे किसी सेवा केंद्र से नहीं हल करता है।"
+   ],
+   [
+    "hi",
+    "एक खूदे की चोड़ाई है। इसे किसी सेवा केंद्र से नहीं हल करता है।"
+   ],
+   [
+    "hi",
+    "सड़क की सड़क खुराक है। इसे किसी सेवा केंद्र से नहीं हल करता है।"
+   ]
+  ]
+ },
+ "questions": [
+  [
+   "hi",
+   "मेरे परिवार की पहचान पत्र को बादलने में कितना खर्च होगा?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "hi",
+   "परिवार पहचान पत्र का अपडेट करने में कितना भुगतान चाहिए?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "hi",
+   "परिवार पहचान पत्र को बदलने के लिए अपने पास वित्त कितना होगा?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "hinglish",
+   "Aapne family ID change kiya kya hai? Kitna paisa hoga?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Does it cost money to correct the Family ID?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Parivar Pehchan Patra update, does it cost anything?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Can someone tell if changing the Family ID is free?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "How much does it cost to update the Parivar Pehchan Patra?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "hi",
+   "मुझे फैमिली आईडी को ठीक करने के लिए कहाँ जाना चाहिए?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "hi",
+   "मैंने अपनी फैमिली आईडी को ठीक करने के लिए जहाँ जाना चाहिए?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "hi",
+   "कृपया बताएं मुझे फैमिली आईडी को ठीक करने के लिए कहाँ जाना चाहिए?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "hinglish",
+   "Main family ID kaa update karna chahta hoon, kahaan jaunga?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "hinglish",
+   "Family ID ka correction karna hoga, kya main kahaan jaunga?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "en",
+   "Where can I get my Family ID corrected?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "en",
+   "Can anyone tell me where to go to fix my Family ID?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "en",
+   "Do you know where we can get our Family ID updated?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "en",
+   "Could you please let me know the place to get my Family ID corrected?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "hinglish",
+   "Mere family ke ID ke liye kisi tarah se help line number kis jagah se milega?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "hinglish",
+   "Aap mujhe family ID ke phone number kis jagah se jaane sakte hain?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "hinglish",
+   "Family ID ke liye help line number kis jagah se milega, aap mujhe bataye?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "Where can I get the Family ID helpline number?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "Can you tell me how to contact the Family ID helpline?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "Do you have the number for the Family ID helpline?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "How do I reach the Family ID helpline?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "hi",
+   "मैं नए फामीली आईडी के लिए कौनसे कागजातें चाहता हूँ?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "hi",
+   "मैंने नए से फामीली आईडी लेना चाहा तो कितने कागजातें चाहिए?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Kya aapko kisi tarah ka aadhar ya rasmi kya document chahiye kisi new family ID k liye?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Aapko kis document k sath aap new family ID banane k liye aana chahiye?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Kya main kisi tarah ka adhar ya paper ka requirement kaha jao k new family ID banane k liye?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Aapko kis document k sath kya process chahiye kisi new family ID ka banane ke liye?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "en",
+   "What papers do I need for a new Family ID?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "en",
+   "Could you tell me which documents are required for a new Family ID?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "en",
+   "Which files are needed to make a new Family ID?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "en",
+   "What kind of documents are necessary for a new Family ID?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Aapki old age pension kitna hain, month ke kya aata hain?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "hinglish",
+   "Kitna hain aapki pension monthly?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "hinglish",
+   "Aapka pension kitna hain, month ke kya hoga?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "hinglish",
+   "Monthly aapki pension kitna hain?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "How much pension do we get every month?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "What's the monthly pension amount?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "How much do we receive as pension?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "How much do we get in pension every month?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "At what age do we get the pension?",
+   "old_age_pension",
+   "age"
+  ],
+  [
+   "en",
+   "How old do we need to be to start receiving the pension?",
+   "old_age_pension",
+   "age"
+  ],
+  [
+   "hinglish",
+   "Kya aapke liye kisi aur doon paper chahiye hai, abhi old age pension ke liye?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Aage jane ke liye kya document main hain, old age pension ke liye?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Jaldi karo, kya mujhe kisi aur document chahega, old age pension ke liye?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Main kya karna hoon, old age pension ke liye kya document main hain?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "What documents do I need for the pension?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "Could you tell me which papers are needed for the old age pension?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "Which documents should I have for applying for the pension?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "What forms do I need to submit for the pension?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "hinglish",
+   "Aapke pension kitne din aayegi?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "How long does the pension start?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "When do we get our pension?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "How soon can we receive our old age benefit?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "What's the timeline for starting the pension?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "hinglish",
+   "Bilkul dekho, kya kisi old age pension ke liye application form fill karna padta hoga?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "hinglish",
+   "Kya hum old age pension ke liye kisi form fill karna hoga?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "hinglish",
+   "Old age pension ke liye kya form bheji jani hai?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "hinglish",
+   "Jaldi dekho, old age pension ke liye kya application form fill karna hoga?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "en",
+   "Do we need to fill a form for the old age pension?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "en",
+   "What documents do I need for the pension application?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "Do I need to submit an application for the pension?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "hinglish",
+   "Income certificate kahaan aap mujhse dijate hain?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "hinglish",
+   "Kahaan, kahaan income certificate aap mujhse mil jaayega?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "en",
+   "Where can I apply for an income certificate?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "en",
+   "Do you know where to get an income certificate?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "en",
+   "Can you tell me the place to apply for an income certificate?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "en",
+   "Where do I need to go to apply for an income certificate?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "hinglish",
+   "Kya aapke income certificate kitni zyada saal tak baaki hoga?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "hinglish",
+   "Income certificate kya kitna time valid hai?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "hinglish",
+   "Aapke income certificate kitne din tak madad karega?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "en",
+   "How long does this income certificate last?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "en",
+   "Is there an expiry date on this income document?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "en",
+   "When does this income certificate become invalid?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "en",
+   "How many years is this income certificate valid for?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "hinglish",
+   "Kya ek vikas kshetra mein aap ek cast certificate k koi fee charge karte hain?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "hinglish",
+   "Main cast certificate ka fee kitna hoga, aap?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "hinglish",
+   "Kya main aapke jaanch k liye cast certificate ka fee bata sakte hoon?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "What's the cost for a caste certificate?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "Can you tell me the fee for the caste certificate?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "How much do I need to pay for a caste certificate?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "What is the charge for getting a caste certificate?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "hinglish",
+   "Kya main Ayushman card ke liye eligible hoon?",
+   "ayushman_card",
+   "eligible"
+  ],
+  [
+   "en",
+   "Who is eligible for Ayushman card?",
+   "ayushman_card",
+   "eligible"
+  ],
+  [
+   "en",
+   "Who qualifies for Ayushman card?",
+   "ayushman_card",
+   "eligible"
+  ],
+  [
+   "en",
+   "I need to know about Ayushman card eligibility.",
+   "ayushman_card",
+   "eligible"
+  ],
+  [
+   "hinglish",
+   "Kisan PM ke status kaise check karoon?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "hinglish",
+   "PM Kisan kitna aam hoga, status check karna main chahiye.",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "How can I check the status of my PM Kisan installment?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "Could you tell me how to track the status of my PM Kisan scheme?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "How do I find out the status of my PM Kisan payment?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "Why the PM Kisan money didn't come yet?",
+   "pm_kisan",
+   "why"
+  ],
+  [
+   "en",
+   "When will we get our PM Kisan money?",
+   "pm_kisan",
+   "when"
+  ],
+  [
+   "hi",
+   "में गुज्राटी का ट्रेन जानता हूँ, शब्दों से कहें।",
+   "none",
+   "none"
+  ],
+  [
+   "hi",
+   "मुझे खाने का तरीका बताएं, मेरी मां खाने में मदद करनी चाहती है।",
+   "none",
+   "none"
+  ],
+  [
+   "hi",
+   "क्रिकेट कैसे खेला जाता है? मेरे पोते से सूचना लाओ।",
+   "none",
+   "none"
+  ],
+  [
+   "hi",
+   "विद्युत का रुचाई कैसे बढ़ाया जा सकता है? प्रदान करें एक फाइटिंग आपका।",
+   "none",
+   "none"
+  ],
+  [
+   "hinglish",
+   "Kya hoon train ke timing kya hain?",
+   "none",
+   "none"
+  ],
+  [
+   "hinglish",
+   "Aap kis cheez ke recipe bata sakte hain?",
+   "none",
+   "none"
+  ],
+  [
+   "hinglish",
+   "Bilkul, cricket ke score kya hain?",
+   "none",
+   "none"
+  ],
+  [
+   "hinglish",
+   "Electricity kya hora hain, main kya kar sakta hoon?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "Train ka khanan kya hoga?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "Jhankari kaha hain?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "Electricity kya baat hain?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "Kya recipe hota hai dhokla?",
+   "none",
+   "none"
+  ]
+ ],
+ "unnamed": [
+  [
+   "en",
+   "Dadji should get his monthly help from the government, but it's not coming.",
+   "old_age_pension"
+  ],
+  [
+   "en",
+   "Maa is sixty and needs some support, but her allowance is still not here.",
+   "old_age_pension"
+  ],
+  [
+   "en",
+   "Grandpa is too old and deserves some money from the government, but it's not arriving.",
+   "old_age_pension"
+  ],
+  [
+   "en",
+   "Aunty should have her regular support, but the monthly amount hasn't been given yet.",
+   "old_age_pension"
+  ],
+  [
+   "en",
+   "Two thousand rupees, it's not coming, every four months.",
+   "pm_kisan"
+  ],
+  [
+   "en",
+   "Four months and nothing, two thousand rupees, it's not arriving.",
+   "pm_kisan"
+  ],
+  [
+   "en",
+   "Every four months, two thousand rupees, it's not coming through.",
+   "pm_kisan"
+  ],
+  [
+   "en",
+   "Two thousand rupees, it's not there, every four months.",
+   "pm_kisan"
+  ],
+  [
+   "en",
+   "We need wheat for our kitchen, but the store won't give us any because we don't have a card.",
+   "ration_card"
+  ],
+  [
+   "en",
+   "They said we need to register for a card to get wheat. We don't have time for that right now.",
+   "ration_card"
+  ],
+  [
+   "en",
+   "I went to buy wheat, but they won't sell to us unless we have a special card. It's so frustrating.",
+   "ration_card"
+  ],
+  [
+   "hinglish",
+   "Bilkul hain, apna free treatment card 5 lac rupee ke liye kaha gaya, lekin hum nahi milein.",
+   "ayushman_card"
+  ],
+  [
+   "hinglish",
+   "Free treatment card, 5 lac rupee ke liye, hum kaha gaye hain, lekin hum nahi milein.",
+   "ayushman_card"
+  ],
+  [
+   "hinglish",
+   "Bilkul hain, hum apki free treatment card 5 lac rupee ke liye kaha gaye hain, lekin hum nahi milein.",
+   "ayushman_card"
+  ],
+  [
+   "hinglish",
+   "Free treatment card, 5 lac rupee ke liye, apna kaha gaya hain, lekin hum nahi milein.",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "The hospital wants a 5 lakh card, we don't have it.",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "We asked for the free treatment card, but they said no.",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "They need a 5 lakh card for the free treatment, we can't give it.",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "The hospital said we need to give a 5 lakh card for free treatment, we don't have it.",
+   "ayushman_card"
+  ],
+  [
+   "hinglish",
+   "Bilkul aapne bank ke saamne puche, aapki 12 digit aadhar no. passbook ke sath linked nahi hua hai.",
+   "bank_seeding"
+  ],
+  [
+   "hinglish",
+   "Bank ke aapke saamne dekha, aapki 12 digit identity no. passbook se connected nahi hai.",
+   "bank_seeding"
+  ],
+  [
+   "hinglish",
+   "Bank bata raha hai, aapki 12 digit aadhar no. passbook ke pass nahi aaya hai.",
+   "bank_seeding"
+  ],
+  [
+   "hinglish",
+   "Aapne bank se bataya, aapki 12 digit identity no. aapki passbook ke sath bindaas nahi hai.",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "The bank said my twelve-digit ID number isn't linked to my passbook.",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "My bank told me that my twelve-digit identity number isn't registered with my passbook.",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "The bank informed me that my twelve-digit ID number isn't connected to my passbook.",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "I went to the bank, and they said my twelve-digit identity number isn't associated with my passbook.",
+   "bank_seeding"
+  ],
+  [
+   "hi",
+   "मोबाइल की चालु की नहीं हो रही है। इसे किसी सेवा केंद्र से नहीं हल करता है।",
+   "unknown"
+  ],
+  [
+   "hinglish",
+   "Road ka jaggu badh gaya, aap kis tarah se solve karenge?",
+   "unknown"
+  ],
+  [
+   "hinglish",
+   "Koi stray cow aaya hua, aap kis tarah se handle karenge?",
+   "unknown"
+  ],
+  [
+   "hinglish",
+   "Main phone recharge karna chahiye, aap kis tarah se aage badhegi?",
+   "unknown"
+  ],
+  [
+   "hinglish",
+   "Aapne welfare office ne kya kara, main kuchh baat karna chahta hoon?",
+   "unknown"
+  ],
+  [
+   "en",
+   "Road broken, need fixing.",
+   "unknown"
+  ],
+  [
+   "en",
+   "Cow running loose, need help.",
+   "unknown"
+  ],
+  [
+   "en",
+   "Phone charger not working, need replacement.",
+   "unknown"
+  ],
+  [
+   "en",
+   "Electricity issue, no power.",
+   "unknown"
+  ]
+ ],
+ "author": {
+  "questions": [
+   [
+    "hi",
+    "परिवार पहचान पत्र में नाम सुधरवाने का कोई चार्ज है?",
+    "family_id_correction",
+    "fee"
+   ],
+   [
+    "hi",
+    "फैमिली आईडी में गलती सुधारने किसके पास जाऊँ?",
+    "family_id_correction",
+    "where"
+   ],
+   [
+    "hi",
+    "फैमिली आईडी वालों का फोन नंबर क्या है?",
+    "family_id_correction",
+    "phone"
+   ],
+   [
+    "hi",
+    "नई फैमिली आईडी बनवाने में क्या-क्या कागज़ लगेंगे?",
+    "family_id_new",
+    "documents"
+   ],
+   [
+    "hi",
+    "बुढ़ापा पेंशन हर महीने कितने रुपये आती है?",
+    "old_age_pension",
+    "amount"
+   ],
+   [
+    "hi",
+    "बुढ़ापा पेंशन कितने साल की उम्र में लगती है?",
+    "old_age_pension",
+    "age"
+   ],
+   [
+    "hi",
+    "वृद्धावस्था पेंशन के लिए फॉर्म भरना पड़ता है क्या?",
+    "old_age_pension",
+    "form"
+   ],
+   [
+    "hi",
+    "आय प्रमाण पत्र कितने समय तक चलता है?",
+    "income_certificate",
+    "valid"
+   ],
+   [
+    "hi",
+    "जाति प्रमाण पत्र कहाँ बनता है?",
+    "caste_certificate",
+    "where"
+   ],
+   [
+    "hi",
+    "आयुष्मान कार्ड किन लोगों को मिलता है?",
+    "ayushman_card",
+    "eligible"
+   ],
+   [
+    "hi",
+    "किसान सम्मान निधि की किस्त क्यों रुक गई?",
+    "pm_kisan",
+    "why"
+   ],
+   [
+    "hry",
+    "बुढ़ापा पेंशन कद चालू होवैगी?",
+    "old_age_pension",
+    "when"
+   ],
+   [
+    "hry",
+    "आमदनी का सर्टिफिकेट कित बणैगा?",
+    "income_certificate",
+    "where"
+   ],
+   [
+    "hry",
+    "फैमिली आईडी ठीक कराण के कितणे पीसे लागैंगे?",
+    "family_id_correction",
+    "fee"
+   ],
+   [
+    "hry",
+    "राशन कार्ड खातर के करणा पड़ैगा?",
+    "ration_card",
+    "how"
+   ],
+   [
+    "hi",
+    "आज दाल कैसे बनाऊँ?",
+    "none",
+    "none"
+   ],
+   [
+    "hry",
+    "काल बस कद आवैगी?",
+    "none",
+    "none"
+   ]
+  ],
+  "unnamed": [
+   [
+    "hi",
+    "मेरे पिताजी पैंसठ के हो गए, सरकार हर महीने जो पैसा देती है वो नहीं लगा",
+    "old_age_pension"
+   ],
+   [
+    "hry",
+    "दादी सत्तर की होगी पर सरकार आले महीने के पीसे कोनी आंदे",
+    "old_age_pension"
+   ],
+   [
+    "hi",
+    "हर चार महीने में खेती वालों को जो दो हज़ार आते हैं वो नहीं आए",
+    "pm_kisan"
+   ],
+   [
+    "hry",
+    "जमींदारां के खात्ते मैं दो हजार आया करदे, इबकै कोनी आये",
+    "pm_kisan"
+   ],
+   [
+    "hi",
+    "डिपो वाला सस्ता गेहूं नहीं दे रहा, कहता है कार्ड लाओ",
+    "ration_card"
+   ],
+   [
+    "hi",
+    "अस्पताल में पाँच लाख तक मुफ्त इलाज वाला कार्ड माँग रहे हैं",
+    "ayushman_card"
+   ],
+   [
+    "hi",
+    "बैंक वाले कह रहे हैं बारह अंक वाला नंबर खाते से जुड़ा नहीं है",
+    "bank_seeding"
+   ],
+   [
+    "hi",
+    "गली की नाली टूटी पड़ी है, कोई सुनता नहीं",
+    "unknown"
+   ],
+   [
+    "hry",
+    "म्हारे गाम की सड़क टूटी पड़ी सै",
+    "unknown"
+   ],
+   [
+    "hi",
+    "मेरा मोबाइल रिचार्ज नहीं हो रहा",
+    "unknown"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "resilience": {
+  "runs": 200,
+  "recovered": 200,
+  "eventsWritten": 2923,
+  "eventsLost": 0,
+  "requestsFailed": 730,
+  "repeatsAttempted": 294,
+  "repeatsAccepted": 0,
+  "repeatsStoppedOnPhone": 187,
+  "repeatsStoppedAtSync": 107,
+  "conflictsShown": 90
+ },
+ "outcomes": {
+  "cases": 14,
+  "correct": 14,
+  "falselyCompleted": []
+ }
+}

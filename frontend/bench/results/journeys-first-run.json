@@ -1,0 +1,57 @@
+{
+ "people": 26,
+ "completedSwitchingLanguage": 22,
+ "completedOneLanguage": 22,
+ "questionsMean": 2.769230769230769,
+ "questionsFixedOrderMean": 2.730769230769231,
+ "completedFixedOrder": 23,
+ "instructionsShown": 31,
+ "instructionsWithoutSource": [],
+ "steps": 18,
+ "failures": [
+  {
+   "id": "unsure",
+   "ok": false,
+   "asked": 7,
+   "tapped": 0,
+   "expected": "ppp_age",
+   "got": "old_age_pension",
+   "goal": "old_age_pension",
+   "person": "uncle",
+   "cases": 1
+  },
+  {
+   "id": "kisan-bank",
+   "ok": false,
+   "asked": 2,
+   "tapped": 0,
+   "expected": "bank_seeding",
+   "got": "pmk_registration",
+   "goal": "pm_kisan",
+   "person": "self",
+   "cases": 1
+  },
+  {
+   "id": "kisan-land",
+   "ok": false,
+   "asked": 4,
+   "tapped": 0,
+   "expected": "pmk_land",
+   "got": "pmk_land",
+   "goal": "pm_kisan",
+   "person": "self",
+   "cases": 1
+  },
+  {
+   "id": "fid-new",
+   "ok": false,
+   "asked": 1,
+   "tapped": 0,
+   "expected": "family_id",
+   "got": "ppp_income",
+   "goal": "family_id_correction",
+   "person": "self",
+   "cases": 1
+  }
+ ]
+}

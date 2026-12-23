@@ -1,0 +1,36 @@
+{
+ "set": "heldout",
+ "sha256": "fe2dd31fa47ec0ecaf2302c97a8e044c854f481074ce3b607ba1f8093bd2e115",
+ "n": 68,
+ "goalAccuracy": 1,
+ "symptomAccuracy": 1,
+ "bothAccuracy": 1,
+ "byLang": {
+  "hi": {
+   "n": 18,
+   "goal": 18,
+   "both": 18
+  },
+  "hry": {
+   "n": 14,
+   "goal": 14,
+   "both": 14
+  },
+  "hinglish": {
+   "n": 16,
+   "goal": 16,
+   "both": 16
+  },
+  "en": {
+   "n": 14,
+   "goal": 14,
+   "both": 14
+  },
+  "mixed": {
+   "n": 6,
+   "goal": 6,
+   "both": 6
+  }
+ },
+ "misses": []
+}

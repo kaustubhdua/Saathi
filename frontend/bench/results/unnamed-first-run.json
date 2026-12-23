@@ -1,0 +1,480 @@
+{
+ "model": {
+  "n": 36,
+  "deviceAlone": 11,
+  "deviceWrong": 1,
+  "withModel": 34,
+  "silent": 1,
+  "wrong": 1
+ },
+ "author": {
+  "n": 10,
+  "deviceAlone": 3,
+  "deviceWrong": 0,
+  "withModel": 8,
+  "silent": 2,
+  "wrong": 0
+ },
+ "rows": [
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Dadji should get his monthly help from the government, but it's not coming.",
+   "goal": "old_age_pension",
+   "device": "unknown",
+   "model": "old_age_pension",
+   "seconds": 5.192,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Maa is sixty and needs some support, but her allowance is still not here.",
+   "goal": "old_age_pension",
+   "device": "pension",
+   "model": null,
+   "seconds": 0,
+   "result": "wrong"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Grandpa is too old and deserves some money from the government, but it's not arriving.",
+   "goal": "old_age_pension",
+   "device": "unknown",
+   "model": "old_age_pension",
+   "seconds": 6.004,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Aunty should have her regular support, but the monthly amount hasn't been given yet.",
+   "goal": "old_age_pension",
+   "device": "unknown",
+   "model": "old_age_pension",
+   "seconds": 6.564,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Two thousand rupees, it's not coming, every four months.",
+   "goal": "pm_kisan",
+   "device": "unknown",
+   "model": "pm_kisan",
+   "seconds": 5.453,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Four months and nothing, two thousand rupees, it's not arriving.",
+   "goal": "pm_kisan",
+   "device": "unknown",
+   "model": "pm_kisan",
+   "seconds": 4.278,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Every four months, two thousand rupees, it's not coming through.",
+   "goal": "pm_kisan",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 4.165,
+   "result": "silent"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Two thousand rupees, it's not there, every four months.",
+   "goal": "pm_kisan",
+   "device": "unknown",
+   "model": "pm_kisan",
+   "seconds": 3.979,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "We need wheat for our kitchen, but the store won't give us any because we don't have a card.",
+   "goal": "ration_card",
+   "device": "unknown",
+   "model": "ration_card",
+   "seconds": 4.207,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "They said we need to register for a card to get wheat. We don't have time for that right now.",
+   "goal": "ration_card",
+   "device": "unknown",
+   "model": "ration_card",
+   "seconds": 4.188,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "I went to buy wheat, but they won't sell to us unless we have a special card. It's so frustrating.",
+   "goal": "ration_card",
+   "device": "unknown",
+   "model": "ration_card",
+   "seconds": 4.35,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Bilkul hain, apna free treatment card 5 lac rupee ke liye kaha gaya, lekin hum nahi milein.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 4.775,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Free treatment card, 5 lac rupee ke liye, hum kaha gaye hain, lekin hum nahi milein.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 4.734,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Bilkul hain, hum apki free treatment card 5 lac rupee ke liye kaha gaye hain, lekin hum nahi milein.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 4.88,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Free treatment card, 5 lac rupee ke liye, apna kaha gaya hain, lekin hum nahi milein.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 4.146,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "The hospital wants a 5 lakh card, we don't have it.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 5.249,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "We asked for the free treatment card, but they said no.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 4.966,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "They need a 5 lakh card for the free treatment, we can't give it.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 4.726,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "The hospital said we need to give a 5 lakh card for free treatment, we don't have it.",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 4.903,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Bilkul aapne bank ke saamne puche, aapki 12 digit aadhar no. passbook ke sath linked nahi hua hai.",
+   "goal": "bank_seeding",
+   "device": "bank_seeding",
+   "model": null,
+   "seconds": 0,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Bank ke aapke saamne dekha, aapki 12 digit identity no. passbook se connected nahi hai.",
+   "goal": "bank_seeding",
+   "device": "unknown",
+   "model": "bank_seeding",
+   "seconds": 6.281,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Bank bata raha hai, aapki 12 digit aadhar no. passbook ke pass nahi aaya hai.",
+   "goal": "bank_seeding",
+   "device": "bank_seeding",
+   "model": null,
+   "seconds": 0,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Aapne bank se bataya, aapki 12 digit identity no. aapki passbook ke sath bindaas nahi hai.",
+   "goal": "bank_seeding",
+   "device": "unknown",
+   "model": "bank_seeding",
+   "seconds": 6.832,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "The bank said my twelve-digit ID number isn't linked to my passbook.",
+   "goal": "bank_seeding",
+   "device": "unknown",
+   "model": "bank_seeding",
+   "seconds": 4.761,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "My bank told me that my twelve-digit identity number isn't registered with my passbook.",
+   "goal": "bank_seeding",
+   "device": "unknown",
+   "model": "bank_seeding",
+   "seconds": 5.134,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "The bank informed me that my twelve-digit ID number isn't connected to my passbook.",
+   "goal": "bank_seeding",
+   "device": "unknown",
+   "model": "bank_seeding",
+   "seconds": 5.882,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "I went to the bank, and they said my twelve-digit identity number isn't associated with my passbook.",
+   "goal": "bank_seeding",
+   "device": "unknown",
+   "model": "bank_seeding",
+   "seconds": 4.948,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hi",
+   "text": "मोबाइल की चालु की नहीं हो रही है। इसे किसी सेवा केंद्र से नहीं हल करता है।",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 6.626,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Road ka jaggu badh gaya, aap kis tarah se solve karenge?",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 4.786,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Koi stray cow aaya hua, aap kis tarah se handle karenge?",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 3.928,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Main phone recharge karna chahiye, aap kis tarah se aage badhegi?",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 4.115,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "hinglish",
+   "text": "Aapne welfare office ne kya kara, main kuchh baat karna chahta hoon?",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 4.053,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Road broken, need fixing.",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 3.976,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Cow running loose, need help.",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 3.595,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Phone charger not working, need replacement.",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 5.718,
+   "result": "right"
+  },
+  {
+   "part": "model",
+   "lang": "en",
+   "text": "Electricity issue, no power.",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 6.448,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hi",
+   "text": "मेरे पिताजी पैंसठ के हो गए, सरकार हर महीने जो पैसा देती है वो नहीं लगा",
+   "goal": "old_age_pension",
+   "device": "unknown",
+   "model": "old_age_pension",
+   "seconds": 10.488,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hry",
+   "text": "दादी सत्तर की होगी पर सरकार आले महीने के पीसे कोनी आंदे",
+   "goal": "old_age_pension",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 8.426,
+   "result": "silent"
+  },
+  {
+   "part": "author",
+   "lang": "hi",
+   "text": "हर चार महीने में खेती वालों को जो दो हज़ार आते हैं वो नहीं आए",
+   "goal": "pm_kisan",
+   "device": "unknown",
+   "model": "pm_kisan",
+   "seconds": 7.017,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hry",
+   "text": "जमींदारां के खात्ते मैं दो हजार आया करदे, इबकै कोनी आये",
+   "goal": "pm_kisan",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 7.428,
+   "result": "silent"
+  },
+  {
+   "part": "author",
+   "lang": "hi",
+   "text": "डिपो वाला सस्ता गेहूं नहीं दे रहा, कहता है कार्ड लाओ",
+   "goal": "ration_card",
+   "device": "unknown",
+   "model": "ration_card",
+   "seconds": 8.178,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hi",
+   "text": "अस्पताल में पाँच लाख तक मुफ्त इलाज वाला कार्ड माँग रहे हैं",
+   "goal": "ayushman_card",
+   "device": "unknown",
+   "model": "ayushman_card",
+   "seconds": 8.16,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hi",
+   "text": "बैंक वाले कह रहे हैं बारह अंक वाला नंबर खाते से जुड़ा नहीं है",
+   "goal": "bank_seeding",
+   "device": "unknown",
+   "model": "bank_seeding",
+   "seconds": 8.618,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hi",
+   "text": "गली की नाली टूटी पड़ी है, कोई सुनता नहीं",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 8.738,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hry",
+   "text": "म्हारे गाम की सड़क टूटी पड़ी सै",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 8.072,
+   "result": "right"
+  },
+  {
+   "part": "author",
+   "lang": "hi",
+   "text": "मेरा मोबाइल रिचार्ज नहीं हो रहा",
+   "goal": "unknown",
+   "device": "unknown",
+   "model": "unknown",
+   "seconds": 7.586,
+   "result": "right"
+  }
+ ]
+}

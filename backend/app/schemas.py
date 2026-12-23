@@ -22,7 +22,7 @@ class ConversationRequest(BaseModel):
 
 class SourceResponse(BaseModel):
     name: str
-    url: str
+    url: str | None = None
     retrieved_at: str | None = None
     freshness_note: str | None = None
     freshness_status: str | None = None
@@ -117,3 +117,32 @@ class CallRequest(BaseModel):
     household_id: str | None = Field(default=None, min_length=1, max_length=80)
     language: str = Field(default="hi", min_length=2, max_length=20)
     realtime_voice_ai: bool = False
+
+
+_HEX_ID = r"^[0-9a-f]{32}$"
+_EVENT_ID = r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+
+
+class SealedEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str = Field(pattern=_EVENT_ID)
+    ciphertext: str = Field(min_length=30, max_length=24_000, pattern=r"^[A-Za-z0-9+/=]+\.[A-Za-z0-9+/=]+$")
+    action_tag: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    erases: str | None = Field(default=None, pattern=_EVENT_ID)
+
+
+class JourneySyncRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    vault_id: str = Field(pattern=_HEX_ID)
+    since: int = Field(default=0, ge=0)
+    events: list[SealedEvent] = Field(default_factory=list, max_length=50)
+
+
+class JourneyDeleteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    vault_id: str = Field(pattern=_HEX_ID)
+
+
+class IntentAssistRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=2, max_length=500)

@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import asyncio
 from base64 import b64encode
 from datetime import datetime, timedelta, timezone
@@ -17,7 +18,7 @@ from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadF
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .schemas import AgentRequest, CallRequest, ConsentUpdateRequest, ConversationRequest, ConversationResponse, HouseholdMemoryDeleteRequest, HouseholdMemoryWriteRequest, HouseholdNotificationReadRequest, HouseholdTaskCreateRequest, HouseholdTaskStatusRequest, LocationContext, VoiceTurnResponse
+from .schemas import AgentRequest, CallRequest, ConsentUpdateRequest, ConversationRequest, ConversationResponse, HouseholdMemoryDeleteRequest, HouseholdMemoryWriteRequest, HouseholdNotificationReadRequest, HouseholdTaskCreateRequest, HouseholdTaskStatusRequest, IntentAssistRequest, JourneyDeleteRequest, JourneySyncRequest, LocationContext, VoiceTurnResponse
 from .orchestrator import AgentContext, Orchestrator
 from .rate_limit import InMemoryRateLimiter
 from .telephony import HmacWebhookVerifier
@@ -32,19 +33,33 @@ from .domain import Consent, ConsentType, Task, TaskStatus
 from .supabase_repositories import SupabaseCallRepository, SupabaseConsentRepository, SupabaseMemoryRepository, SupabaseReminderRepository, SupabaseRepositoryError, SupabaseTaskRepository
 from .scheme_catalog import get_scheme, list_schemes
 from .local_ocr import LocalOCRError, extract_local_ocr
+from .intent_assist import AssistUnavailable, classify, warm
+from .sync_store import SyncStore, VaultDeleted, VaultDenied, VaultFull
 
 
 settings = get_settings()
-app = FastAPI(title="Saathi API", version="0.7.0")
+@asynccontextmanager
+async def _lifespan(_: FastAPI):
+    task = None
+    if settings.intent_assist_warmup and settings.llm_provider.casefold() == "ollama":
+        task = asyncio.create_task(warm(base_url=settings.ollama_base_url, model=settings.llm_model))
+    yield
+    if task is not None:
+        task.cancel()
+
+
+app = FastAPI(title="Saathi API", version="0.7.0", lifespan=_lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[x.strip() for x in settings.cors_origins.split(",") if x.strip()],
     allow_credentials=True,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "Authorization", "X-Saathi-Signature", "X-Saathi-API-Key", "X-Provider-Event-ID", "X-Correlation-ID"],
+    allow_headers=["Content-Type", "Authorization", "X-Saathi-Signature", "X-Saathi-API-Key", "X-Provider-Event-ID", "X-Correlation-ID", "X-Saathi-Vault-Token"],
     expose_headers=["X-Correlation-ID"],
 )
 limiter = InMemoryRateLimiter()
+sync_limiter = InMemoryRateLimiter(limit=60)
+_sync_store: SyncStore | None = None
 orchestrator = Orchestrator()
 webhook_events = InMemoryWebhookEventStore()
 voice_gateway = VoiceGateway(settings, orchestrator)
@@ -356,6 +371,76 @@ def _sources(outcome):
                 "freshness_status": result.source.freshness_status,
             })
     return items
+
+
+def _get_sync_store() -> SyncStore:
+    global _sync_store
+    if _sync_store is None:
+        _sync_store = SyncStore(settings.journey_sync_path)
+    return _sync_store
+
+
+def _check_vault_token(token: str | None) -> str:
+    if not token or len(token) != 64 or any(c not in "0123456789abcdef" for c in token):
+        raise HTTPException(status_code=401, detail="vault_token_required")
+    return token
+
+
+@app.post("/api/v1/journey/sync")
+def journey_sync(
+    payload: JourneySyncRequest,
+    x_saathi_api_key: str | None = Header(default=None, alias="X-Saathi-API-Key"),
+    x_saathi_vault_token: str | None = Header(default=None, alias="X-Saathi-Vault-Token"),
+) -> dict[str, object]:
+    """Exchange end-to-end encrypted events. The server cannot read them."""
+    _authorize_api_request(x_saathi_api_key)
+    token = _check_vault_token(x_saathi_vault_token)
+    if not sync_limiter.allow(f"sync:{payload.vault_id}"):
+        raise HTTPException(status_code=429, detail="rate_limited")
+    try:
+        return _get_sync_store().sync(payload.vault_id, token, payload.since, [e.model_dump() for e in payload.events])
+    except VaultDenied as exc:
+        raise HTTPException(status_code=403, detail="vault_denied") from exc
+    except VaultDeleted as exc:
+        raise HTTPException(status_code=410, detail="vault_deleted") from exc
+    except VaultFull as exc:
+        raise HTTPException(status_code=413, detail="vault_full") from exc
+
+
+@app.post("/api/v1/journey/delete")
+def journey_delete(
+    payload: JourneyDeleteRequest,
+    x_saathi_api_key: str | None = Header(default=None, alias="X-Saathi-API-Key"),
+    x_saathi_vault_token: str | None = Header(default=None, alias="X-Saathi-Vault-Token"),
+) -> dict[str, str]:
+    _authorize_api_request(x_saathi_api_key)
+    token = _check_vault_token(x_saathi_vault_token)
+    if not sync_limiter.allow(f"sync:{payload.vault_id}"):
+        raise HTTPException(status_code=429, detail="rate_limited")
+    try:
+        _get_sync_store().delete(payload.vault_id, token)
+    except VaultDenied as exc:
+        raise HTTPException(status_code=403, detail="vault_denied") from exc
+    return {"status": "deleted"}
+
+
+@app.post("/api/v1/intent/assist")
+async def intent_assist(
+    payload: IntentAssistRequest,
+    request: Request,
+    x_saathi_api_key: str | None = Header(default=None, alias="X-Saathi-API-Key"),
+) -> dict[str, str | None]:
+    """Suggest a goal label for a sentence the on-device engine could not read."""
+    _authorize_api_request(x_saathi_api_key)
+    client_key = request.client.host if request.client else "unknown"
+    if not limiter.allow(f"assist:{client_key}"):
+        raise HTTPException(status_code=429, detail="rate_limited")
+    if settings.llm_provider.casefold() != "ollama":
+        raise HTTPException(status_code=503, detail="intent_assist_unavailable")
+    try:
+        return await classify(payload.text, base_url=settings.ollama_base_url, model=settings.llm_model, timeout=settings.intent_assist_timeout_seconds)
+    except AssistUnavailable as exc:
+        raise HTTPException(status_code=503, detail="intent_assist_unavailable") from exc
 
 
 @app.get("/api/v1/schemes")

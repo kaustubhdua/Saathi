@@ -1,0 +1,687 @@
+{
+ "note": "Written by a local model that had not seen Saathi's word lists. Sentences that were meaningless or did not ask the labelled thing were removed by hand, and one label corrected, before anything was scored.",
+ "model": "qwen2.5-coder:7b",
+ "generated": 128,
+ "removed": {
+  "questions": [
+   [
+    "hinglish",
+    "Jaise aap Family ID update karna chahte hain, kya kisi tarah se bhi mahar karna hoga?"
+   ],
+   [
+    "hinglish",
+    "Parivar Pehchan Patra update karna kitna mahar hoga?"
+   ],
+   [
+    "hinglish",
+    "Ji, Family ID update karna kitna tarah se bhi karna hoga?"
+   ],
+   [
+    "hinglish",
+    "Main Jhansi mein family ID correct karna chahiye. Kya main Jhansi mein aapko bantega?"
+   ],
+   [
+    "hinglish",
+    "Kya main Panchkula mein family ID update kar sakta hoon? Aur main kya karna hoon?"
+   ],
+   [
+    "hinglish",
+    "Main Faridabad mein family ID file karne ke liye aaye. Kya main thereh kar sakta hoon?"
+   ],
+   [
+    "hinglish",
+    "Family ID kaise update karna hoon? Kya main Haryana mein koi jagah ja sakta hoon?"
+   ],
+   [
+    "hinglish",
+    "Main mera family ID kaise jaanta hoon?"
+   ],
+   [
+    "en",
+    "Aapko Family ID ke help se pata chahiye, kya kar sakta hoon?"
+   ],
+   [
+    "hinglish",
+    "Jeevan kya karna hai, kya kuch kya karna hai Family ID banane ke liye?"
+   ],
+   [
+    "hinglish",
+    "Family ID banaane ke liye mujhe kya kuch suna hoga?"
+   ],
+   [
+    "hinglish",
+    "Family ID kaise banate hain? Kya kuch aap mujhse kahan de sakte hain?"
+   ],
+   [
+    "hinglish",
+    "New Family ID banane ke liye, aap mujhe kya kuch karna hoga?"
+   ],
+   [
+    "en",
+    "Sir, can you tell me what forms are required to get a new Family ID?"
+   ],
+   [
+    "hinglish",
+    "Old pension kitna hoga har maan?"
+   ],
+   [
+    "hinglish",
+    "Maina kis tarah ka old age pension miliya hoon?"
+   ],
+   [
+    "hinglish",
+    "Kitna old age pension hoga maine kuch miliya?"
+   ],
+   [
+    "hinglish",
+    "Jaise kisi apna khatraman 65 se start hota hai, right?"
+   ],
+   [
+    "hinglish",
+    "Old age pension 60 se start hota hai, main kya jaanta hoon?"
+   ],
+   [
+    "en",
+    "Jaanu, when does the pension start?"
+   ],
+   [
+    "en",
+    "Dada, when is the old age pension given?"
+   ],
+   [
+    "hinglish",
+    "Aaj ek baar jao main kya aapne old age pension ke liye kuchh aapke madhyam mein pakka dena hoga?"
+   ],
+   [
+    "hinglish",
+    "Main kya karna hoon jisme old age pension ke liye kuchh aapke aam madhyam mein hoga?"
+   ],
+   [
+    "hinglish",
+    "Ji, mera dada, old age pension kitna time aayega, kya baat kar sakein?"
+   ],
+   [
+    "hinglish",
+    "Aap mujhe bataye, old age pension ke application form kya hoga?"
+   ],
+   [
+    "hinglish",
+    "Mujhe toh old age pension ke liye application form fill karna hoga, nahi toh kya hoga?"
+   ],
+   [
+    "hinglish",
+    "Aapne jahaan panchayat office chalaaye kya hain?"
+   ],
+   [
+    "hinglish",
+    "Income certificate kahaan bheji jaye, aap?"
+   ],
+   [
+    "hinglish",
+    "Aapne kahaan revenue office jaane hain kya?"
+   ],
+   [
+    "en",
+    "Jaise kya aap income certificate kahan se rakh sakta hain?"
+   ],
+   [
+    "en",
+    "Kahaan aap income certificate khol sakte hain?"
+   ],
+   [
+    "hinglish",
+    "Jaise aapke income certificate kitna aage baaki hoga?"
+   ],
+   [
+    "hinglish",
+    "Aapke income certificate kitna time pass karega?"
+   ],
+   [
+    "hinglish",
+    "Aapke income certificate kitna badhiya hoga?"
+   ],
+   [
+    "en",
+    "How long should we keep our income certificate?"
+   ],
+   [
+    "hinglish",
+    "Kya main caste certificate ke fee dek sakte hoon?"
+   ],
+   [
+    "hinglish",
+    "Kya kisi tarah se aap bhi Ayushman card get kar sakte hain?"
+   ],
+   [
+    "en",
+    "You have to be below 45 years to get this card."
+   ],
+   [
+    "en",
+    "If you have a family history of critical illnesses, you can apply."
+   ],
+   [
+    "en",
+    "You need to be from a rural area to qualify."
+   ],
+   [
+    "en",
+    "Anyone who works in agriculture is eligible for this card."
+   ],
+   [
+    "hinglish",
+    "Kisan money where? I've been waiting so long."
+   ],
+   [
+    "hinglish",
+    "No Kisan money in my account. What's the deal?"
+   ],
+   [
+    "en",
+    "Where is the Kisan money? We haven't received it yet."
+   ],
+   [
+    "en",
+    "I'm waiting for the PM Kisan benefit, but it's not arriving."
+   ],
+   [
+    "en",
+    "I've been asking for the Kisan money, but it hasn't come yet."
+   ]
+  ]
+ },
+ "questions": [
+  [
+   "hinglish",
+   "Aap Family ID ko bhi update karna chahte hain, kya bhi charge hoga?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Baat karo, family ID update karna kitna hoga?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Parivar Pehchan Patra ka update karna kitna hota hai?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Jaldi karo, family ID change karna kitni taka hoga?",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Family ID update karna kitna hai, aap batao.",
+   "family_id_correction",
+   "fee"
+  ],
+  [
+   "en",
+   "Do we need to go to the police station for the Family ID correction?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "en",
+   "Can I go to the town hall to update my Family ID?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "en",
+   "Where can I find the office that handles Family ID changes?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "en",
+   "Should we go to the municipal office for correcting the Family ID?",
+   "family_id_correction",
+   "where"
+  ],
+  [
+   "hinglish",
+   "Family ID ke liye phone number kaise mil sakta hoon?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "hinglish",
+   "Mere family ID ke baare mein kis number par jaanta hoon?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "hinglish",
+   "Family ID ke liye contact number kaise milega?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "Dost, kya aap Family ID ke helpline number dena chahiye?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "Koi number bata sakte hain aapke Family ID ke liye?",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "Aapke Family ID ke contact number kaha hain? Batao, please.",
+   "family_id_correction",
+   "phone"
+  ],
+  [
+   "en",
+   "Sir, what papers do we need for a new Family ID?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "en",
+   "Ma'am, which documents are necessary to apply for a new Family ID?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "en",
+   "Ma'am, what kind of documents do we need to make a new Family ID?",
+   "family_id_new",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Aapko kitna old age pension aata hoga per maa?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "Tell me, how much do we get every month from the pension?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "What's the monthly pension amount that we receive?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "How much does the old age pension give us each month?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "en",
+   "Can you tell me the pension amount we get every month?",
+   "old_age_pension",
+   "amount"
+  ],
+  [
+   "hinglish",
+   "Mai kya 60 se old age pension start hota hai?",
+   "old_age_pension",
+   "age"
+  ],
+  [
+   "hinglish",
+   "60 se start hota hai old age pension, right?",
+   "old_age_pension",
+   "age"
+  ],
+  [
+   "en",
+   "Baba, how old do we need to be for the pension?",
+   "old_age_pension",
+   "age"
+  ],
+  [
+   "en",
+   "Maa, at what age do we start getting the pension?",
+   "old_age_pension",
+   "age"
+  ],
+  [
+   "hinglish",
+   "Mujhe kya papers chahiye kisi old age pension ke liye?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Old age pension ke liye kis tarah se paper required hote hain?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "Tell me, what documents are needed for the pension?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "Can you tell me which papers are required for getting the old age pension?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "Which documents do we need to apply for the pension?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "en",
+   "What kind of papers do I need to submit for the old age pension?",
+   "old_age_pension",
+   "documents"
+  ],
+  [
+   "hinglish",
+   "Mera dada, ab kya baat karna hai? Old age pension kitna time le raha hoga start karne mein?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "hinglish",
+   "Bilkul, jaldi karo. Old age pension kitna time baat karega?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "hinglish",
+   "Main apna old age pension kitna time wait kar raha hoon, kya aap jaanta hain?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "When do we get our pension?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "How long does it take for the pension to start?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "Do we know when we will receive our old age benefit?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "en",
+   "What's the timeline for starting our pension?",
+   "old_age_pension",
+   "when"
+  ],
+  [
+   "hinglish",
+   "Mujhe batao, kya old age pension ke liye application form fill karna hoga?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "hinglish",
+   "Pension ke liye, main kya karna hoon? Application form fill karna hoga?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "en",
+   "Jaan kya old age pension ke liye application form fill karna padta hai?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "en",
+   "Aunty, isme kya old age pension ke application form fill karna hoga?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "en",
+   "Bilkul, aapke old age pension ke liye application form fill karna padta hai?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "en",
+   "Jaise bhi jaane, kya old age pension ke application form fill karna padta hai?",
+   "old_age_pension",
+   "form"
+  ],
+  [
+   "hinglish",
+   "Maa, kahaan aap income certificate apply kar sakte hain?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "en",
+   "Income certificate kahan doo ja sakte hain?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "en",
+   "Income certificate kahan de sakte hain?",
+   "income_certificate",
+   "where"
+  ],
+  [
+   "hinglish",
+   "Kitna time aapke income certificate valid raha hoga?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "en",
+   "How long is an income certificate valid?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "en",
+   "When does an income certificate expire?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "en",
+   "Does an income certificate have an expiration date?",
+   "income_certificate",
+   "valid"
+  ],
+  [
+   "hinglish",
+   "Maine caste certificate ke fee kitna hota hai?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "hinglish",
+   "Caste certificate ke liye kitna hoga fee?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "hinglish",
+   "Main caste certificate ka fee kya hoga?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "Sir, can you tell me the cost of the caste certificate?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "Ma'am, what's the charge for the caste certificate?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "Can someone please inform me about the fee for the caste certificate?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "en",
+   "How much does the caste certificate cost?",
+   "caste_certificate",
+   "fee"
+  ],
+  [
+   "hinglish",
+   "Who all can get Ayushman card?",
+   "ayushman_card",
+   "eligible"
+  ],
+  [
+   "hinglish",
+   "Eligible ho kya kisi bhi aapne Ayushman card get karna chahte hain?",
+   "ayushman_card",
+   "eligible"
+  ],
+  [
+   "hinglish",
+   "Kya aap kisi tarah se eligible ho jisse aap Ayushman card get kar sakte hain?",
+   "ayushman_card",
+   "eligible"
+  ],
+  [
+   "hinglish",
+   "Aaj kis tarah se PM Kisan ki status check kar sakte hain?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "hinglish",
+   "Main kya kar sakey PM Kisan ke status dekh sakiy?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "hinglish",
+   "PM Kisan ki status check kaise karo?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "hinglish",
+   "Kis process se main PM Kisan ki status dekh sakte hoon?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "Where do I check the status of my PM Kisan instalment?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "How can I know if my PM Kisan funds have arrived?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "What's the process to verify my PM Kisan payment?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "en",
+   "How do I check if my PM Kisan benefits have been credited?",
+   "pm_kisan",
+   "status"
+  ],
+  [
+   "hinglish",
+   "Why still no Kisan money? 😔",
+   "pm_kisan",
+   "why"
+  ],
+  [
+   "hinglish",
+   "When will the Kisan money arrive, please?",
+   "pm_kisan",
+   "when"
+  ],
+  [
+   "en",
+   "Why haven't we received the Kisan cash? It's been promised for months.",
+   "pm_kisan",
+   "why"
+  ],
+  [
+   "hinglish",
+   "Jahan ke train kahan ja sakta hoon?",
+   "none",
+   "none"
+  ],
+  [
+   "hinglish",
+   "Main kya karega, baag ka garam khana karna hai?",
+   "none",
+   "none"
+  ],
+  [
+   "hinglish",
+   "Cricket bhi aaj kya jaldi hoga?",
+   "none",
+   "none"
+  ],
+  [
+   "hinglish",
+   "Ghar ke kya kuch nahi aata, main kya karo?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "Hey buddy, can you tell me when the next train is coming to town?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "I'm looking for a simple recipe for palak paneer, anyone know?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "Cricket is my game, what's the score on today's match?",
+   "none",
+   "none"
+  ],
+  [
+   "en",
+   "Hey, do we have power in the village tonight?",
+   "none",
+   "none"
+  ]
+ ]
+}

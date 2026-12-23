@@ -1,0 +1,106 @@
+/* Larger type and targets than usual: this page is for elderly and first-time users. */
+.jr{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:20px 0 72px}
+.jr h1{font-size:clamp(30px,4.4vw,46px)}
+.jr h1.is-small{font-size:26px}
+.jr h2{font-size:25px}
+.jr[lang=hi] :is(h1,h2,h3,h4){line-height:1.35}
+.jr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 24px;flex-wrap:wrap}
+.jr-head>div:first-child{display:grid;gap:8px;max-width:640px}
+.jr-net{display:flex;align-items:center;gap:8px;margin:12px 0 18px;color:var(--muted);font-size:16px}
+.jr-net.is-off{padding:12px 16px;border-radius:var(--r-md);background:var(--green);color:#fff;font-size:18px;font-weight:600}
+.jr-start{max-width:720px;margin-top:8px}
+.jr-start .btn,.card>.btn{justify-self:start}
+.jr-points{display:grid;gap:10px;padding-left:22px;list-style:disc}
+.jr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.jr-col{display:grid;gap:20px;min-width:0}
+.jr-tabs small{font-size:15px;font-weight:400}
+.jr-understood{display:grid;gap:8px;padding:16px;border-radius:var(--r-md);background:var(--sheet)}
+.jr-understood .row{gap:4px 22px;align-items:flex-start}
+.jr-why summary{min-height:44px;padding:9px 0;cursor:pointer;color:var(--green2);font-weight:500}
+.jr-question{display:grid;gap:16px;padding:20px;border:3px solid var(--saffron);border-radius:var(--r-lg);background:var(--saffron-pale)}
+.jr-qline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.jr .jr-qline h3{font-size:26px;color:var(--ink)}
+.jr-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jr-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jr-answers .btn,.jr-choices .btn{min-height:60px;font-size:20px;padding:8px}
+.field.is-short{width:120px}
+.jr-next{display:grid;gap:10px}
+.jr-next ol{display:grid;gap:8px;padding-left:24px;list-style:decimal}
+
+/* Speak or type. It belongs to the card on a wide screen and to the thumb on a phone. */
+.jr-dock{display:grid;gap:12px}
+.jr-say{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.jr-mic{min-width:96px;min-height:72px;padding:8px 14px;border:0;border-radius:var(--r-lg);background:var(--green);color:#fff;font:600 17px/1.25 var(--font);display:grid;place-content:center;justify-items:center;gap:4px}
+.jr-mic.is-on{background:var(--tape)}
+.jr-say textarea{height:100%;min-height:72px;resize:none}
+.jr-dock.is-first .jr-say{grid-template-columns:auto minmax(0,1fr)}
+.jr-dock.is-first .jr-mic{min-width:124px;min-height:116px}
+.jr-dock.is-first .jr-say .btn{grid-column:1/-1}
+
+.jr-offices{display:grid;gap:22px}
+.jr .jr-office{font-size:17px;font-weight:500;color:var(--muted);margin-bottom:10px}
+.jr-steps{display:grid}
+.jr-steps>li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding-bottom:16px}
+.jr-steps>li:last-child{padding-bottom:0}
+.jr-steps>li:not(:last-child):before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.jr-steps h4{display:inline;font-size:19px;font-weight:600;color:var(--ink)}
+.jr-steps li>div{padding-top:4px;min-width:0}
+.jr-dot{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--sheet);color:var(--muted)}
+.jr-steps .is-done .jr-dot{background:var(--green);color:#fff}
+.jr-steps .is-done h4,.jr-steps .is-blocked h4{color:var(--muted);font-weight:500}
+.jr-steps .is-waiting .jr-dot{background:var(--stamp-pale);color:var(--stamp)}
+.jr-steps .is-check .jr-dot{background:var(--saffron-pale);color:#604008}
+.jr-state{font-weight:600;color:var(--muted);font-size:16px}
+/* The one thing to do now, held by red tape. */
+.jr-steps .is-current{margin:4px 0 16px;padding:18px 18px 20px;border-radius:var(--r-md);background:var(--tape-pale);box-shadow:inset 6px 0 var(--tape);padding-left:22px}
+.jr-steps .is-current:before{display:none}
+.jr-steps .is-current .jr-dot{background:var(--tape);color:#fff}
+.jr-steps .is-current .jr-state{color:var(--tape)}
+.jr-steps .is-current h4{font-size:23px;font-weight:700;color:var(--ink)}
+.jr-steps .is-current.is-waiting{background:var(--stamp-pale);box-shadow:inset 6px 0 var(--stamp)}
+.jr-steps .is-current.is-waiting .jr-dot{background:var(--stamp);color:#fff}
+.jr-steps .is-current.is-waiting .jr-state{color:var(--stamp)}
+.jr-steps .is-current .status{padding:0;background:none}
+.jr summary{cursor:pointer}
+.jr-steps summary{min-height:36px}
+.jr-more summary{min-height:44px;padding:8px 0;font-weight:600}
+.jr-body{display:grid;gap:14px;margin-top:10px}
+.jr-claims{display:grid;gap:10px}
+.jr-claims a{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;font-size:16px;line-height:1.35}
+.jr-ref,.jr-code{font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.jr-code{padding:14px;border:2px dashed var(--field);border-radius:var(--r-md);font-size:22px;line-height:1.6}
+.jr-file{position:relative;overflow:hidden}
+.jr-file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.jr-file:focus-within{outline:3px solid var(--saathi-focus);outline-offset:3px}
+.jr-file.is-busy{background:var(--sheet2);border-color:var(--sheet2);color:var(--ink)}
+.jr-findings{display:grid;gap:12px}
+.jr-findings li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:14px 16px;border-radius:var(--r-md);background:var(--sheet)}
+.jr-findings li>svg{margin-top:4px}
+.jr-findings li>div{display:grid;gap:10px;justify-items:start}
+.jr-findings .is-problem{background:var(--tape-pale)}.jr-findings .is-problem svg{color:var(--tape)}
+.jr-findings .btn svg{color:inherit}
+.jr-sync{display:grid;gap:12px}
+.jr-end{padding-top:18px;border-top:1.5px solid var(--line)}
+.jr-notes{display:grid;gap:10px}
+.jr-notes audio{flex:1 1 240px;min-width:220px;max-width:100%;height:52px}
+.jr-pre{margin:0;max-height:340px;overflow:auto;padding:16px;border-radius:var(--r-md);background:var(--sheet);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:17px}
+.jr-alerts:not(:empty){display:grid;gap:12px;margin-bottom:20px}
+@media(max-width:860px){
+.jr{width:calc(100% - 28px);padding-bottom:150px}
+.jr-grid{grid-template-columns:minmax(0,1fr)}.jr-grid,.jr-col{gap:14px}
+.jr-dock:not(.is-first){position:fixed;z-index:15;left:0;right:0;bottom:0;max-height:70vh;overflow:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1.5px solid var(--line)}
+.jr-dock:not(.is-first) .jr-mic{min-width:76px;min-height:60px;border-radius:var(--r-md);font-size:15px;padding:6px 8px}
+.jr-dock:not(.is-first) textarea{min-height:60px}
+.jr-dock:not(.is-first) .jr-say .btn{padding:8px 12px}
+.jr-dock:not(.is-first) .jr-say .btn span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+html:has(.jr-dock:not(.is-first)){scroll-padding-bottom:130px}
+}
+@media(max-width:380px){.jr-answers .btn{font-size:18px;padding:8px 4px}.jr-choices{grid-template-columns:minmax(0,1fr)}}
+/* Something to find out is a question, not a hold-up. */
+.jr-steps .is-current.is-check{background:var(--saffron-pale);box-shadow:inset 6px 0 var(--saffron)}
+.jr-steps .is-current.is-check .jr-dot{background:var(--saffron);color:#2f2004}
+.jr-steps .is-current.is-check .jr-state{color:#604008}
+/* An answer carries the stamp colour because every line of it has a source. */
+.jr-answer{display:grid;gap:12px;padding:18px 20px;border-radius:var(--r-md);background:var(--stamp-pale);box-shadow:inset 6px 0 var(--stamp)}
+.jr-answer h3,.jr-answer .jr-claims a{color:#2f2670}
+.jr-answer .jr-claims{font-size:19px}

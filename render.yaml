@@ -8,6 +8,10 @@ services:
         value: production
       - key: DEMO_MODE
         value: "true"
+      # Encrypted journey records. Without a disk they are lost on every deploy: attach a Render disk
+      # (paid plans) mounted at /data, or phones keep the only copy.
+      - key: JOURNEY_SYNC_PATH
+        value: /data/journey-sync.sqlite3
       - key: CORS_ORIGINS
         sync: false
       - key: SUPABASE_URL

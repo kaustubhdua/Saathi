@@ -38,4 +38,4 @@ def test_farming_message_changes_mandi_parameters():
         "district": "Karnal",
         "market": "Karnal",
     }]
-    assert "Karnal" in outcome.reply
+    assert "करनाल" in outcome.reply

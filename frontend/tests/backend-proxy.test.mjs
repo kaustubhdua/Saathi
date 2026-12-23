@@ -359,3 +359,15 @@ test("local limiter flag cannot bypass shared rate limiting in production app en
   assert.equal(upstreamCalled, false);
 });
 
+
+test("journey sync forwards only sealed fields and the vault token", async () => {
+  setup();
+  let init; globalThis.fetch = async (_url, options) => { init = options; return Response.json({ accepted: [] }); };
+  const id = "00000000-0000-4000-8000-000000000001", ciphertext = "AAAAAAAAAAAAAAAA.QUJD", token = "b".repeat(64);
+  const send = (body, headers = { "x-saathi-vault-token": token }) => proxyRequest(req("api/v1/journey/sync", { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) }), ["api", "v1", "journey", "sync"]);
+  assert.equal((await send({ vault_id: "a".repeat(32), since: 0, note: "leak", events: [{ id, ciphertext, text: "leak" }] })).status, 200);
+  assert.doesNotMatch(init.body.toString(), /leak/);
+  assert.equal(new Headers(init.headers).get("X-Saathi-Vault-Token"), token);
+  assert.equal((await send({ vault_id: "a".repeat(32), since: 0, events: [{ id, ciphertext: "readable text" }] })).status, 422);
+  assert.equal((await send({ vault_id: "a".repeat(32), since: 0, events: [] }, {})).status, 401);
+});

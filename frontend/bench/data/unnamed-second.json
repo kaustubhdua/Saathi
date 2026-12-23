@@ -1,0 +1,130 @@
+{
+ "note": "Second generated set. 25 of 48 kept by hand, before scoring: the rest did not say enough to tell the scheme.",
+ "unnamed": [
+  [
+   "en",
+   "Our elderly folks need help. They should get some money every month, but it doesn't come.",
+   "old_age_pension"
+  ],
+  [
+   "en",
+   "Grandmas and grandpas deserve better. The government should be giving them a little something each month.",
+   "old_age_pension"
+  ],
+  [
+   "en",
+   "Last month, the two thousand rupees didn't come.",
+   "pm_kisan"
+  ],
+  [
+   "en",
+   "The money we used to get every four months isn't coming this time.",
+   "pm_kisan"
+  ],
+  [
+   "en",
+   "The two thousand rupees promised for the scheme didn't materialize.",
+   "pm_kisan"
+  ],
+  [
+   "hinglish",
+   "Khushi hai, doctor! Kya main mujhe free treatment card lena hoon? Mujhe achi bhi tarah se treatment chahiye.",
+   "ayushman_card"
+  ],
+  [
+   "hinglish",
+   "Mujhe free treatment nahi mil raha hoon. Kya main kuchh aur karo do, kya main kuchh aur karo do?",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "They told us to give them the free treatment card for five lakh rupees, but we don't have it.",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "We don't have the free treatment card they asked for; it's five lakh rupees.",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "They said we needed to give them the free treatment card for five lakh rupees, but we couldn't find it.",
+   "ayushman_card"
+  ],
+  [
+   "en",
+   "The hospital said we needed the free treatment card for five lakh rupees, but we don't have it.",
+   "ayushman_card"
+  ],
+  [
+   "hinglish",
+   "Bank sahi nahi diya, aapke 12 digit aadhar number passbook mein kisile jaise nahin aaya hai.",
+   "bank_seeding"
+  ],
+  [
+   "hinglish",
+   "Main passbook mein aapki 12 digit aadhar number nahi mile raha hoon, bank kaha karega kyun?",
+   "bank_seeding"
+  ],
+  [
+   "hinglish",
+   "Passbook mein aapki 12 digit aadhar number nahi mile raha hoon, bank kaha karega kyun bhi?",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "Sir, bank say our twelve-digit ID number not connect to passbook.",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "Ma'am, bank say number twelve-digit in ID not join with passbook.",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "Sir, bank say our twelve-digit identity number not match with passbook.",
+   "bank_seeding"
+  ],
+  [
+   "en",
+   "Ma'am, bank say twelve-digit ID number not linked to passbook.",
+   "bank_seeding"
+  ],
+  [
+   "hinglish",
+   "Main ek stray cow ka issue hoon, main yeh dhyan se karna chahta hoon, kyun aap nahi sun rahe hain?",
+   "unknown"
+  ],
+  [
+   "hinglish",
+   "Main phone recharge karna chahta hoon, lekin main apni sim ka number nahi jaanta hoon, kyun aap help nahi kar rahe hain?",
+   "unknown"
+  ],
+  [
+   "hinglish",
+   "Bahut zyada jaldi kijiye, main ek road ka problem de raha hoon, aap kya kar sakte hain?",
+   "unknown"
+  ],
+  [
+   "en",
+   "I just found a broken road near my house, but the welfare office won't fix it.",
+   "unknown"
+  ],
+  [
+   "en",
+   "A stray cow keeps grazing in our fields, but they don't do anything about it.",
+   "unknown"
+  ],
+  [
+   "en",
+   "I need to recharge my phone, but they don't have that service here.",
+   "unknown"
+  ],
+  [
+   "en",
+   "The well in our village is broken, but the welfare office doesn't fix it.",
+   "unknown"
+  ]
+ ]
+}

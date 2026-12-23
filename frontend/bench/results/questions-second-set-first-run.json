@@ -1,0 +1,244 @@
+{
+ "model": {
+  "sha256": "10ac0ccd9dad4ca2cf63df279e766efea6c0f3d5ee6ac90466dd2b9f17744333",
+  "n": 107,
+  "right": 103,
+  "silent": 4,
+  "wrong": 0,
+  "byLang": {
+   "hi": {
+    "right": 10,
+    "silent": 2,
+    "wrong": 0
+   },
+   "hinglish": {
+    "right": 37,
+    "silent": 1,
+    "wrong": 0
+   },
+   "en": {
+    "right": 56,
+    "silent": 1,
+    "wrong": 0
+   }
+  },
+  "misses": [
+   {
+    "lang": "hi",
+    "text": "परिवार पहचान पत्र को बदलने के लिए अपने पास वित्त कितना होगा?",
+    "want": "family_id_correction/fee",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "hinglish",
+    "text": "Aapne family ID change kiya kya hai? Kitna paisa hoga?",
+    "want": "family_id_correction/fee",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "hi",
+    "text": "मैंने अपनी फैमिली आईडी को ठीक करने के लिए जहाँ जाना चाहिए?",
+    "want": "family_id_correction/where",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Is there an expiry date on this income document?",
+    "want": "income_certificate/valid",
+    "got": null,
+    "result": "silent"
+   }
+  ]
+ },
+ "author": {
+  "sha256": "10ac0ccd9dad4ca2cf63df279e766efea6c0f3d5ee6ac90466dd2b9f17744333",
+  "n": 17,
+  "right": 17,
+  "silent": 0,
+  "wrong": 0,
+  "byLang": {
+   "hi": {
+    "right": 12,
+    "silent": 0,
+    "wrong": 0
+   },
+   "hry": {
+    "right": 5,
+    "silent": 0,
+    "wrong": 0
+   }
+  },
+  "misses": []
+ },
+ "second": {
+  "sha256": "b8f9eddc3c23bfca4f9b754708c1d71e5be8dc1835819ae886031bad97463a9e",
+  "n": 82,
+  "right": 61,
+  "silent": 13,
+  "wrong": 8,
+  "byLang": {
+   "hinglish": {
+    "right": 25,
+    "silent": 4,
+    "wrong": 3
+   },
+   "en": {
+    "right": 36,
+    "silent": 9,
+    "wrong": 5
+   }
+  },
+  "misses": [
+   {
+    "lang": "en",
+    "text": "Baat karo, family ID update karna kitna hoga?",
+    "want": "family_id_correction/fee",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Parivar Pehchan Patra ka update karna kitna hota hai?",
+    "want": "family_id_correction/fee",
+    "got": "family_id_correction/eligible",
+    "result": "wrong"
+   },
+   {
+    "lang": "en",
+    "text": "Jaldi karo, family ID change karna kitni taka hoga?",
+    "want": "family_id_correction/fee",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Family ID update karna kitna hai, aap batao.",
+    "want": "family_id_correction/fee",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Do we need to go to the police station for the Family ID correction?",
+    "want": "family_id_correction/where",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Can I go to the town hall to update my Family ID?",
+    "want": "family_id_correction/where",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Should we go to the municipal office for correcting the Family ID?",
+    "want": "family_id_correction/where",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Koi number bata sakte hain aapke Family ID ke liye?",
+    "want": "family_id_correction/phone",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "hinglish",
+    "text": "Aapko kitna old age pension aata hoga per maa?",
+    "want": "old_age_pension/amount",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "hinglish",
+    "text": "Mai kya 60 se old age pension start hota hai?",
+    "want": "old_age_pension/age",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "hinglish",
+    "text": "60 se start hota hai old age pension, right?",
+    "want": "old_age_pension/age",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "Which documents do we need to apply for the pension?",
+    "want": "old_age_pension/documents",
+    "got": "old_age_pension/form",
+    "result": "wrong"
+   },
+   {
+    "lang": "hinglish",
+    "text": "Mera dada, ab kya baat karna hai? Old age pension kitna time le raha hoga start karne mein?",
+    "want": "old_age_pension/when",
+    "got": "old_age_pension/amount",
+    "result": "wrong"
+   },
+   {
+    "lang": "hinglish",
+    "text": "Bilkul, jaldi karo. Old age pension kitna time baat karega?",
+    "want": "old_age_pension/when",
+    "got": "old_age_pension/amount",
+    "result": "wrong"
+   },
+   {
+    "lang": "hinglish",
+    "text": "Main apna old age pension kitna time wait kar raha hoon, kya aap jaanta hain?",
+    "want": "old_age_pension/when",
+    "got": "old_age_pension/amount",
+    "result": "wrong"
+   },
+   {
+    "lang": "en",
+    "text": "Does an income certificate have an expiration date?",
+    "want": "income_certificate/valid",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "hinglish",
+    "text": "Who all can get Ayushman card?",
+    "want": "ayushman_card/eligible",
+    "got": null,
+    "result": "silent"
+   },
+   {
+    "lang": "en",
+    "text": "How can I know if my PM Kisan funds have arrived?",
+    "want": "pm_kisan/status",
+    "got": "pm_kisan/how",
+    "result": "wrong"
+   },
+   {
+    "lang": "en",
+    "text": "What's the process to verify my PM Kisan payment?",
+    "want": "pm_kisan/status",
+    "got": "pm_kisan/how",
+    "result": "wrong"
+   },
+   {
+    "lang": "en",
+    "text": "How do I check if my PM Kisan benefits have been credited?",
+    "want": "pm_kisan/status",
+    "got": "pm_kisan/how",
+    "result": "wrong"
+   },
+   {
+    "lang": "en",
+    "text": "Why haven't we received the Kisan cash? It's been promised for months.",
+    "want": "pm_kisan/why",
+    "got": null,
+    "result": "silent"
+   }
+  ]
+ }
+}

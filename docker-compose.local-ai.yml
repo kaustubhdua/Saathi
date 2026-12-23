@@ -39,6 +39,7 @@ services:
       LLM_MODEL: qwen2.5:7b
       API_AUTH_TOKEN: ${SAATHI_API_AUTH_TOKEN:?Set SAATHI_API_AUTH_TOKEN in your local .env file}
       OLLAMA_BASE_URL: http://ollama:11434
+      INTENT_ASSIST_WARMUP: "true"
     depends_on:
       ollama-init:
         condition: service_completed_successfully

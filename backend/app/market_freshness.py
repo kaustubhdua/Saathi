@@ -1,5 +1,8 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+INDIA = ZoneInfo("Asia/Kolkata")
 
 
 @dataclass(frozen=True)
@@ -13,11 +16,10 @@ def assess_mandi_freshness(observation: datetime | None, *, now: datetime | None
     if observation is None or observation.year < 2000:
         return MandiFreshness("unknown", None)
     now = now or datetime.now(timezone.utc)
-    if observation.tzinfo is None:
-        observation = observation.replace(tzinfo=timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
-    age = (now.astimezone(timezone.utc).date() - observation.astimezone(timezone.utc).date()).days
+    # Mandi records carry a calendar date in India, so "today" is India's date.
+    age = (now.astimezone(INDIA).date() - observation.date()).days
     if age < 0:
         return MandiFreshness("future", age)
     if age > max_age_days:

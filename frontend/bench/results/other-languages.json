@@ -1,0 +1,173 @@
+{
+ "model": "see server",
+ "byLanguage": {
+  "pa": {
+   "n": 4,
+   "right": 3,
+   "wrong": 0
+  },
+  "bn": {
+   "n": 4,
+   "right": 4,
+   "wrong": 0
+  },
+  "ta": {
+   "n": 4,
+   "right": 2,
+   "wrong": 0
+  },
+  "te": {
+   "n": 4,
+   "right": 4,
+   "wrong": 0
+  },
+  "gu": {
+   "n": 4,
+   "right": 3,
+   "wrong": 0
+  }
+ },
+ "medianSeconds": 5.749,
+ "rows": [
+  {
+   "lang": "pa",
+   "text": "ਮੇਰੇ ਪਿਤਾ ਜੀ ਦੀ ਬੁਢਾਪਾ ਪੈਨਸ਼ਨ ਨਹੀਂ ਆਈ",
+   "goal": "old_age_pension",
+   "got": "error 503",
+   "seconds": 40.384
+  },
+  {
+   "lang": "pa",
+   "text": "ਮੈਨੂੰ ਰਾਸ਼ਨ ਕਾਰਡ ਬਣਵਾਉਣਾ ਹੈ",
+   "goal": "ration_card",
+   "got": "ration_card",
+   "seconds": 8.587
+  },
+  {
+   "lang": "pa",
+   "text": "ਪੀਐਮ ਕਿਸਾਨ ਦੀ ਕਿਸ਼ਤ ਨਹੀਂ ਆਈ",
+   "goal": "pm_kisan",
+   "got": "pm_kisan",
+   "seconds": 5.749
+  },
+  {
+   "lang": "pa",
+   "text": "ਅੱਜ ਮੌਸਮ ਕਿਵੇਂ ਹੈ",
+   "goal": "unknown",
+   "got": "unknown",
+   "seconds": 4.369
+  },
+  {
+   "lang": "bn",
+   "text": "আমার বাবার বার্ধক্য ভাতা বন্ধ হয়ে গেছে",
+   "goal": "old_age_pension",
+   "got": "old_age_pension",
+   "seconds": 5.521
+  },
+  {
+   "lang": "bn",
+   "text": "আমার নতুন রেশন কার্ড দরকার",
+   "goal": "ration_card",
+   "got": "ration_card",
+   "seconds": 4.597
+  },
+  {
+   "lang": "bn",
+   "text": "আমার আয়ের শংসাপত্র লাগবে",
+   "goal": "income_certificate",
+   "got": "income_certificate",
+   "seconds": 5.362
+  },
+  {
+   "lang": "bn",
+   "text": "ট্রেন কখন আসবে",
+   "goal": "unknown",
+   "got": "unknown",
+   "seconds": 4.879
+  },
+  {
+   "lang": "ta",
+   "text": "என் அப்பாவின் முதியோர் ஓய்வூதியம் வரவில்லை",
+   "goal": "old_age_pension",
+   "got": "unknown",
+   "seconds": 5.917
+  },
+  {
+   "lang": "ta",
+   "text": "எனக்கு வருமானச் சான்றிதழ் வேண்டும்",
+   "goal": "income_certificate",
+   "got": "income_certificate",
+   "seconds": 5.223
+  },
+  {
+   "lang": "ta",
+   "text": "சாதிச் சான்றிதழ் எப்படி பெறுவது",
+   "goal": "caste_certificate",
+   "got": "unknown",
+   "seconds": 5.344
+  },
+  {
+   "lang": "ta",
+   "text": "இன்று மழை பெய்யுமா",
+   "goal": "unknown",
+   "got": "unknown",
+   "seconds": 5.409
+  },
+  {
+   "lang": "te",
+   "text": "మా నాన్న వృద్ధాప్య పెన్షన్ ఆగిపోయింది",
+   "goal": "old_age_pension",
+   "got": "old_age_pension",
+   "seconds": 8.082
+  },
+  {
+   "lang": "te",
+   "text": "నాకు రేషన్ కార్డు కావాలి",
+   "goal": "ration_card",
+   "got": "ration_card",
+   "seconds": 5.919
+  },
+  {
+   "lang": "te",
+   "text": "ఆధార్‌ను బ్యాంకు ఖాతాతో లింక్ చేయాలి",
+   "goal": "bank_seeding",
+   "got": "bank_seeding",
+   "seconds": 8.62
+  },
+  {
+   "lang": "te",
+   "text": "రైలు ఎప్పుడు వస్తుంది",
+   "goal": "unknown",
+   "got": "unknown",
+   "seconds": 5.341
+  },
+  {
+   "lang": "gu",
+   "text": "મારા પિતાનું વૃદ્ધ પેન્શન બંધ થઈ ગયું",
+   "goal": "old_age_pension",
+   "got": "old_age_pension",
+   "seconds": 6.769
+  },
+  {
+   "lang": "gu",
+   "text": "મારે આવકનો દાખલો જોઈએ છે",
+   "goal": "income_certificate",
+   "got": "unknown",
+   "seconds": 5.963
+  },
+  {
+   "lang": "gu",
+   "text": "આયુષ્માન કાર્ડ કેવી રીતે બને",
+   "goal": "ayushman_card",
+   "got": "ayushman_card",
+   "seconds": 5.789
+  },
+  {
+   "lang": "gu",
+   "text": "આજે બજારમાં શું ભાવ છે",
+   "goal": "unknown",
+   "got": "unknown",
+   "seconds": 5.572
+  }
+ ]
+}

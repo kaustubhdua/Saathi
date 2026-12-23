@@ -12,6 +12,11 @@ class Settings(BaseSettings):
     llm_model: str = "qwen2.5:7b"
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_timeout_seconds: float = 20.0
+    intent_assist_timeout_seconds: float = 40.0
+    # Load the local model when the server starts, so the first guess is not lost to loading time.
+    intent_assist_warmup: bool = False
+    # Ciphertext only. Point this at a persistent disk in production.
+    journey_sync_path: str = "data/journey-sync.sqlite3"
     local_ocr_enabled: bool = True
     local_ocr_binary: str = "tesseract"
     local_ocr_timeout_seconds: float = 15.0

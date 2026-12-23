@@ -28,9 +28,9 @@ class DemoWeatherTool:
             },
             source=SourceRecord(
                 name="Saathi Demo Weather",
-                url="https://open-meteo.com/",
-                retrieved_at=datetime.now(timezone.utc),
-                freshness_note="DEMO DATA — replace with live provider before production.",
+                retrieved_at=None,
+                freshness_note="DEMO DATA: an example, not a real forecast.",
+                freshness_status="demo",
             ),
         )
 
@@ -49,9 +49,9 @@ class DemoMandiTool:
             },
             source=SourceRecord(
                 name="Saathi Demo Mandi",
-                url="https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
-                retrieved_at=datetime.now(timezone.utc),
-                freshness_note="DEMO DATA — not a live market quote.",
+                retrieved_at=None,
+                freshness_note="DEMO DATA: an example, not a real market price.",
+                freshness_status="demo",
             ),
         )
 

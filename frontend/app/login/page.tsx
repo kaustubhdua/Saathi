@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 type PinMode = "setup" | "verify" | null;
@@ -18,6 +18,14 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const [available, setAvailable] = useState(true);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/auth/session", { cache: "no-store" }).then((r) => r.json()).then((b) => { if (live) setAvailable(b.authConfigured === true); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  const stage = !sent ? 1 : !phoneVerified ? 2 : 3;
+
   async function checkPinMode() {
     setError(null);
     const response = await fetch("/api/auth/household-pin", { cache: "no-store" });
@@ -26,7 +34,7 @@ export default function LoginPage() {
     if (body.mode !== "setup" && body.mode !== "verify") throw new Error("Household identity setup is unavailable.");
     setPinMode(body.mode);
     setNotice(body.mode === "setup"
-      ? "Create an eight-digit household PIN. Avoid repeated digits and sequential numbers; phone OTP alone is not enough to access household data."
+      ? "Create an eight-digit household PIN. Avoid repeated digits and numbers in order."
       : "Enter your household PIN to unlock this household on this device.");
   }
 
@@ -108,54 +116,47 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="command-shell">
-      <div className="command-wrap">
-        <header className="command-header">
-          <div>
-            <div className="eyebrow"><span className="eyebrow-line" /> SAATHI</div>
-            <h1>Sign in with <em>your phone.</em></h1>
-            <p>Verify your phone, then unlock your household with a separate PIN. This protects household data if a phone number is later recycled.</p>
-          </div>
-          <Link href="/dashboard" className="site-nav-cta">Back to dashboard</Link>
+    <main className="wrap page">
+      <div className="narrow">
+        <header className="page-head">
+          <h1>Sign in with your phone</h1>
+          <p>Signing in keeps tasks and reminders for your household. You do not need it to <Link href="/journey">get work done</Link>.</p>
         </header>
-
-        <section className="consent-card" aria-labelledby="phone-login-title">
-          <div className="context-title">
-            <div><span className="panel-kicker">VERIFIED IDENTITY</span><h2 id="phone-login-title">Phone and household verification</h2></div>
-          </div>
-          <p className="consent-intro">Enter your phone in international format, for example +919876543210. SMS sign-in must be enabled in Supabase Auth before this can work.</p>
-
+        <section className="card" aria-labelledby="phone-login-title">
+          <h2 id="phone-login-title">{stage === 1 ? "Your phone number" : stage === 2 ? "Code from the SMS" : "Household PIN"}</h2>
+          <p className="muted">Step {stage} of 3</p>
+          {!available && <p className="note">Phone sign-in is not set up on this site yet, so no code can be sent.</p>}
           {!sent ? (
-            <form onSubmit={sendOtp} className="auth-form">
-              <label htmlFor="phone-number">Phone number</label>
-              <input id="phone-number" type="tel" inputMode="tel" autoComplete="tel" placeholder="+919876543210" pattern="\+[1-9][0-9]{7,14}" value={phone} onChange={(event) => setPhone(event.target.value)} required maxLength={16} />
-              <button type="submit" className="run-button" disabled={busy || !phone.trim()}>{busy ? "Sending code…" : "Send verification code"}</button>
+            <form onSubmit={sendOtp} className="form">
+              <div className="field"><label htmlFor="phone-number">Phone number with +91</label>
+              <input id="phone-number" type="tel" inputMode="tel" autoComplete="tel" placeholder="+919876543210" pattern="\+[1-9][0-9]{7,14}" value={phone} onChange={(event) => setPhone(event.target.value)} required maxLength={16} /></div>
+              <button type="submit" className="btn" disabled={busy || !available || !phone.trim()}>{busy ? "Sending code…" : "Send verification code"}</button>
             </form>
           ) : !phoneVerified ? (
-            <form onSubmit={verifyOtp} className="auth-form">
-              <label htmlFor="phone-code">Six-digit SMS verification code</label>
-              <input id="phone-code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} required />
-              <button type="submit" className="run-button" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : "Verify phone"}</button>
-              <button type="button" className="voice-button" onClick={resetPhone} disabled={busy}>Change phone number</button>
+            <form onSubmit={verifyOtp} className="form">
+              <div className="field"><label htmlFor="phone-code">Six-digit SMS verification code</label>
+              <input id="phone-code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} required /></div>
+              <button type="submit" className="btn" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : "Verify phone"}</button>
+              <button type="button" className="btn is-quiet" onClick={resetPhone} disabled={busy}>Change phone number</button>
             </form>
           ) : pinMode ? (
-            <form onSubmit={submitPin} className="auth-form">
-              <label htmlFor="household-pin">{pinMode === "setup" ? "Create an eight-digit household PIN" : "Enter your eight-digit household PIN"}</label>
-              <input id="household-pin" type="password" inputMode="numeric" autoComplete="off" pattern="[0-9]{8}" maxLength={8} value={pin} onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 8))} required />
-              <button type="submit" className="run-button" disabled={busy || pin.length !== 8}>{busy ? "Verifying…" : pinMode === "setup" ? "Create PIN and continue" : "Unlock household"}</button>
-              <button type="button" className="voice-button" onClick={resetPhone} disabled={busy}>Use another phone</button>
+            <form onSubmit={submitPin} className="form">
+              <div className="field"><label htmlFor="household-pin">{pinMode === "setup" ? "Create an eight-digit household PIN" : "Enter your eight-digit household PIN"}</label>
+              <input id="household-pin" type="password" inputMode="numeric" autoComplete="off" pattern="[0-9]{8}" maxLength={8} value={pin} onChange={(event) => setPin(event.target.value.replace(/\D/g, "").slice(0, 8))} required /></div>
+              <button type="submit" className="btn" disabled={busy || pin.length !== 8}>{busy ? "Verifying…" : pinMode === "setup" ? "Create PIN and continue" : "Unlock household"}</button>
+              <button type="button" className="btn is-quiet" onClick={resetPhone} disabled={busy}>Use another phone</button>
             </form>
           ) : (
-            <div className="auth-form">
-              <p>Phone verified, but household identity setup is unavailable. The membership migration and server configuration must be completed before household data can be accessed.</p>
-              <button type="button" className="run-button" disabled={busy} onClick={async () => { setBusy(true); try { await checkPinMode(); } catch (cause) { setError(cause instanceof Error ? cause.message : "Household setup unavailable."); } finally { setBusy(false); } }}>Retry household setup</button>
-              <button type="button" className="voice-button" onClick={resetPhone} disabled={busy}>Use another phone</button>
+            <div className="form">
+              <p>Your phone is verified, but households are not set up on this site yet. Try again later.</p>
+              <button type="button" className="btn" disabled={busy} onClick={async () => { setBusy(true); try { await checkPinMode(); } catch (cause) { setError(cause instanceof Error ? cause.message : "Household setup unavailable."); } finally { setBusy(false); } }}>Retry household setup</button>
+              <button type="button" className="btn is-quiet" onClick={resetPhone} disabled={busy}>Use another phone</button>
             </div>
           )}
 
           {notice && <p role="status" aria-live="polite">{notice}</p>}
-          {error && <p className="voice-error" role="alert" aria-live="assertive">{error}</p>}
-          <p className="consent-intro">The household PIN is separate from the SMS code. It is stored only as a server-keyed hash, rate-limited, and never sent to the backend agent. Household memory and outbound-call consent start disabled.</p>
+          {error && <p className="warn" role="alert" aria-live="assertive">{error}</p>}
+          <p className="muted">The PIN is separate from the SMS code. It protects your household if your phone number is ever given to someone else.</p>
         </section>
       </div>
     </main>

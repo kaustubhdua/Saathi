@@ -1,0 +1,38 @@
+// Hand review of the local model's raw sentences, done before any engine prediction was seen.
+// Rule: label only what the sentence itself says; drop unreadable sentences. "*" = symptom not stated, so not scored.
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+const raw = JSON.parse(readFileSync(process.argv[2])).items;
+const pick = {};
+const add = (ids, goal, symptom) => { for (const i of ids) pick[i] = [goal, symptom]; };
+add([8, 9, 10, 11], "old_age_pension", "no_response");
+add([16, 17, 18, 19, 41, 42], "old_age_pension", "*");
+add([20], "unknown", "stopped");
+add([21, 23], "old_age_pension", "stopped");
+add([28, 29, 30, 31, 32, 33, 34, 35], "old_age_pension", "not_started");
+add([44], "unknown", "rejected");
+add([46], "old_age_pension", "rejected");
+add([47], "unknown", "*");
+add([52, 53, 54, 55, 56, 57, 58, 59, 64, 65, 67, 68, 69, 70, 71], "family_id_correction", "wrong_data");
+add([76, 80, 82, 83], "family_id_new", "*");
+add([84, 86, 89], "unknown", "*");
+add([88, 92, 93, 95], "income_certificate", "not_started");
+add([100, 101, 102, 103, 104, 105, 106, 107], "income_certificate", "no_response");
+add([112, 113, 114, 115, 117], "caste_certificate", "not_started");
+add([119], "caste_certificate", "*");
+add([120], "unknown", "payment_missing");
+add([124, 125, 126, 128, 129, 130, 131], "pm_kisan", "payment_missing");
+add([127], "pm_kisan", "*");
+add([136, 138, 139, 140, 141, 142], "ration_card", "not_started");
+add([143], "ration_card", "*");
+add([148, 149, 150, 154], "ayushman_card", "*");
+add([152, 153, 155], "ayushman_card", "not_started");
+add([156, 157, 158, 159, 160, 161, 163, 164, 165, 166, 167], "bank_seeding", "not_started");
+add([162], "bank_seeding", "*");
+add([169, 170, 171, 173, 174, 175, 176, 177, 178, 179], "unknown", null);
+const items = Object.keys(pick).map(Number).sort((a, b) => a - b).map((i) => [raw[i][0], raw[i][1], ...pick[i]]);
+const body = JSON.stringify({ about: `Sentences written by qwen2.5-coder:7b, not by the engine's author. ${raw.length} generated, ${items.length} kept after hand review. The model's Hindi was mostly unreadable, so Hindi is under-represented.`, items }, null, 1);
+writeFileSync(new URL("./data/independent.json", import.meta.url), body);
+const sha = createHash("sha256").update(body).digest("hex");
+writeFileSync(new URL("./data/independent.sha256", import.meta.url), sha + "\n");
+console.log(items.length, sha);

@@ -1,0 +1,675 @@
+{
+ "set": "independent",
+ "sha256": "4ba4789979ff080fdd55e4e33a686415c73ee60e042472365d5fe1b1d2f5565f",
+ "n": 109,
+ "goalAccuracy": 0.7798165137614679,
+ "symptomAccuracy": 0.6330275229357798,
+ "bothAccuracy": 0.5045871559633027,
+ "byLang": {
+  "en": {
+   "n": 54,
+   "goal": 42,
+   "both": 27
+  },
+  "hinglish": {
+   "n": 45,
+   "goal": 34,
+   "both": 23
+  },
+  "hi": {
+   "n": 10,
+   "goal": 9,
+   "both": 5
+  }
+ },
+ "misses": [
+  {
+   "lang": "en",
+   "text": "My dad applied for the pension months back, but I haven't heard from them yet.",
+   "expected": [
+    "old_age_pension",
+    "no_response"
+   ],
+   "got": [
+    "pension",
+    "no_response"
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "I asked for my grandpa's pension, but they haven't given me any response.",
+   "expected": [
+    "old_age_pension",
+    "no_response"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "I've been waiting for the pension since last year, and they still haven't contacted me.",
+   "expected": [
+    "old_age_pension",
+    "no_response"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "I applied for the pension a few months ago, but they haven't replied at all.",
+   "expected": [
+    "old_age_pension",
+    "no_response"
+   ],
+   "got": [
+    "pension",
+    "no_response"
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Abi, jaldi bata dijiye, tere bhaag ke pension kya ho gayi?",
+   "expected": [
+    "old_age_pension",
+    "*"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Amma, main baat kar raha hoon, tere baap ka pension kya ho gaya?",
+   "expected": [
+    "old_age_pension",
+    "*"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Baba, aapke pension kya hua hai, main tao baat kar raha hoon?",
+   "expected": [
+    "old_age_pension",
+    "*"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Dadi, main aapke pension ke baare mein baat kar raha hoon, kya abhi hua hai?",
+   "expected": [
+    "old_age_pension",
+    "*"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "We used to get money from the government, but now they stopped.",
+   "expected": [
+    "unknown",
+    "stopped"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Dad used to get a pension, but it has been discontinued.",
+   "expected": [
+    "old_age_pension",
+    "stopped"
+   ],
+   "got": [
+    "pension",
+    "not_started"
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "My relative used to receive his pension, but it's been stopped recently.",
+   "expected": [
+    "old_age_pension",
+    "stopped"
+   ],
+   "got": [
+    "pension",
+    "stopped"
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Bro, old man needs pension, can u guide?",
+   "expected": [
+    "old_age_pension",
+    "not_started"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Mama, grandpa's age is up, how do we start pension?",
+   "expected": [
+    "old_age_pension",
+    "not_started"
+   ],
+   "got": [
+    "pension",
+    "not_started"
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Dad, how do I apply for pension for grandma?",
+   "expected": [
+    "old_age_pension",
+    "not_started"
+   ],
+   "got": [
+    "pension",
+    "not_started"
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Brother, I want to know how to apply for pension for grandpa",
+   "expected": [
+    "old_age_pension",
+    "not_started"
+   ],
+   "got": [
+    "pension",
+    "not_started"
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Dadi, I am not sure about the process for old age pension. What should I do?",
+   "expected": [
+    "old_age_pension",
+    "not_started"
+   ],
+   "got": [
+    "old_age_pension",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Sir, I'm trying to start the old age pension for my grandpa, but I don't know where to start. Can anyone assist me?",
+   "expected": [
+    "old_age_pension",
+    "not_started"
+   ],
+   "got": [
+    "old_age_pension",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Mujhe bhi 80-si ban gayi, lekin pension nahi milega hoga kya?",
+   "expected": [
+    "old_age_pension",
+    "*"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Kya main 80-si ban gayi hoon, lekin pension nahi milega?",
+   "expected": [
+    "old_age_pension",
+    "*"
+   ],
+   "got": [
+    "pension",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Nope, rejected. I don't get why.",
+   "expected": [
+    "unknown",
+    "rejected"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Old pension? Rejected. What's the use?",
+   "expected": [
+    "old_age_pension",
+    "rejected"
+   ],
+   "got": [
+    "pension",
+    "rejected"
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Parivar Pehchan Patra ki tarah, tumhe birthday shudh karne hain.",
+   "expected": [
+    "family_id_correction",
+    "wrong_data"
+   ],
+   "got": [
+    "family_id_correction",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Birthday update karna ho raha hain, Parivar Pehchan Patra ke liye.",
+   "expected": [
+    "family_id_correction",
+    "wrong_data"
+   ],
+   "got": [
+    "family_id_correction",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Kya aap Parivar Pehchan Patra mein birthday update karna chahte hain?",
+   "expected": [
+    "family_id_correction",
+    "wrong_data"
+   ],
+   "got": [
+    "family_id_correction",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Dad, can you please check the date of birth in our family ID? It's not matching.",
+   "expected": [
+    "family_id_correction",
+    "wrong_data"
+   ],
+   "got": [
+    "family_id_correction",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Income in Family ID is not matching. We earn more than what it shows.",
+   "expected": [
+    "family_id_correction",
+    "wrong_data"
+   ],
+   "got": [
+    "family_id_correction",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Family ID is not updated. Income shown is outdated.",
+   "expected": [
+    "family_id_correction",
+    "wrong_data"
+   ],
+   "got": [
+    "family_id_correction",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Preeti: We can't get our Family ID because we don't have all the required forms.",
+   "expected": [
+    "family_id_new",
+    "*"
+   ],
+   "got": [
+    "family_id_correction",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Baba, can you get me a copy of my income certificate? I'm applying for a loan.",
+   "expected": [
+    "income_certificate",
+    "not_started"
+   ],
+   "got": [
+    "income_certificate",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Hey, my income certificate is still not here. What's up with that?",
+   "expected": [
+    "income_certificate",
+    "no_response"
+   ],
+   "got": [
+    "income_certificate",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "My income certificate is still not issued. Have they forgotten about it?",
+   "expected": [
+    "income_certificate",
+    "no_response"
+   ],
+   "got": [
+    "income_certificate",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Aapke kya bhi karne hain? Caste certificate ke liye kya karna hai?",
+   "expected": [
+    "caste_certificate",
+    "not_started"
+   ],
+   "got": [
+    "caste_certificate",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Chalo, kya main koi help kar sakte hoon? Caste certificate ke liye aapke kis jagah ho?",
+   "expected": [
+    "caste_certificate",
+    "not_started"
+   ],
+   "got": [
+    "caste_certificate",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Main kuch help kar sakta hoon. Caste certificate ke liye kya karna hai?",
+   "expected": [
+    "caste_certificate",
+    "not_started"
+   ],
+   "got": [
+    "caste_certificate",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Mera naam, [child's name], hai. Mere wapsi, [villager's name], khushi ke liye. Caste certificate ko kaise mile?",
+   "expected": [
+    "caste_certificate",
+    "not_started"
+   ],
+   "got": [
+    "caste_certificate",
+    null
+   ]
+  },
+  {
+   "lang": "hi",
+   "text": "पैसा ना आया है, जी।",
+   "expected": [
+    "unknown",
+    "payment_missing"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Kisan paise kaha hain, kya main jana hoon bank se?",
+   "expected": [
+    "pm_kisan",
+    "payment_missing"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "PM Kisan kitni baali hai, main khali bank mein nahi mile!",
+   "expected": [
+    "pm_kisan",
+    "payment_missing"
+   ],
+   "got": [
+    "pm_kisan",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Why the Kisan instalment not came yet? I'm worried now.",
+   "expected": [
+    "pm_kisan",
+    "payment_missing"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Where is my Kisan payment? I can't find it in my bank account.",
+   "expected": [
+    "pm_kisan",
+    "payment_missing"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Haven't received the Kisan money yet. It's missing!",
+   "expected": [
+    "pm_kisan",
+    "payment_missing"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Kisan instalment not in my bank? What's happening?!",
+   "expected": [
+    "pm_kisan",
+    "payment_missing"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Maan kijiye, main jaldi se ration card karna chahta hoon.",
+   "expected": [
+    "ration_card",
+    "not_started"
+   ],
+   "got": [
+    "ration_card",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Kya main aaj ration card karna maana sakta hoon?",
+   "expected": [
+    "ration_card",
+    "not_started"
+   ],
+   "got": [
+    "ration_card",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Can someone help me with a new ration card, please?",
+   "expected": [
+    "ration_card",
+    "not_started"
+   ],
+   "got": [
+    "ration_card",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Where can I get Ayushman health card?",
+   "expected": [
+    "ayushman_card",
+    "not_started"
+   ],
+   "got": [
+    "ayushman_card",
+    null
+   ]
+  },
+  {
+   "lang": "hi",
+   "text": "बाँदे, माँ अपना Aadhaar बँक खाते में जोड़नाचा जानते है।",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "bank_seeding",
+    null
+   ]
+  },
+  {
+   "lang": "hi",
+   "text": "मुझे अपने Aadhaar द्वारा बँक खाते में जोड़ना हो जाता है।",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "bank_seeding",
+    null
+   ]
+  },
+  {
+   "lang": "hi",
+   "text": "बाँदे, अपना Aadhaar बँक काउंटेंस में जोड़ना चाहता हूँ।",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "unknown",
+    null
+   ]
+  },
+  {
+   "lang": "hi",
+   "text": "मुझे अपने Aadhaar से बँक खाते में जोड़ना हो।",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "bank_seeding",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Aadhaar to dekha hai, bank account kisi tarah link karna janna.",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "bank_seeding",
+    null
+   ]
+  },
+  {
+   "lang": "hinglish",
+   "text": "Aadhaar link karne ke liye, bank account ke sath kya karna hoga?",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "bank_seeding",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Bro, can I please link my Aadhaar with my bank account?",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "bank_seeding",
+    null
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Hey, I am trying to link my Aadhaar with my bank account. Can anyone guide me?",
+   "expected": [
+    "bank_seeding",
+    "not_started"
+   ],
+   "got": [
+    "bank_seeding",
+    null
+   ]
+  }
+ ]
+}
