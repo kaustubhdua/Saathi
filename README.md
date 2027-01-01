@@ -172,6 +172,32 @@ This roadmap is the shared checklist for contributors. Pick an open issue, discu
 - [ ] Establish frontend/backend performance budgets and regression measurements — [#132](https://github.com/kaustubhdua/Saathi/issues/132)
 - [ ] Publish machine-checkable API contracts and a compatibility/deprecation policy — [#133](https://github.com/kaustubhdua/Saathi/issues/133)
 
+### Phase 6 — UI/UX design and visual quality
+
+- [ ] Establish reusable design tokens and an accessible component library — [#134](https://github.com/kaustubhdua/Saathi/issues/134)
+- [ ] Redesign the landing page and first-time visitor journey — [#135](https://github.com/kaustubhdua/Saathi/issues/135)
+- [ ] Improve dashboard information architecture and responsive navigation — [#136](https://github.com/kaustubhdua/Saathi/issues/136)
+- [ ] Add purposeful micro-interactions and motion with reduced-motion support — [#137](https://github.com/kaustubhdua/Saathi/issues/137)
+- [ ] Add cross-device visual regression coverage for key UI states — [#147](https://github.com/kaustubhdua/Saathi/issues/147)
+
+### Phase 7 — Assistant functionality and user journeys
+
+- [ ] Improve conversation streaming, history, retry and interruption recovery — [#138](https://github.com/kaustubhdua/Saathi/issues/138)
+- [ ] Build guided onboarding with explicit permission and consent checkpoints — [#139](https://github.com/kaustubhdua/Saathi/issues/139)
+- [ ] Add guided weather, mandi and government-scheme assistant workflows — [#145](https://github.com/kaustubhdua/Saathi/issues/145)
+- [ ] Build task and reminder management screens on top of the consent-gated task engine — [#146](https://github.com/kaustubhdua/Saathi/issues/146)
+
+### Phase 8 — ML training and model evaluation
+
+- [ ] Build a versioned Hindi/Hinglish intent and entity training pipeline — [#140](https://github.com/kaustubhdua/Saathi/issues/140)
+- [ ] Establish model evaluation, calibration and regression release gates — [#141](https://github.com/kaustubhdua/Saathi/issues/141)
+
+### Phase 9 — Voice datasets and speech models
+
+- [ ] Create a consent-safe Hindi/Hinglish speech dataset and annotation workflow — [#142](https://github.com/kaustubhdua/Saathi/issues/142)
+- [ ] Benchmark and selectively fine-tune Hindi/Hinglish speech recognition (ASR) — [#143](https://github.com/kaustubhdua/Saathi/issues/143)
+- [ ] Evaluate and adapt natural Hindi/Hinglish text-to-speech voices — [#144](https://github.com/kaustubhdua/Saathi/issues/144)
+
 ### How to contribute to the roadmap
 
 1. Open the linked issue and check whether someone is already working on it.
