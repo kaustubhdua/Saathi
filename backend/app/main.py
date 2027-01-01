@@ -18,7 +18,7 @@ from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadF
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .schemas import AgentRequest, CallRequest, ConsentUpdateRequest, ConversationRequest, ConversationResponse, HouseholdMemoryDeleteRequest, HouseholdMemoryWriteRequest, HouseholdNotificationReadRequest, HouseholdTaskCreateRequest, HouseholdTaskStatusRequest, LocationContext, VoiceTurnResponse
+from .schemas import AgentRequest, CallRequest, ConsentUpdateRequest, ConversationRequest, ConversationResponse, ErrorResponse, HouseholdMemoryDeleteRequest, HouseholdMemoryWriteRequest, HouseholdNotificationReadRequest, HouseholdTaskCreateRequest, HouseholdTaskStatusRequest, LocationContext, VoiceTurnResponse
 from .orchestrator import AgentContext, Orchestrator
 from .rate_limit import HostedDemoRateLimiter, InMemoryRateLimiter
 from .telephony import HmacWebhookVerifier
@@ -37,6 +37,80 @@ from .local_ocr import LocalOCRError, extract_local_ocr
 
 settings = get_settings()
 app = FastAPI(title="Saathi API", version="0.7.0")
+
+
+def _err(description: str) -> dict[str, object]:
+    return {"model": ErrorResponse, "description": description}
+
+
+def _err_422(description: str) -> dict[str, object]:
+    return {
+        "description": description,
+        "content": {
+            "application/json": {
+                "schema": {
+                    "oneOf": [
+                        {"$ref": "#/components/schemas/HTTPValidationError"},
+                        {"$ref": "#/components/schemas/ErrorResponse"},
+                    ]
+                }
+            }
+        },
+    }
+
+
+_API_KEY_AUTH_RESPONSES = {
+    401: _err("`api_authentication_required` when `X-Saathi-API-Key` is missing or invalid outside local demo mode."),
+    503: _err("`api_authentication_not_configured` when API auth token is missing outside local demo mode."),
+}
+_HOUSEHOLD_BASE_RESPONSES = {
+    401: _err("`api_authentication_required` or `verified_phone_identity_required`."),
+    403: _err("`verified_household_identity_required` when verified household/identity headers are missing or invalid."),
+    503: _err("`household_features_disabled`, `api_authentication_not_configured`, or backing store unavailable."),
+}
+_ASSISTANT_RESPONSES = {
+    **_API_KEY_AUTH_RESPONSES,
+    403: _err("`verified_household_identity_required` when untrusted `household_id` or malformed verified headers are sent."),
+    429: _err("`rate_limited` when the caller exceeds the in-process rate limit."),
+}
+_OCR_RESPONSES = {
+    400: _err("Invalid image payload or OCR input value."),
+    401: _API_KEY_AUTH_RESPONSES[401],
+    413: _err("`document_too_large` when the uploaded image exceeds the configured byte limit."),
+    422: _err_422("Local OCR processing error (`ErrorResponse`) or FastAPI validation failure (`HTTPValidationError`)."),
+    429: _err("`rate_limited` when the caller exceeds the OCR rate limit."),
+    503: _err("`api_authentication_not_configured`, `local_ocr_disabled`, or `local_ocr_engine_unavailable`."),
+}
+_VOICE_TURN_RESPONSES = {
+    **_ASSISTANT_RESPONSES,
+    413: _err("`audio_too_large` when the uploaded audio exceeds 8,000,000 bytes."),
+    415: _err("`unsupported_audio_type` or `audio_content_mismatch`."),
+    422: _err_422("`invalid_language`, `invalid_household_id`, `empty_audio`, invalid location (`ErrorResponse`), or FastAPI validation failure (`HTTPValidationError`)."),
+    502: _err("`voice_provider_error` on unexpected speech provider failure."),
+    503: _err("`api_authentication_not_configured` or speech provider runtime unavailability."),
+}
+_CALLS_RESPONSES = {
+    400: _err("`explicit_outbound_call_consent_required`, `household_id_required_for_live_call`, or `valid_household_id_required`."),
+    401: _err("`call_api_unauthorized` when bearer `Authorization` token is missing or invalid."),
+    403: _err("`recorded_outbound_call_consent_required` when household outbound-call consent is not granted."),
+    422: _err_422("`invalid_phone_number` (`ErrorResponse`) or FastAPI validation failure (`HTTPValidationError`)."),
+    502: _err("`telephony_provider_call_failed` when the telephony provider call fails."),
+    503: _err(
+        "`telephony_unavailable_in_demo_mode`, `telephony_provider_not_configured`, "
+        "`telephony_callback_signature_contract_unverified`, `realtime_stream_not_configured`, "
+        "`public_telephony_callback_url_not_configured`, `outbound_call_consent_unavailable`, or `call_persistence_unavailable`."
+    ),
+}
+_WEBHOOK_RESPONSES = {
+    400: _err("`invalid_webhook_payload` when the signed body cannot be parsed."),
+    401: _err("`invalid_signature` when `X-Saathi-Signature` fails HMAC verification over raw body bytes."),
+    415: _err("`unsupported_webhook_content_type` when content type is not JSON or form-encoded."),
+    422: _err_422("Invalid provider status transition or payload value (`ErrorResponse`), or FastAPI validation failure (`HTTPValidationError`)."),
+    503: _err(
+        "`telephony_webhook_not_configured`, `durable_webhook_store_unavailable`, "
+        "`durable_webhook_store_not_configured`, `call_status_store_not_configured`, or `call_status_processing_unavailable`."
+    ),
+}
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[x.strip() for x in settings.cors_origins.split(",") if x.strip()],
@@ -106,7 +180,7 @@ def health() -> dict[str, str | bool]:
 
 
 
-@app.post("/api/v1/documents/ocr")
+@app.post("/api/v1/documents/ocr", responses=_OCR_RESPONSES)
 async def local_document_ocr(
     request: Request,
     file: UploadFile = File(...),
@@ -393,7 +467,7 @@ def schemes() -> dict[str, object]:
     }
 
 
-@app.get("/api/v1/schemes/{scheme_id}")
+@app.get("/api/v1/schemes/{scheme_id}", responses={404: _err("`scheme_not_found` when no scheme matches `scheme_id`.")})
 def scheme_detail(scheme_id: str) -> dict[str, object]:
     """Return one scheme record, or a stable 404 for an unknown identifier."""
     from dataclasses import asdict
@@ -404,7 +478,7 @@ def scheme_detail(scheme_id: str) -> dict[str, object]:
     return asdict(item)
 
 
-@app.post("/api/v1/conversation", response_model=ConversationResponse)
+@app.post("/api/v1/conversation", response_model=ConversationResponse, responses=_ASSISTANT_RESPONSES)
 async def conversation(
     payload: ConversationRequest,
     request: Request,
@@ -448,7 +522,7 @@ async def conversation(
     )
 
 
-@app.post("/api/v1/agent", response_model=ConversationResponse)
+@app.post("/api/v1/agent", response_model=ConversationResponse, responses=_ASSISTANT_RESPONSES)
 async def agent(
     payload: AgentRequest,
     request: Request,
@@ -492,7 +566,7 @@ async def agent(
     )
 
 
-@app.post("/api/v1/voice/turn", response_model=VoiceTurnResponse)
+@app.post("/api/v1/voice/turn", response_model=VoiceTurnResponse, responses=_VOICE_TURN_RESPONSES)
 async def voice_turn(
     request: Request,
     audio: UploadFile = File(...),
@@ -568,7 +642,7 @@ async def voice_turn(
     )
 
 
-@app.get("/api/v1/household/consent")
+@app.get("/api/v1/household/consent", responses=_HOUSEHOLD_BASE_RESPONSES)
 async def get_household_consent(
     x_saathi_api_key: str | None = Header(default=None),
     x_saathi_verified_household: str | None = Header(default=None),
@@ -591,7 +665,7 @@ async def get_household_consent(
     }
 
 
-@app.post("/api/v1/household/consent")
+@app.post("/api/v1/household/consent", responses=_HOUSEHOLD_BASE_RESPONSES)
 async def update_household_consent(
     payload: ConsentUpdateRequest,
     x_saathi_api_key: str | None = Header(default=None),
@@ -617,7 +691,7 @@ async def update_household_consent(
     return {"purpose": payload.purpose, "granted": saved.granted, "recorded_at": saved.recorded_at.isoformat()}
 
 
-@app.get("/api/v1/household/memories")
+@app.get("/api/v1/household/memories", responses=_HOUSEHOLD_BASE_RESPONSES)
 async def list_household_memories(
     x_saathi_api_key: str | None = Header(default=None),
     x_saathi_verified_household: str | None = Header(default=None),
@@ -638,7 +712,14 @@ async def list_household_memories(
     return {"consent_granted": True, "memories": memories}
 
 
-@app.post("/api/v1/household/memories")
+@app.post(
+    "/api/v1/household/memories",
+    responses={
+        **_HOUSEHOLD_BASE_RESPONSES,
+        403: _err("`verified_household_identity_required` or `memory_consent_required`."),
+        422: _err_422("`memory_fields_must_not_be_blank` (`ErrorResponse`) or FastAPI validation failure (`HTTPValidationError`)."),
+    },
+)
 async def save_household_memory(
     payload: HouseholdMemoryWriteRequest,
     x_saathi_api_key: str | None = Header(default=None),
@@ -675,7 +756,14 @@ async def save_household_memory(
     return memory
 
 
-@app.post("/api/v1/household/memories/delete")
+@app.post(
+    "/api/v1/household/memories/delete",
+    responses={
+        **_HOUSEHOLD_BASE_RESPONSES,
+        404: _err("`household_memory_not_found` (also used for cross-household isolation)."),
+        422: _err_422("`invalid_memory_id` (`ErrorResponse`) or FastAPI validation failure (`HTTPValidationError`)."),
+    },
+)
 async def delete_household_memory(
     payload: HouseholdMemoryDeleteRequest,
     x_saathi_api_key: str | None = Header(default=None),
@@ -698,7 +786,7 @@ async def delete_household_memory(
     return {"memory_id": payload.memory_id, "deleted": True}
 
 
-@app.get("/api/v1/household/tasks")
+@app.get("/api/v1/household/tasks", responses=_HOUSEHOLD_BASE_RESPONSES)
 async def list_household_tasks(
     x_saathi_api_key: str | None = Header(default=None),
     x_saathi_verified_household: str | None = Header(default=None),
@@ -716,7 +804,18 @@ async def list_household_tasks(
     return {"tasks": [_task_response(task) for task in tasks]}
 
 
-@app.post("/api/v1/household/tasks")
+@app.post(
+    "/api/v1/household/tasks",
+    responses={
+        **_HOUSEHOLD_BASE_RESPONSES,
+        422: _err_422(
+            "`task_title_required`, `invalid_task_missing_items`, `invalid_task_timezone`, "
+            "`reminder_must_be_at_least_one_minute_in_future`, `reminder_too_far_in_future` (`ErrorResponse`), "
+            "or FastAPI validation failure (`HTTPValidationError`)."
+        ),
+        503: _err("`household_features_disabled`, `reminders_disabled`, `api_authentication_not_configured`, or `household_task_save_failed`."),
+    },
+)
 async def create_household_task(
     payload: HouseholdTaskCreateRequest,
     x_saathi_api_key: str | None = Header(default=None),
@@ -771,7 +870,13 @@ async def create_household_task(
     return _task_response(saved)
 
 
-@app.get("/api/v1/household/notifications")
+@app.get(
+    "/api/v1/household/notifications",
+    responses={
+        **_HOUSEHOLD_BASE_RESPONSES,
+        503: _err("`household_features_disabled`, `reminders_disabled`, `api_authentication_not_configured`, or `household_notifications_unavailable`."),
+    },
+)
 async def list_household_notifications(
     x_saathi_api_key: str | None = Header(default=None),
     x_saathi_verified_household: str | None = Header(default=None),
@@ -791,7 +896,15 @@ async def list_household_notifications(
     return {"notifications": notifications}
 
 
-@app.post("/api/v1/household/notifications/read")
+@app.post(
+    "/api/v1/household/notifications/read",
+    responses={
+        **_HOUSEHOLD_BASE_RESPONSES,
+        404: _err("`household_notification_not_found` (also used for cross-household isolation)."),
+        422: _err_422("`invalid_notification_id` (`ErrorResponse`) or FastAPI validation failure (`HTTPValidationError`)."),
+        503: _err("`household_features_disabled`, `reminders_disabled`, `api_authentication_not_configured`, or `household_notification_update_failed`."),
+    },
+)
 async def mark_household_notification_read(
     payload: HouseholdNotificationReadRequest,
     x_saathi_api_key: str | None = Header(default=None),
@@ -819,7 +932,14 @@ async def mark_household_notification_read(
     return {"notification_id": payload.notification_id, "read": True}
 
 
-@app.post("/api/v1/household/tasks/status")
+@app.post(
+    "/api/v1/household/tasks/status",
+    responses={
+        **_HOUSEHOLD_BASE_RESPONSES,
+        404: _err("`household_task_not_found` (also used for cross-household isolation)."),
+        422: _err_422("`invalid_household_task_id` (`ErrorResponse`) or FastAPI validation failure (`HTTPValidationError`)."),
+    },
+)
 async def update_household_task_status(
     payload: HouseholdTaskStatusRequest,
     x_saathi_api_key: str | None = Header(default=None),
@@ -857,7 +977,7 @@ def _task_response(task: Task) -> dict[str, object]:
     }
 
 
-@app.post("/api/v1/calls")
+@app.post("/api/v1/calls", responses=_CALLS_RESPONSES)
 async def place_outbound_call(
     payload: CallRequest,
     request: Request,
@@ -1038,7 +1158,7 @@ async def telephony_stream(websocket: WebSocket) -> None:
             await websocket.close(code=1011, reason="telephony_session_error")
 
 
-@app.post("/api/v1/webhooks/telephony")
+@app.post("/api/v1/webhooks/telephony", responses=_WEBHOOK_RESPONSES)
 async def telephony_webhook(
     request: Request,
     x_saathi_signature: str | None = Header(default=None),
