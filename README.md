@@ -136,6 +136,8 @@ This roadmap is the shared checklist for contributors. Pick an open issue, discu
 - [ ] Implement real Supabase memory and consent repositories after the live RLS gate passes — [#2](https://github.com/kaustubhdua/Saathi/issues/2)
 - [ ] Add durable call and webhook event persistence with replay protection — [#11](https://github.com/kaustubhdua/Saathi/issues/11)
 - [ ] Build household memory and task workflows with strict isolation and consent — [#13](https://github.com/kaustubhdua/Saathi/issues/13)
+- [ ] Establish ordered database migrations, disposable-database validation and safe rollback procedures — [#131](https://github.com/kaustubhdua/Saathi/issues/131)
+- [ ] Add an offline-first app shell with explicit stale-data and reconnect behavior — [#126](https://github.com/kaustubhdua/Saathi/issues/126)
 
 ### Phase 2 — Trusted information and language quality
 
@@ -143,6 +145,8 @@ This roadmap is the shared checklist for contributors. Pick an open issue, discu
 - [ ] Build a versioned, source-backed government scheme catalogue — [#17](https://github.com/kaustubhdua/Saathi/issues/17)
 - [ ] Evaluate Hindi and Haryanvi speech quality with a reproducible synthetic benchmark — [#16](https://github.com/kaustubhdua/Saathi/issues/16)
 - [ ] Add live-provider acceptance checks for provenance, freshness, failure and safe fallback behavior — [#121](https://github.com/kaustubhdua/Saathi/issues/121)
+- [ ] Add a privacy-conscious feedback and correction workflow for sourced answers — [#129](https://github.com/kaustubhdua/Saathi/issues/129)
+- [ ] Add explicit user-controlled language, script, text-size and reduced-motion preferences — [#128](https://github.com/kaustubhdua/Saathi/issues/128)
 
 ### Phase 3 — Human support and assisted workflows
 
@@ -157,12 +161,16 @@ This roadmap is the shared checklist for contributors. Pick an open issue, discu
 - [ ] Add browser E2E tests for core user journeys and provider/permission failure states — [#118](https://github.com/kaustubhdua/Saathi/issues/118)
 - [ ] Complete keyboard, screen-reader and WCAG 2.2 AA accessibility review — [#117](https://github.com/kaustubhdua/Saathi/issues/117)
 - [ ] Verify shared production rate limiting and trusted proxy/client identity — [#120](https://github.com/kaustubhdua/Saathi/issues/120)
+- [ ] Publish a threat model and add abuse-case regression tests for voice, household and webhook boundaries — [#127](https://github.com/kaustubhdua/Saathi/issues/127)
 
 ### Phase 5 — Operational readiness
 
 - [ ] Complete monitoring, backup/restore, incident response and rollback acceptance — [#122](https://github.com/kaustubhdua/Saathi/issues/122)
 - [x] Complete initial deployment health/readiness baseline — [#24](https://github.com/kaustubhdua/Saathi/issues/24)
 - [ ] Re-run release acceptance against the exact candidate commit and record external provider/database evidence.
+- [ ] Add reproducible dependency, vulnerability, license and CI supply-chain checks — [#130](https://github.com/kaustubhdua/Saathi/issues/130)
+- [ ] Establish frontend/backend performance budgets and regression measurements — [#132](https://github.com/kaustubhdua/Saathi/issues/132)
+- [ ] Publish machine-checkable API contracts and a compatibility/deprecation policy — [#133](https://github.com/kaustubhdua/Saathi/issues/133)
 
 ### How to contribute to the roadmap
 
