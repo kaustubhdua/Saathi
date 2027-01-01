@@ -129,4 +129,4 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), open 
 
 ## License
 
-No repository license is currently declared. Until a license is added and confirmed by the maintainers, all rights are reserved by default and reuse should not be assumed to be permitted.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for the full text.
