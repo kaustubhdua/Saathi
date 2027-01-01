@@ -123,6 +123,58 @@ The repository CI workflow runs the configured checks on GitHub Actions. Report 
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
+## Community roadmap
+
+This roadmap is the shared checklist for contributors. Pick an open issue, discuss substantial changes before starting, and link your pull request to the issue. Tick a box only when its acceptance criteria are met and the evidence is available; update this section in the same pull request. Items are grouped by dependency, not by contributor skill.
+
+### Phase 1 — Foundation and safe persistence
+
+- [x] Deterministic demo harness and core demo-path regression coverage — [#25](https://github.com/kaustubhdua/Saathi/issues/25)
+- [x] Request correlation IDs and baseline observability — [#23](https://github.com/kaustubhdua/Saathi/issues/23)
+- [x] Deployment/readiness baseline and rollback documentation — [#24](https://github.com/kaustubhdua/Saathi/issues/24)
+- [ ] Restore the Saathi Supabase project, audit schema/RLS, and prove household isolation before enabling durable persistence — [#27](https://github.com/kaustubhdua/Saathi/issues/27)
+- [ ] Implement real Supabase memory and consent repositories after the live RLS gate passes — [#2](https://github.com/kaustubhdua/Saathi/issues/2)
+- [ ] Add durable call and webhook event persistence with replay protection — [#11](https://github.com/kaustubhdua/Saathi/issues/11)
+- [ ] Build household memory and task workflows with strict isolation and consent — [#13](https://github.com/kaustubhdua/Saathi/issues/13)
+
+### Phase 2 — Trusted information and language quality
+
+- [x] Verified mandi data adapter with provenance and ambiguity handling — [#18](https://github.com/kaustubhdua/Saathi/issues/18)
+- [ ] Build a versioned, source-backed government scheme catalogue — [#17](https://github.com/kaustubhdua/Saathi/issues/17)
+- [ ] Evaluate Hindi and Haryanvi speech quality with a reproducible synthetic benchmark — [#16](https://github.com/kaustubhdua/Saathi/issues/16)
+- [ ] Add live-provider acceptance checks for provenance, freshness, failure and safe fallback behavior — [#121](https://github.com/kaustubhdua/Saathi/issues/121)
+
+### Phase 3 — Human support and assisted workflows
+
+- [ ] Add private document OCR, confidence scoring and human review — [#19](https://github.com/kaustubhdua/Saathi/issues/19)
+- [ ] Build volunteer escalation, assignment, authorization and resolution tracking — [#20](https://github.com/kaustubhdua/Saathi/issues/20)
+- [ ] Implement consent-gated reminders, quiet hours, retry limits and audit trails — [#21](https://github.com/kaustubhdua/Saathi/issues/21)
+- [ ] Implement consent withdrawal, data export/deletion and retention controls — [#119](https://github.com/kaustubhdua/Saathi/issues/119)
+
+### Phase 4 — Quality, accessibility and security
+
+- [ ] Add end-to-end voice and security integration gates — [#22](https://github.com/kaustubhdua/Saathi/issues/22)
+- [ ] Add browser E2E tests for core user journeys and provider/permission failure states — [#118](https://github.com/kaustubhdua/Saathi/issues/118)
+- [ ] Complete keyboard, screen-reader and WCAG 2.2 AA accessibility review — [#117](https://github.com/kaustubhdua/Saathi/issues/117)
+- [ ] Verify shared production rate limiting and trusted proxy/client identity — [#120](https://github.com/kaustubhdua/Saathi/issues/120)
+
+### Phase 5 — Operational readiness
+
+- [ ] Complete monitoring, backup/restore, incident response and rollback acceptance — [#122](https://github.com/kaustubhdua/Saathi/issues/122)
+- [x] Complete initial deployment health/readiness baseline — [#24](https://github.com/kaustubhdua/Saathi/issues/24)
+- [ ] Re-run release acceptance against the exact candidate commit and record external provider/database evidence.
+
+### How to contribute to the roadmap
+
+1. Open the linked issue and check whether someone is already working on it.
+2. Comment with your proposed approach for substantial changes; avoid duplicate work.
+3. Implement a focused change with tests and documentation.
+4. In your pull request, link the issue using `Closes #123` where appropriate.
+5. Tick the matching roadmap checkbox only after the issue's acceptance criteria are met and the change is merged.
+6. Never use real personal data, production credentials, or live outbound calls in tests.
+
+A checked item means the repository has evidence for the stated scope; it does not automatically mean the entire platform is production-ready.
+
 ## Contributing
 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue for substantial changes, and submit focused pull requests with tests or clear verification notes.
