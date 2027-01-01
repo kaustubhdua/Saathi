@@ -110,6 +110,10 @@ class VoiceTurnResponse(BaseModel):
     latency_ms: float | None = Field(default=None, ge=0.0)
 
 
+class ErrorResponse(BaseModel):
+    detail: str
+
+
 class CallRequest(BaseModel):
     to: str = Field(min_length=8, max_length=32)
     callback_url: str | None = Field(default=None, min_length=8, max_length=500)

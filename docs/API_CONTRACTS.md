@@ -1,29 +1,149 @@
-# API Contracts
+# API Contracts & Compatibility Policy
 
-## Health
+This document defines Saathi's public HTTP and WebSocket contract, standard response envelopes, machine-checkable artifact workflow, compatibility rules, and deprecation sunset policy. It reflects the current FastAPI backend (`backend/app/main.py` and `backend/app/schemas.py`) and same-origin frontend proxy (`frontend/lib/backend-proxy.mjs`).
 
-`GET /health` returns service status and demo mode.
+## Machine-Checkable Contract Artifact
 
-## Conversation
+The backend OpenAPI schema is exported deterministically to `docs/openapi.json` (sorted keys, UTF-8, 2-space indent, trailing newline) using:
 
-`POST /api/v1/conversation`
+```bash
+python scripts/export_openapi.py
+```
 
-Request: `message` (1–4000 chars), optional `household_id`, and `language` defaulting to `hi`.
+Check for unintended drift without modifying the artifact:
 
-Response includes `status`, `reply`, `intent`, and `task_created`.
+```bash
+python scripts/export_openapi.py --check
+```
 
-Future voice endpoints should accept provider webhooks and return provider-specific instructions without exposing provider credentials.
+When drift is detected, `--check` exits non-zero and prints added/removed/changed endpoints (`METHOD /path`), path-level definition changes, endpoints affected directly or transitively by changed/removed component schemas, and other changed OpenAPI sections by JSON Pointer (e.g., `/servers`, `/security`, `/tags`, `/components/securitySchemes`). Formatting-only differences are reported only when the parsed JSON objects are equal. The `backend` job in `.github/workflows/ci.yml` runs this check on every push and pull request.
 
+> **Note:** `/internal/hosted-demo-rate-limit` is intentionally marked `include_in_schema=False` and is not part of the public contract.
 
-## Persistence boundary
+## Public Endpoints
 
-Household-scoped operations will require an authenticated household identity. The client must not be trusted to grant itself access to another household.
+### Health & Observability
 
-Future task endpoints should follow these semantics:
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/health` | Service status, name (`saathi-api`), version, and `demo_mode`. |
+| `GET` | `/health/live` | Liveness probe (`{"status": "alive"}`). |
+| `GET` | `/health/ready` | Readiness status, `missing_requirements`, provider selection, and `provider_contracts`. |
+| `GET` | `/health/metrics` | In-process request/latency metrics snapshot. |
 
-- GET /api/v1/tasks — return only open tasks visible to the authenticated household.
-- POST /api/v1/tasks — create a task only after the workflow's required consent is satisfied.
-- PATCH /api/v1/tasks/{task_id} — update only a task belonging to the authenticated household.
-- Cross-household access should behave as not-found rather than leaking another household's existence.
+### Core Assistant & Information
 
-Webhook endpoints must verify the exact provider signature over the raw request body before parsing and must persist event IDs for durable idempotency.
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/schemes` | Informational scheme records with official URLs and verification notice. |
+| `GET` | `/api/v1/schemes/{scheme_id}` | Single scheme record, or `404` (`scheme_not_found`). |
+| `POST` | `/api/v1/conversation` | Conversational turn returning `ConversationResponse`. |
+| `POST` | `/api/v1/agent` | Assistant turn returning `ConversationResponse` (proxied by frontend). |
+| `POST` | `/api/v1/voice/turn` | Multipart audio turn returning `VoiceTurnResponse` (proxied by frontend). |
+| `POST` | `/api/v1/documents/ocr` | Bounded image OCR using local Tesseract when enabled (proxied by frontend). |
+
+### Household (Feature-Flagged & Verified Identity Required)
+
+Requires `SAATHI_HOUSEHOLD_FEATURES_ENABLED=true` plus server-verified identity headers injected by the frontend proxy (`X-Saathi-Verified-Household`, `X-Saathi-Verified-Identity`):
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/household/consent` | Read `memory` and `outbound_calls` consent status. |
+| `POST` | `/api/v1/household/consent` | Update consent for `memory` or `outbound_calls`. |
+| `GET` | `/api/v1/household/memories` | List household memories (empty when memory consent is not granted). |
+| `POST` | `/api/v1/household/memories` | Save explicit household memory (requires granted memory consent). |
+| `POST` | `/api/v1/household/memories/delete` | Delete a household memory by UUID. |
+| `GET` | `/api/v1/household/tasks` | List open household tasks. |
+| `POST` | `/api/v1/household/tasks` | Create a household task (idempotency key scoped to household). |
+| `POST` | `/api/v1/household/tasks/status` | Update task status to `completed` or `cancelled`. |
+| `GET` | `/api/v1/household/notifications` | List household in-app notifications (requires `SAATHI_REMINDERS_ENABLED`). |
+| `POST` | `/api/v1/household/notifications/read` | Mark a household notification as read. |
+
+### Telephony & Webhooks
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/v1/calls` | Place an outbound call via Exotel (requires explicit consent, bearer token, live config, and recorded household consent). |
+| `WS` | `/api/v1/telephony/stream` | Exotel AgentStream WebSocket (closes with `1008` on auth failure, `1013` when unconfigured, `1011` on session error). |
+| `POST` | `/api/v1/webhooks/telephony` | Signed Exotel webhook (HMAC over raw request body; returns `accepted` or `duplicate`). |
+
+## Standard Response Headers
+
+Every HTTP response from `backend/app/main.py` sets:
+
+- `X-Correlation-ID`: request trace identifier echoed or generated by middleware.
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Referrer-Policy: no-referrer`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+- `Cross-Origin-Resource-Policy: same-origin`
+- `Cache-Control: no-store` on all `/api/*` routes.
+- `Strict-Transport-Security: max-age=31536000; includeSubDomains` when served over HTTPS / `x-forwarded-proto: https`.
+
+## Standard Response Envelopes
+
+FastAPI error responses use the JSON envelope:
+
+```json
+{ "detail": "<machine_readable_code_or_message>" }
+```
+
+### Success (`200 OK`)
+
+- `POST /api/v1/conversation` and `POST /api/v1/agent` return `ConversationResponse`:
+  `status` (`"ok" | "needs_input" | "error"`), `reply`, `intent`, `task_created`, `source`, `sources`, `demo`, `correlation_id`, `escalated`, `escalation_reason`, `confidence`, `tool_name`, and `latency_ms`.
+- `POST /api/v1/voice/turn` returns `VoiceTurnResponse` (adds `transcript`, `audio_base64`, `audio_mime_type`).
+- `GET /health/ready` returns `status` (`"ready" | "not_ready"`), `missing_requirements`, `demo_mode`, `reasoning_provider`, `speech_provider`, and `provider_contracts`.
+- When an upstream tool fails inside an otherwise handled turn on `/api/v1/conversation` or `/api/v1/agent`, the endpoint returns HTTP `200` with `status: "error"` and provenance/escalation metadata rather than inventing factual data.
+
+### Validation & Request Errors (`400`, `408`, `413`, `415`, `422`)
+
+- `400 Bad Request`: domain/request preconditions such as `explicit_outbound_call_consent_required`, `household_id_required_for_live_call`, `valid_household_id_required`, `invalid_webhook_payload`, or proxy errors (`invalid_json`, `json_object_required`, `verified_household_identity_required`, `invalid_request_body`).
+- `408 Request Timeout`: proxy-owned `request_body_timeout` when streaming a request body exceeds the route timeout.
+- `413 Payload Too Large`: `audio_too_large`, `document_too_large`, or proxy `request_body_too_large`.
+- `415 Unsupported Media Type`: `unsupported_audio_type`, `audio_content_mismatch`, `unsupported_webhook_content_type`, or proxy errors (`application_json_required`, `multipart_form_data_required`).
+- `422 Unprocessable Entity`: Pydantic schema validation (`{"detail": [...]}`), backend checks (`empty_audio`, `invalid_language`, `invalid_phone_number`, `invalid_task_timezone`, `memory_fields_must_not_be_blank`), or proxy payload validation (`valid_message_required`, `invalid_location_context`, `valid_consent_purpose_and_boolean_required`, `valid_task_title_required`, `invalid_task_missing_items`, `invalid_task_idempotency_key`, `invalid_task_schedule`, `valid_task_status_update_required`, `valid_notification_id_required`, `valid_memory_type_required`, `valid_memory_key_required`, `valid_memory_value_required`, `valid_memory_id_required`).
+
+### Authorization & Isolation Errors (`401`, `403`, `404`)
+
+- `401 Unauthorized`: `api_authentication_required`, `verified_phone_identity_required`, `call_api_unauthorized`, `invalid_signature`.
+- `403 Forbidden`: `verified_household_identity_required`, `invalid_verified_household_context`, `memory_consent_required`, `recorded_outbound_call_consent_required`, or proxy `origin_not_allowed`.
+- `404 Not Found`: unknown resources (`scheme_not_found`, `household_memory_not_found`, `household_task_not_found`, `household_notification_not_found`) and proxy `route_not_allowed` for unlisted routes/methods. Cross-household access must behave as not-found rather than leaking another household's existence.
+
+### Rate-Limit Errors (`429 Too Many Requests`)
+
+- Backend routes return `429` with `{"detail": "rate_limited"}`.
+- Frontend proxy (`frontend/lib/backend-proxy.mjs`) returns `429` with `{"detail": "rate_limit_exceeded"}` when the shared or local limiter exceeds its limit.
+
+### Provider, Timeout & Configuration Errors (`502`, `503`, `504`)
+
+- `502 Bad Gateway`:
+  - Backend: `voice_provider_error`, `telephony_provider_call_failed`.
+  - Proxy-owned: `backend_redirect_rejected`, `backend_response_too_large`, `backend_unavailable`.
+- `503 Service Unavailable`: disabled feature or missing/unavailable dependency or secret (`household_features_disabled`, `reminders_disabled`, `local_ocr_disabled`, `local_ocr_engine_unavailable`, `api_authentication_not_configured`, `api_operator_auth_not_configured`, `backend_api_url_not_configured`, `trusted_client_ip_not_configured`, `hosted_demo_rate_limit_scope_restricted`, `hosted_demo_rate_limit_unavailable`, `hosted_demo_rate_limit_invalid_response`, `telephony_unavailable_in_demo_mode`, `telephony_provider_not_configured`, `telephony_callback_signature_contract_unverified`, `durable_webhook_store_unavailable`, `shared_rate_limit_not_configured`, `shared_rate_limit_unavailable`, `shared_rate_limit_invalid_response`, `consent_store_unavailable`, `household_*_unavailable`).
+- `504 Gateway Timeout`: proxy-owned `backend_timeout` when an upstream backend request exceeds the route timeout (`AbortError`).
+
+## Compatibility & Versioning Policy
+
+- Public API routes are versioned by URI prefix (`/api/v1/...`). Health probes (`/health*`) are unversioned.
+- **Additive (non-breaking) changes** are allowed within `/api/v1`:
+  - Adding new endpoints.
+  - Adding optional request fields with safe defaults.
+  - Adding new optional response fields without changing the meaning or type of existing fields.
+- **Breaking changes** require a version bump (e.g., `/api/v2/...`) or a documented migration plan approved in the PR before merging. Examples of breaking changes:
+  - Removing or renaming an endpoint, HTTP method, request field, or response field.
+  - Changing a field's type, nullability, enum values, or error `detail` code relied on by clients.
+  - Tightening request validation or authentication rules in a way that rejects previously valid calls.
+- Any PR that modifies `docs/openapi.json` must list the affected endpoints and state whether the change is additive or breaking in the PR description.
+
+## Deprecation & Sunset Policy
+
+1. **Mark deprecated first:** Set `deprecated=True` on the FastAPI route (or note it in `Field(..., deprecated=True)` / `docs/openapi.json`) and add a brief migration note in this document pointing to the replacement endpoint or field.
+2. **Preserve behavior during the sunset window:** Deprecated routes and fields remain functional for at least **60 days** (or two minor releases, whichever is longer) after the deprecation notice is merged, unless removed sooner for an active security issue.
+3. **Announce removal clearly:** Include the target sunset date and migration path in the PR description and release notes.
+4. **Verify removal with contract tests:** When a deprecated route or field is removed, regenerate `docs/openapi.json`, update `frontend/lib/backend-proxy.mjs` if allowlisted, and update backend/frontend contract tests in the same PR.
+
+## Webhook & Persistence Boundary
+
+- Household-scoped operations require a verified household identity supplied by the server-side proxy. The client must never be trusted to grant itself access to another household.
+- Webhook endpoints must verify the exact provider signature over the raw request body before parsing and derive/persist event IDs for durable idempotency.
